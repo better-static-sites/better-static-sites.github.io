@@ -116,7 +116,7 @@ If your content includes `[data-toc-type="api"]` elements, they appear in the TO
 ```html
 <!-- generated TOC entry -->
 <a href="#get-api-users" class="block font-mono text-xs ...">
-  <span class="font-bold text-blue-600">GET</span>
+  <span class="font-bold text-blue-700 dark:text-blue-400">GET</span>
   <span>/api/users</span>
 </a>
 ```

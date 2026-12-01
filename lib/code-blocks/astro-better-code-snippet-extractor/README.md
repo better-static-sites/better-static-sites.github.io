@@ -12,7 +12,7 @@ npm install astro-better-code-snippet-extractor
 
 - Runs `bluehawk snip` and `bluehawk copy` at build time and on dev server start, one source directory per CPU in parallel
 - Skips re-running when the source directory has not changed
-- `<ExtractedCode>` component for snippets and whole source files, with Bluehawk markup removed
+- `<ExtractedCode>` component for snippets and whole source files, with Bluehawk markup removed, rendered as a focusable block keyboard users can scroll
 
 ## Documentation
 

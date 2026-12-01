@@ -1,13 +1,13 @@
 ---
 /**
- * Loads a code file from disk and renders it with Prism.
+ * Loads a code file from disk and renders it with Prism, as a focusable block keyboard users can scroll.
  * Supports two file conventions:
  *   - Bluehawk snippets: paths containing ".snippet." are resolved relative to snippetRoot
  *   - Whole files: resolved relative to snippetRoot, where the integration writes a copy with
  *     Bluehawk markup removed. Files the integration ignored fall back to sourceRoot.
  */
 
-import { Prism } from '@astrojs/prism';
+import { runHighlighterWithAstro } from '@astrojs/prism/dist/highlighter';
 import fs from 'fs';
 import path from 'path';
 import { resolveExtractedCodePath } from './resolve.js';
@@ -49,13 +49,15 @@ try {
     `[astro-better-code-snippet-extractor] Could not read ${filePath}: ${(err as Error).message}`
   );
 }
+
+const { classLanguage, html } = await runHighlighterWithAstro(lang, code);
 ---
 
 {title ? (
   <figure class="code-figure">
     <figcaption class="code-title">{title}</figcaption>
-    <Prism code={code} lang={lang} />
+    <pre class={classLanguage} tabindex="0"><code class={classLanguage} set:html={html} /></pre>
   </figure>
 ) : (
-  <Prism code={code} lang={lang} />
+  <pre class={classLanguage} tabindex="0"><code class={classLanguage} set:html={html} /></pre>
 )}

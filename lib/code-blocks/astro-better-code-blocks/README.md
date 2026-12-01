@@ -16,6 +16,7 @@ npm install astro-better-code-blocks
 - File name tabs with `title="..."` syntax
 - A copy button that works correctly with all of the above
 - Shell-session prompts added per command (not on continuation lines); copying a shell session gives only the commands, without prompts or output
+- Focusable code blocks (`tabindex="0"`), so keyboard users can scroll wide code
 
 ## Documentation
 
