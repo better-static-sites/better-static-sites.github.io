@@ -180,6 +180,58 @@
   border: 0;
 }
 
+/* chip tooltips: shown on hover and keyboard focus; Esc dismisses (see ReleaseNotes.astro) */
+.filter-chip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.rn-tooltip {
+  /* display:none, not visibility, so a hidden tooltip can't widen the page */
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: var(--rn-tooltip-z, 100);
+  /* transparent padding bridges the gap, so the pointer can move onto the tooltip */
+  padding: 0.5rem 0;
+  width: max-content;
+  max-width: min(var(--rn-tooltip-max-width, 20rem), calc(100vw - 2rem));
+}
+
+@supports (position-area: top) {
+  .rn-tooltip {
+    position: fixed;
+    inset: auto;
+    translate: none;
+    position-area: top;
+    position-try-fallbacks: flip-block;
+  }
+}
+
+.rn-tooltip-body {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  /* transparent border shows as an outline in forced-colors mode */
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  /* matches the glossary tooltips when astro-better-glossary is installed */
+  background: var(--rn-tooltip-bg, var(--glossary-tooltip-bg, #0f172a));
+  color: var(--rn-tooltip-fg, var(--glossary-tooltip-fg, #ffffff));
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+}
+
+@media (hover: hover) {
+  .filter-chip-wrap:hover:not([data-dismissed]) > .rn-tooltip { display: block; }
+}
+.filter-chip-wrap:has(.filter-input:focus-visible):not([data-dismissed]) > .rn-tooltip { display: block; }
+
 .filter-chip:has(.filter-input:focus-visible) {
   outline: 2px solid var(--rn-focus, #6366f1);
   outline-offset: 2px;

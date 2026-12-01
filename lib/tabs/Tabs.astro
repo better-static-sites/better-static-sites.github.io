@@ -16,7 +16,8 @@ html = html.replace(/name="%%TAB_GROUP%%"/g, () => {
 // extract input+label pairs into <nav class="tab-bar"> — nav (not div) ensures
 // .tab-panel:nth-of-type(n) counts only panels as direct div children of .tabs-group
 const barItems = [];
-html = html.replace(/<div class="tab-bar-item">([\s\S]*?)<\/div>/g, (_, inner) => {
+// [^>]* accepts extra attributes, such as the data-astro-source-* ones that dev mode adds
+html = html.replace(/<div class="tab-bar-item"[^>]*>([\s\S]*?)<\/div>/g, (_, inner) => {
   barItems.push(inner);
   return '';
 });

@@ -6,6 +6,8 @@ export interface Category {
   id: string;
   label: string;
   color: string;
+  // shown in a tooltip on the filter chip, on hover and keyboard focus
+  description?: string;
 }
 
 export const DEFAULT_CATEGORIES: Category[] = [
@@ -86,12 +88,25 @@ const filterCSS = [
 
     <fieldset id="release-notes-filters" class="filter-controls">
       <legend class="rn-sr-only">Show only these categories</legend>
-      {categories.map(cat => (
-        <label class="filter-chip" style={`--cat-color: ${cat.color}`}>
-          <input type="checkbox" id={`toggle-${cat.id}`} class="filter-input" />
-          {cat.label}
-        </label>
-      ))}
+      {categories.map(cat => {
+        const chip = (tipId?: string) => (
+          <label class="filter-chip" style={`--cat-color: ${cat.color}`}>
+            <input type="checkbox" id={`toggle-${cat.id}`} class="filter-input" aria-describedby={tipId} />
+            {cat.label}
+          </label>
+        );
+        if (!cat.description) return chip();
+        // the tooltip sits beside the label, so the description isn't part of the checkbox name
+        const tipId = `filter-tip-${cat.id}`;
+        return (
+          <span class="filter-chip-wrap" style={`anchor-name: --${tipId}`}>
+            {chip(tipId)}
+            <span id={tipId} role="tooltip" class="rn-tooltip" style={`position-anchor: --${tipId}`}>
+              <span class="rn-tooltip-body">{cat.description}</span>
+            </span>
+          </span>
+        );
+      })}
     </fieldset>
 
     <noscript><style>@media (max-width: 1023px) { #release-notes-filters { display: flex !important; flex-wrap: wrap; } .filter-toggle-btn { display: none !important; } }</style></noscript>
@@ -151,4 +166,15 @@ const filterCSS = [
   };
   document.addEventListener('DOMContentLoaded', initFilterToggle);
   document.addEventListener('astro:page-load', initFilterToggle);
+
+  // WCAG 1.4.13: Esc hides the open chip tooltip until the pointer or focus leaves the chip
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.filter-chip-wrap:is(:hover, :focus-within)').forEach((el) => {
+      el.dataset.dismissed = '';
+      const reset = () => delete el.dataset.dismissed;
+      el.addEventListener('pointerleave', reset, { once: true });
+      el.addEventListener('focusout', reset, { once: true });
+    });
+  });
 </script>

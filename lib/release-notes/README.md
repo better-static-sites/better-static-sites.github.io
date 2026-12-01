@@ -86,7 +86,7 @@ const rendered = await Promise.all(
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `updates` | `ReleaseEntry[]` | required | Pre-rendered version entries |
-| `categories` | `Category[]` | `DEFAULT_CATEGORIES` | Category definitions |
+| `categories` | `Category[]` | `DEFAULT_CATEGORIES` | Category definitions: `{ id, label, color, description? }`. When a category has a **`description`**, its filter chip shows the description in a tooltip on hover and keyboard focus. |
 | `components` | `Record<string, any>` | `{}` | Component overrides (e.g. custom `ReleaseNotesItem`) |
 | `showSelector` | `boolean` | `true` | Set `false` to hide the version jump dropdown |
 
@@ -148,6 +148,10 @@ Set these on `:root` (and `.dark` for dark mode) to match your site. Each falls 
 | `--rn-summary-bg` | 6% of the text color | same | Summary bar background |
 | `--rn-summary-hover-bg` | 10% of the text color | same | Summary bar background on hover |
 | `--rn-color-{category}` | see `DEFAULT_CATEGORIES` | same | Category color for chips and badges |
+| `--rn-tooltip-bg` | `--glossary-tooltip-bg`, or `#0f172a` | same | Chip tooltip background |
+| `--rn-tooltip-fg` | `--glossary-tooltip-fg`, or `#ffffff` | same | Chip tooltip text |
+| `--rn-tooltip-max-width` | `20rem` | same | Chip tooltip width limit |
+| `--rn-tooltip-z` | `100` | same | Chip tooltip stacking order |
 
 If you map these to your own palette, check that `--rn-chip-color` and `--rn-text-muted` keep a 4.5:1 contrast ratio against `--rn-chip-bg` and `--rn-input-bg`.
 

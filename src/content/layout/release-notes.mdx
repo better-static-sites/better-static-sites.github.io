@@ -2,7 +2,7 @@
 title: Release Notes
 description: Versioned changelogs with category filtering and version dropdown navigation.
 order: 4
-version: "0.4.1"
+version: "0.5.0"
 badges: ["component"]
 ---
 
@@ -111,7 +111,7 @@ const updates = await Promise.all(
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `updates` | `ReleaseEntry[]` | required | Rendered entries: `{ data: { version, date, name?, description? }, Content }` |
-| `categories` | `Category[]` | `DEFAULT_CATEGORIES` | Categories shown as filter chips: `{ id, label, color }` |
+| `categories` | `Category[]` | `DEFAULT_CATEGORIES` | Categories shown as filter chips: `{ id, label, color, description? }`. When a category has a **`description`**, its chip shows the description in a tooltip on hover and keyboard focus, and Escape hides the tooltip. |
 | `components` | `Record<string, any>` | `{}` | Components passed to each entry's `Content`, e.g. a custom `ReleaseNotesItem` wrapper |
 | `showSelector` | `boolean` | `true` | Set `false` to hide the version selector |
 
@@ -219,6 +219,10 @@ Set these on `:root` and `.dark` to match your palette. Dark mode uses a `.dark`
 | `--rn-summary-bg` | 6% of the text color | same | Summary bar background |
 | `--rn-summary-hover-bg` | 10% of the text color | same | Summary bar background on hover |
 | `--rn-color-{category}` | see `DEFAULT_CATEGORIES` | same | Category color for chips and badges |
+| `--rn-tooltip-bg` | `--glossary-tooltip-bg`, or `#0f172a` | same | Chip tooltip background |
+| `--rn-tooltip-fg` | `--glossary-tooltip-fg`, or `#ffffff` | same | Chip tooltip text |
+| `--rn-tooltip-max-width` | `20rem` | same | Chip tooltip width limit |
+| `--rn-tooltip-z` | `100` | same | Chip tooltip stacking order |
 | `--release-notes-link-color` | `#4338ca` | -- | Issue link and version permalink color |
 | `--release-notes-link-color-dark` | -- | `#818cf8` | Issue link and version permalink color in dark mode |
 | `--release-notes-link-hover-color` | `#9a3412` | -- | Link, permalink, and badge hover color |
