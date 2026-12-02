@@ -101,7 +101,15 @@ anything they do can be run by hand if Actions is down or out of credits.
 
 ### Publishing to npm
 
-`.github/workflows/publish-npm.yml` runs `scripts/publish-packages.mjs`, to publish packages.
+`.github/workflows/publish-npm.yml` runs `scripts/publish-packages.mjs` to publish every package whose version isn't on npm yet. The workflow authenticates with npm trusted publishing, so the workflow needs no token secret. Each package must list this repository and `publish-npm.yml` as a trusted publisher on npmjs.com.
+
+npm only accepts a trusted publisher for a package that already exists, so the workflow can't publish a new package. To add a new package:
+
+1. Log in to npm locally with `npm login`.
+1. From the package's folder in `lib/`, publish the first version with `npm publish --access public`.
+1. On npmjs.com, open the package's **Settings** tab, and under **Trusted publishing**, add this repository with the workflow filename `publish-npm.yml`.
+
+After that, the workflow publishes every new version of the package on push to `main`.
 
 ### Mirroring to the standalone repos
 

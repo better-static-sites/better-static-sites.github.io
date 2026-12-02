@@ -13,22 +13,15 @@
  *   scripts/publish-packages.mjs --dry-run           # what would publish
  *   scripts/publish-packages.mjs                      # publish
  *   scripts/publish-packages.mjs --only astro-better-refs [--only ...]
- *   scripts/publish-packages.mjs --no-provenance      # outside GitHub Actions
  *
  * Auth:
- *   NPM_TOKEN   npm automation token with publish rights. Used the same way
- *               locally and in CI: the script writes it to a temporary npm
- *               config for the duration of the run. If unset, it falls back to
- *               whatever `npm login` already configured.
- *
- * Provenance is on by default and requires the job to run in GitHub Actions
- * with `id-token: write`. Locally, pass --no-provenance.
+ *   In GitHub Actions, npm trusted publishing authenticates through OIDC and
+ *   adds provenance, which needs `id-token: write` and npm 11.5.1 or later.
+ *   Locally, the script uses whatever `npm login` configured.
  *
  * Exits non-zero if any publish fails, after attempting all the others.
  */
 import { execFileSync } from 'child_process';
-import { mkdtempSync, writeFileSync, rmSync } from 'fs';
-import { tmpdir } from 'os';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { listPackages } from './lib/packages.mjs';
@@ -37,14 +30,13 @@ const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const argv = process.argv.slice(2);
 const DRY_RUN = argv.includes('--dry-run');
-const PROVENANCE = !argv.includes('--no-provenance');
 const only = argv.reduce((acc, arg, i) => (arg === '--only' ? [...acc, argv[i + 1]] : acc), []);
 
 if (argv.includes('--help') || argv.includes('-h')) {
-  console.log(`Usage: scripts/publish-packages.mjs [--dry-run] [--only <name>]... [--no-provenance]
+  console.log(`Usage: scripts/publish-packages.mjs [--dry-run] [--only <name>]...
 
 Publishes any package whose version is not already on npm.
-Set NPM_TOKEN, or be logged in locally. Provenance needs GitHub Actions.`);
+Uses trusted publishing in GitHub Actions, or your npm login locally.`);
   process.exit(0);
 }
 
@@ -99,38 +91,20 @@ if (DRY_RUN) {
   process.exit(0);
 }
 
-// One npm config for the whole run, so NPM_TOKEN works the same locally as in
-// CI and never gets written into the repo.
-let configDir = null;
-const env = { ...process.env };
-if (process.env.NPM_TOKEN) {
-  configDir = mkdtempSync(join(tmpdir(), 'bss-npm-'));
-  const configPath = join(configDir, '.npmrc');
-  writeFileSync(configPath, `//registry.npmjs.org/:_authToken=${process.env.NPM_TOKEN}\n`, { mode: 0o600 });
-  env.npm_config_userconfig = configPath;
-} else {
-  console.log('NPM_TOKEN not set, relying on your existing npm login.');
-}
-
 const published = [];
 const failed = [];
 
-try {
-  for (const pkg of toPublish) {
-    // --access public is required for a first publish; a no-op afterwards.
-    const args = ['publish', '--access', 'public'];
-    if (PROVENANCE) args.push('--provenance');
+for (const pkg of toPublish) {
+  // --access public is required for a first publish; a no-op afterwards.
+  const args = ['publish', '--access', 'public'];
 
-    console.log(`\n--- npm ${args.join(' ')}  (${pkg.name}@${pkg.version})`);
-    try {
-      execFileSync('npm', args, { cwd: pkg.dir, stdio: 'inherit', env });
-      published.push(`${pkg.name}@${pkg.version}`);
-    } catch {
-      failed.push(`${pkg.name}@${pkg.version}`);
-    }
+  console.log(`\n--- npm ${args.join(' ')}  (${pkg.name}@${pkg.version})`);
+  try {
+    execFileSync('npm', args, { cwd: pkg.dir, stdio: 'inherit' });
+    published.push(`${pkg.name}@${pkg.version}`);
+  } catch {
+    failed.push(`${pkg.name}@${pkg.version}`);
   }
-} finally {
-  if (configDir) rmSync(configDir, { recursive: true, force: true });
 }
 
 console.log('\n=== Publish summary ===');

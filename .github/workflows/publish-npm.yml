@@ -1,11 +1,12 @@
 # Publishes any package whose version is not yet on npm, on merge to main.
 #
-# All logic lives in scripts/publish-packages.mjs so it can be run locally:
+# Auth uses npm trusted publishing (OIDC), so no token secret is needed. Each
+# package must list this repo and workflow as a trusted publisher on npmjs.com.
+# Trusted publishing also generates provenance automatically.
 #
-#   NPM_TOKEN=... node scripts/publish-packages.mjs --dry-run
-#   NPM_TOKEN=... node scripts/publish-packages.mjs --no-provenance
+# All logic lives in scripts/publish-packages.mjs. To see what would publish:
 #
-# Secret required: NPM_TOKEN (npm automation token with publish rights).
+#   node scripts/publish-packages.mjs --dry-run
 
 name: Publish to npm
 
@@ -19,7 +20,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # npm trusted publishing
 
 jobs:
   publish:
@@ -33,5 +34,3 @@ jobs:
           node-version-file: .nvmrc
 
       - run: node scripts/publish-packages.mjs
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
