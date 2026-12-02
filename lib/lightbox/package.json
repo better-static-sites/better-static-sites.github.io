@@ -1,6 +1,6 @@
 {
   "name": "astro-better-lightbox",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Accessible, JavaScript-free lightbox for images, screenshots, and diagrams in Astro",
   "keywords": [
     "astro",
@@ -25,10 +25,12 @@
     ".": "./index.mjs",
     "./Lightbox.astro": "./Lightbox.astro",
     "./LightboxImage.astro": "./LightboxImage.astro",
+    "./satteri": "./satteri.mjs",
     "./styles.css": "./styles.css"
   },
   "files": [
     "index.mjs",
+    "satteri.mjs",
     "*.astro",
     "styles.css"
   ],

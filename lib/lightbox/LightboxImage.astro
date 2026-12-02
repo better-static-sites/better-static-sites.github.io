@@ -4,8 +4,14 @@ import Lightbox from './Lightbox.astro';
 
 type Props = astroHTML.JSX.ImgHTMLAttributes;
 
-const { alt = '', ...rest } = Astro.props;
+// data-lightbox="false" (set by skipLinkedImages for images inside links) renders a plain image
+const { alt = '', 'data-lightbox': lightbox, ...rest } = Astro.props as Props & { 'data-lightbox'?: string | boolean };
+const plain = String(lightbox) === 'false';
 ---
-<Lightbox label={alt as string}>
+{plain ? (
   <img alt={alt} loading="lazy" decoding="async" {...rest} />
-</Lightbox>
+) : (
+  <Lightbox label={alt as string}>
+    <img alt={alt} loading="lazy" decoding="async" {...rest} />
+  </Lightbox>
+)}
