@@ -2,7 +2,7 @@
   astro-better-steps/style.css
   Dark mode: .dark ancestor class (Tailwind darkMode: 'class' compatible).
 
-  CSS custom properties (set on the .steps-container element or any ancestor):
+  CSS custom properties (set on the .steps-container element or any ancestor, such as :root):
 
   Light mode defaults (override under a regular selector):
     --steps-circle-bg      background fill of the number circle
@@ -14,18 +14,19 @@
     same properties apply; the .dark .steps-container block sets them
 */
 
+/* the defaults are fallbacks, not declarations on the element, so values set on an ancestor such as :root apply */
 .steps-container {
-  --steps-circle-bg:     #eef2ff;
-  --steps-circle-border: #c7d2fe;
-  --steps-circle-color:  #1e1b4b;
-  --steps-line-color:    #c7d2fe;
+  --_steps-circle-bg:     var(--steps-circle-bg, #eef2ff);
+  --_steps-circle-border: var(--steps-circle-border, #c7d2fe);
+  --_steps-circle-color:  var(--steps-circle-color, #1e1b4b);
+  --_steps-line-color:    var(--steps-line-color, #c7d2fe);
 }
 
 .dark .steps-container {
-  --steps-circle-bg:     #312e81;
-  --steps-circle-border: #3730a3;
-  --steps-circle-color:  #e0e7ff;
-  --steps-line-color:    #3730a3;
+  --_steps-circle-bg:     var(--steps-circle-bg, #312e81);
+  --_steps-circle-border: var(--steps-circle-border, #3730a3);
+  --_steps-circle-color:  var(--steps-circle-color, #e0e7ff);
+  --_steps-line-color:    var(--steps-line-color, #3730a3);
   /* prose typography plugins (e.g. @tailwindcss/typography) set --tw-prose-bold
      to a near-black value; only .prose-invert flips it, not .dark. Override
      here so bold text inside steps stays readable in dark mode. */
@@ -73,9 +74,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  border: 1px solid var(--steps-circle-border);
-  background-color: var(--steps-circle-bg);
-  color: var(--steps-circle-color);
+  border: 1px solid var(--_steps-circle-border);
+  background-color: var(--_steps-circle-bg);
+  color: var(--_steps-circle-color);
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1;
@@ -89,7 +90,7 @@
   left: 0.9375rem;
   top: 2.5rem;
   width: 1px;
-  background-color: var(--steps-line-color);
+  background-color: var(--_steps-line-color);
 }
 
 .steps-container ol > li:last-child::after {

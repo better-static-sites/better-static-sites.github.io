@@ -1,6 +1,6 @@
 {
   "name": "astro-better-steps",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Numbered step-by-step component for Astro",
   "keywords": [
     "astro",

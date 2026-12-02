@@ -2,7 +2,7 @@
 title: Linked Steps
 description: Numbered step sequences with CSS counters and a connecting vertical line.
 order: 2
-version: "0.2.0"
+version: "0.2.1"
 badges: ["component"]
 ---
 
@@ -109,7 +109,7 @@ The following example puts two separate lists inside one `<Steps>`. The second l
 ## Styling
 
 The component uses CSS counters on `ol > li` elements and exposes four CSS custom properties
-for independent light and dark mode theming. Set them on the `.steps-container` element or any ancestor:
+for independent light and dark mode theming. Set them on the `.steps-container` element or any ancestor, such as `:root` for the whole site:
 
 | Property | Controls |
 |----------|----------|
@@ -122,7 +122,7 @@ The following example overrides just the accent colors to match your brand:
 
 ```css
 /* light mode */
-.steps-container {
+:root {
   --steps-circle-bg: #f0fdf4;
   --steps-circle-border: #86efac;
   --steps-circle-color: #14532d;
@@ -130,7 +130,7 @@ The following example overrides just the accent colors to match your brand:
 }
 
 /* dark mode */
-.dark .steps-container {
+.dark {
   --steps-circle-bg: #14532d;
   --steps-circle-border: #166534;
   --steps-circle-color: #dcfce7;
