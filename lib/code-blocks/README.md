@@ -172,6 +172,8 @@ npm install astro-better-code-blocks
 
 Users who manually select and copy also get clean output because `[data-no-copy]` has `user-select: none`.
 
+When a component highlights code with Prism itself, such as `ExtractedCode`, import `addShellPrompts` and `markShellPromptsHtml` from `astro-better-code-blocks`. Call `addShellPrompts` on the code before highlighting, and `markShellPromptsHtml` on Prism's HTML, to get the same prompts and copy behavior.
+
 Lines that continue a command get no prompt: lines after a trailing `\`, `&&`, `||`, or `|`, lines inside a multi-line single- or double-quoted string, and the body of a heredoc.
 
 ````
@@ -317,7 +319,7 @@ Paths containing `.snippet.` are resolved relative to `snippetRoot` (default: `s
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `src` | `string` | required | Path to the file |
-| `lang` | `string` | `'plaintext'` | Prism language identifier |
+| `lang` | `string` | `'plaintext'` | Prism language identifier. `shell-session` adds a `$ ` prompt to each command, and the copy button skips the prompts |
 | `title` | `string` | - | Optional title tab |
 | `snippetRoot` | `string` | `src/generated-code-snippets` | Root for snippet files |
 | `sourceRoot` | `string` | `extractedcode` | Root for source files |

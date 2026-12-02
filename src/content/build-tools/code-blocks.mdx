@@ -2,7 +2,7 @@
 title: Code Snippets
 description: Remark/rehype and Sätteri plugins for enhanced code blocks with copy button, line highlighting, diff mode, collapsible sections, file titles, and shell session formatting.
 order: 1
-version: "0.2.6"
+version: "0.2.7"
 badges: ["integration"]
 ---
 
@@ -260,6 +260,19 @@ $ git log --oneline -3
 62ba842 migrate php quickstart to bluehawk
 6d4605 migrate laravel quickstart to bluehawk
 ```
+
+### Components That Highlight Their Own Code
+
+When a component highlights code with Prism instead of rendering a fenced block, the remark and rehype plugins never see the code. To give the component the same prompts and copy behavior, import `addShellPrompts` and `markShellPromptsHtml`. Call `addShellPrompts` on the code before highlighting, and `markShellPromptsHtml` on the HTML that Prism returns:
+
+```js
+import { addShellPrompts, markShellPromptsHtml } from 'astro-better-code-blocks';
+
+const { html } = await runHighlighterWithAstro('shell-session', addShellPrompts(code));
+const marked = markShellPromptsHtml(html);
+```
+
+`ExtractedCode` from `astro-better-code-snippet-extractor` already does this for `lang="shell-session"`.
 
 ## Plugin options
 

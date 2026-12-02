@@ -8,6 +8,7 @@
  */
 
 import { runHighlighterWithAstro } from '@astrojs/prism/dist/highlighter';
+import { addShellPrompts, markShellPromptsHtml } from 'astro-better-code-blocks';
 import fs from 'fs';
 import path from 'path';
 import { resolveExtractedCodePath } from './resolve.js';
@@ -15,7 +16,7 @@ import { resolveExtractedCodePath } from './resolve.js';
 interface Props {
   /** Path to the file, relative to the source project root. Paths containing ".snippet." name a Bluehawk snippet. */
   src: string;
-  /** Prism language identifier. Defaults to "plaintext". */
+  /** Prism language identifier. Defaults to "plaintext". "shell-session" adds a `$ ` prompt to each command. */
   lang?: string;
   /** Optional title shown above the code block as a .code-title tab. */
   title?: string;
@@ -50,7 +51,11 @@ try {
   );
 }
 
-const { classLanguage, html } = await runHighlighterWithAstro(lang, code);
+// shell-session gets the same prompts and copy behavior as fenced shell-session blocks
+const isShellSession = lang === 'shell-session';
+const highlighted = await runHighlighterWithAstro(lang, isShellSession ? addShellPrompts(code) : code);
+const { classLanguage } = highlighted;
+const html = isShellSession ? markShellPromptsHtml(highlighted.html) : highlighted.html;
 ---
 
 {title ? (

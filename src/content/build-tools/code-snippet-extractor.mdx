@@ -2,7 +2,7 @@
 title: Code Snippet Extraction
 description: Load Bluehawk-annotated code snippets and local source files into Astro pages.
 order: 2
-version: "0.3.2"
+version: "0.3.3"
 badges: ["integration", "component"]
 ---
 
@@ -73,7 +73,7 @@ For each project, the integration runs `bluehawk snip` to write the snippets and
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `src` | `string` | (required) | Path relative to `sourceDir`. A path containing `.snippet.` names a snippet. Any other path renders a whole file |
-| `lang` | `string` | `plaintext` | Language for syntax highlighting |
+| `lang` | `string` | `plaintext` | Language for syntax highlighting. `shell-session` adds a `$ ` prompt to each command, like a fenced `shell-session` block, and the copy button skips the prompts |
 | `title` | `string` | -- | Filename label shown above the code block |
 | `snippetRoot` | `string` | `src/generated-code-snippets` | Where to read snippets and whole files. Match the integration's `outputDir` |
 | `sourceRoot` | `string` | `extractedcode` | Where to read whole files the integration ignored, such as `package.json` |
