@@ -2,7 +2,7 @@
 title: Tables
 description: RST-style list-table and grid-table components for structured data.
 order: 5
-version: "0.2.0"
+version: "0.2.1"
 badges: ["component"]
 ---
 
@@ -56,7 +56,7 @@ import Table from 'astro-better-tables/Table.astro';
 | `caption` | `string` | -- | Table caption |
 | `align` | `'left' \| 'center' \| 'right'` | -- | Horizontal alignment of the table |
 | `width` | `string` | -- | CSS width of the table |
-| `scroll` | `boolean` | `true` | Wrap in a horizontally-scrollable container |
+| `scroll` | `boolean` | `true` | Wrap in a horizontally-scrollable container. Keyboard users can focus the container to scroll it, and a `caption` names it for screen readers. Set **`--abt-table-focus`** to change the focus ring color. |
 | `class` | `string` | -- | Additional CSS classes |
 
 
@@ -281,7 +281,7 @@ any data where rows naturally cluster into named groups.
 | `caption` | `string` | -- | Table caption |
 | `align` | `'left' \| 'center' \| 'right'` | -- | Horizontal alignment of the table |
 | `width` | `string` | -- | CSS width of the table, e.g. `"100%"` |
-| `scroll` | `boolean` | `true` | Wrap in a horizontally-scrollable container |
+| `scroll` | `boolean` | `true` | Wrap in a horizontally-scrollable container. Keyboard users can focus the container to scroll it, and a `caption` names it for screen readers. Set **`--abt-table-focus`** to change the focus ring color. |
 | `class` | `string` | -- | Additional CSS classes |
 
 ### Row props

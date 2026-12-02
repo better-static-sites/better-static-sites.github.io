@@ -47,6 +47,7 @@ The slot content is a nested markdown list. Outer list items are rows; each inne
 | `width` | `string` | — | Table width, any CSS value. Example: `"100%"`. |
 | `caption` | `string` | — | Table caption rendered as `<caption>`. |
 | `class` | `string` | — | Extra CSS class on the `<table>` element. |
+| `scroll` | `boolean` | `true` | Wrap in a horizontally scrollable container that keyboard users can focus to scroll. With a `caption`, the container is a region named by the caption. Set `--abt-table-focus` to change the focus ring color. |
 
 ### Notes
 
@@ -124,6 +125,7 @@ Mark a `<Cell>` in a body row with `header` and `scope="row"` to make it a row h
 | `align` | `'left' \| 'center' \| 'right'` | — | Table alignment within the page. |
 | `width` | `string` | — | Table width, any CSS value. |
 | `class` | `string` | — | Extra CSS class on the `<table>` element. |
+| `scroll` | `boolean` | `true` | Wrap in a horizontally scrollable container that keyboard users can focus to scroll. With a `caption`, the container is a region named by the caption. Set `--abt-table-focus` to change the focus ring color. |
 
 `colAlign` is not supported on `TableGrid` because cells don't know their column index. Use `align` on individual `<Cell>` components instead.
 

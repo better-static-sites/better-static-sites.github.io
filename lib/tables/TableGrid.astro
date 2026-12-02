@@ -30,11 +30,18 @@ const tableStyle = [
 ].filter(Boolean).join('; ') || undefined;
 
 const hasHead = Astro.slots.has('head');
+// a scrolling table must be reachable by keyboard (WCAG 2.1.1); a caption names the region for screen readers
+const captionId = `abt-caption-${Math.random().toString(36).substring(2, 9)}`;
 ---
 
-<div class:list={[{ 'abt-table-scroll': scroll }]}>
+<div
+  class:list={[{ 'abt-table-scroll': scroll }]}
+  tabindex={scroll ? 0 : undefined}
+  role={scroll && caption ? 'region' : undefined}
+  aria-labelledby={scroll && caption ? captionId : undefined}
+>
   <table class={`abt-grid-table${cls ? ' ' + cls : ''}`} style={tableStyle}>
-    {caption && <caption>{caption}</caption>}
+    {caption && <caption id={captionId}>{caption}</caption>}
     {colWidths && (
       <colgroup>
         {colWidths.map((w) => <col style={`width: ${w}`} />)}
@@ -54,6 +61,10 @@ const hasHead = Astro.slots.has('head');
 <style is:global>
   .abt-table-scroll {
     overflow-x: auto;
+  }
+  .abt-table-scroll:focus-visible {
+    outline: 2px solid var(--abt-table-focus, #2563eb);
+    outline-offset: 2px;
   }
   .abt-grid-table td > p:only-child,
   .abt-grid-table th > p:only-child {
