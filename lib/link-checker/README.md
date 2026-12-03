@@ -35,6 +35,7 @@ export default defineConfig({
 | `failOnBrokenLinks` | `boolean` | `true` | Exit the build with code `1` when the checker finds a broken link, image, or anchor. |
 | `checkAnchors` | `boolean` | `true` | Check each `#fragment` against the `id` and `<a name>` attributes on the target page. |
 | `checkImages` | `boolean` | `true` | Check `src` on `<img>`, `<source>`, `<video>`, and `<audio>`, and `srcset` on any element. |
+| `trailingSlash` | `'ignore' \| 'directory'` | `'ignore'` | With `'directory'`, flag a link without a trailing slash whose target is served only as `<folder>/index.html`. Use `'directory'` when your host redirects folder URLs to the trailing-slash form. A trailing slash on a link to a `<page>.html` page is always a broken link. |
 | `verbose` | `boolean` | `false` | Log every checked link, image, and anchor, not only broken ones. |
 
 `excludeSourcePages` and `excludeDestinations` accept strings and `RegExp` objects:
