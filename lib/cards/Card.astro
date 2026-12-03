@@ -1,4 +1,19 @@
 ---
+interface Props {
+  href: string;
+  title: string;
+  description?: string;
+  icon?: string;
+  darkIcon?: string;
+  cardImage?: string;
+  variant?: 'full' | 'compact' | 'quickstart';
+  comingSoon?: boolean;
+  label?: string;
+  labelFirst?: boolean;
+  version?: string;
+  badges?: string[];
+}
+
 const {
   href,
   title,
