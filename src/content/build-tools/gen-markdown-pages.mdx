@@ -2,7 +2,7 @@
 title: Markdown Page Generation
 description: Generates .md companion files and llms.txt from built HTML pages at build time.
 order: 5
-version: "1.3.0"
+version: "1.3.1"
 badges: ["integration", "component"]
 ---
 
@@ -94,6 +94,9 @@ The `llms.txt` is generated from the collected titles and paths.
 Code blocks keep their language tag. When a code block contains its own backtick fences, such as
 a Markdown example with code blocks inside a list, the outer fence grows one backtick longer than
 the longest fence inside, indented or not, so the example stays in one block.
+
+Lists use `- ` for bullets and `1. ` for numbered items, with one space after the marker. Nested
+lists and later paragraphs in an item indent to the item's text.
 
 Conversion runs in a pool of worker threads, one per CPU, that hands out pages in small
 batches. When a site uses several instances of the integration (one per section, say),
