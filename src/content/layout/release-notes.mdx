@@ -2,7 +2,7 @@
 title: Release Notes
 description: Versioned changelogs with category filtering and version dropdown navigation.
 order: 4
-version: "0.5.0"
+version: "0.5.1"
 badges: ["component"]
 ---
 
@@ -32,7 +32,7 @@ Import the CSS in your global stylesheet:
 
 ### ReleaseNotes
 
-Renders the whole changelog in one call: a sticky header with the version selector and category filter chips, then every version as an `<article>` with its heading, date, and content.
+Renders the whole changelog in one call: a sticky header with the version selector and category filter chips, then every version as an `<article>` with its heading, date, and content. The sticky header carries `data-nomd`, so [`astro-better-gen-markdown-pages`](/build-tools/gen-markdown-pages) leaves the controls out of the page's Markdown.
 
 ### ReleaseNotesItem
 

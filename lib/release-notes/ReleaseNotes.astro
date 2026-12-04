@@ -71,7 +71,7 @@ const filterCSS = [
 <Fragment set:html={`<style>${filterCSS}</style>`} />
 
 <div class="release-container">
-  <div class="release-sticky-header">
+  <div class="release-sticky-header" data-nomd>
     {showSelector && <ReleaseNotesSelector {updates} />}
 
     <button

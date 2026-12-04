@@ -56,7 +56,7 @@ import { ReleaseNotesItem } from 'astro-better-release-notes';
 
 ### Page component
 
-`ReleaseNotes` renders everything in one call: a sticky header containing the version selector and filter chips, then the full version list below.
+`ReleaseNotes` renders everything in one call: a sticky header containing the version selector and filter chips, then the full version list below. The sticky header carries `data-nomd`, so `astro-better-gen-markdown-pages` leaves the controls out of the page's Markdown.
 
 ```astro
 ---
