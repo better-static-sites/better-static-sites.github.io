@@ -5,26 +5,28 @@
   No Tailwind required -- all styles are plain CSS.
 
   CSS custom properties (set on :root or .nav-header's ancestors):
-    --nav-bg              header background                default: #0f172a (slate-900)
-    --nav-border          header bottom border             default: #475569 (slate-600)
-    --nav-text            primary nav text color           default: #ffffff
-    --nav-text-muted      muted text (breadcrumbs, sep)    default: #94a3b8 (slate-400)
-    --nav-hover           interactive hover color          default: #6366f1 (indigo-500)
-    --nav-mobile-item-bg  mobile dropdown pill bg          default: #1e293b (slate-800)
-    --nav-mobile-item-border mobile dropdown pill border   default: #475569 (slate-600)
-    --nav-dropdown-bg     dropdown panel background        default: #ffffff
-    --nav-dropdown-bg-dark dropdown panel bg dark mode     default: #0f172a
-    --nav-dropdown-border dropdown border                  default: #64748b (slate-500)
-    --nav-dropdown-text   dropdown item text               default: #374151 (gray-700)
-    --nav-dropdown-hover-bg hover bg in dropdown           default: #f1f5f9 (slate-100)
-    --nav-dropdown-hover-text hover text in dropdown       default: #4338ca (indigo-600)
-    --nav-dropdown-border-dark dropdown border dark mode   default: #1e293b (slate-800)
-    --nav-dropdown-text-dark dropdown item text dark mode  default: #cbd5e1 (slate-300)
-    --nav-dropdown-hover-bg-dark hover bg dark mode        default: #1e293b (slate-800)
-    --nav-dropdown-hover-text-dark hover text dark mode    default: #818cf8 (indigo-400)
-    --nav-cta-bg          CTA button background            default: #f97316 (orange-500)
-    --nav-cta-hover-bg    CTA button hover background      default: #ea580c (orange-600)
-    --nav-cta-text        CTA button text                  default: #ffffff
+    --nav-bg              header background                default: #000000 (black)
+    --nav-border          header bottom border             default: #404040 (neutral-700)
+    --nav-text            primary nav text color           default: #ffffff (white)
+    --nav-text-muted      muted text (breadcrumbs, sep)    default: #a3a3a3 (neutral-400)
+    --nav-hover           interactive hover color          default: #a3a3a3 (neutral-400)
+    --nav-mobile-item-bg  mobile dropdown pill bg          default: #171717 (neutral-900)
+    --nav-mobile-item-border mobile dropdown pill border   default: #525252 (neutral-600)
+    --nav-mobile-item-text mobile dropdown pill text       default: #e5e5e5 (neutral-200)
+    --nav-mobile-item-hover-bg mobile pill hover bg         default: #404040 (neutral-700)
+    --nav-dropdown-bg     dropdown panel background        default: #ffffff (white)
+    --nav-dropdown-bg-dark dropdown panel bg dark mode     default: #000000 (black)
+    --nav-dropdown-border dropdown border                  default: #737373 (neutral-500)
+    --nav-dropdown-text   dropdown item text               default: #171717 (neutral-900)
+    --nav-dropdown-hover-bg hover bg in dropdown           default: #f5f5f5 (neutral-100)
+    --nav-dropdown-hover-text hover text in dropdown       default: #000000 (black)
+    --nav-dropdown-border-dark dropdown border dark mode   default: #404040 (neutral-700)
+    --nav-dropdown-text-dark dropdown item text dark mode  default: #e5e5e5 (neutral-200)
+    --nav-dropdown-hover-bg-dark hover bg dark mode        default: #262626 (neutral-800)
+    --nav-dropdown-hover-text-dark hover text dark mode    default: #ffffff (white)
+    --nav-cta-bg          CTA button background            default: #ffffff (white)
+    --nav-cta-hover-bg    CTA button hover background      default: #d4d4d4 (neutral-300)
+    --nav-cta-text        CTA button text                  default: #000000 (black)
     --nav-max-width       desktop bar max width            default: 90rem
 */
 
@@ -33,8 +35,8 @@
 --------------------------------------------------------------- */
 
 .nav-header {
-  background-color: var(--nav-bg, #0f172a);
-  border-bottom: 1px solid var(--nav-border, #475569);
+  background-color: var(--nav-bg, #000000);
+  border-bottom: 1px solid var(--nav-border, #404040);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -85,7 +87,7 @@
 .nav-brand-sep {
   font-weight: 300;
   font-size: 1.5rem;
-  color: var(--nav-text-muted, #94a3b8);
+  color: var(--nav-text-muted, #a3a3a3);
   margin: 0 0.25rem;
   line-height: 1;
 }
@@ -101,7 +103,7 @@
 
 .nav-brand-title:hover,
 details[open] > .nav-brand-summary {
-  color: var(--nav-text-muted, #94a3b8);
+  color: var(--nav-text-muted, #a3a3a3);
 }
 
 /* section title as a menu (sections prop) */
@@ -208,7 +210,7 @@ details[open] > .nav-brand-summary::after {
 
 .nav-dropdown-summary:hover,
 details[open] > .nav-dropdown-summary {
-  color: var(--nav-hover, #6366f1);
+  color: var(--nav-hover, #a3a3a3);
 }
 
 /* plain links before the dropdowns, styled like a dropdown summary */
@@ -223,7 +225,7 @@ details[open] > .nav-dropdown-summary {
 
 .nav-top-link:hover,
 .nav-top-link[data-current] {
-  color: var(--nav-hover, #6366f1);
+  color: var(--nav-hover, #a3a3a3);
 }
 
 /* dropdown panel */
@@ -232,9 +234,11 @@ details[open] > .nav-dropdown-summary {
   right: 0;
   top: 100%;
   margin-top: 0.75rem;
-  width: 12rem;
+  min-width: 12rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
   background-color: var(--nav-dropdown-bg, #ffffff);
-  border: 1px solid var(--nav-dropdown-border, #64748b);
+  border: 1px solid var(--nav-dropdown-border, #737373);
   border-radius: 0.375rem;
   box-shadow: 0 10px 25px rgba(0,0,0,0.15);
   overflow: hidden;
@@ -242,8 +246,8 @@ details[open] > .nav-dropdown-summary {
 }
 
 .dark .nav-dropdown-panel {
-  background-color: var(--nav-dropdown-bg-dark, #0f172a);
-  border-color: var(--nav-dropdown-border-dark, #1e293b);
+  background-color: var(--nav-dropdown-bg-dark, #000000);
+  border-color: var(--nav-dropdown-border-dark, #404040);
 }
 
 /* left-aligned variant for mobile dropdowns */
@@ -275,7 +279,7 @@ details[open] > .nav-dropdown-summary {
   padding: 0.5rem 1rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--nav-dropdown-text, #374151);
+  color: var(--nav-dropdown-text, #171717);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -285,28 +289,28 @@ details[open] > .nav-dropdown-summary {
 }
 
 .dark .nav-dropdown-link {
-  color: var(--nav-dropdown-text-dark, #cbd5e1);
+  color: var(--nav-dropdown-text-dark, #e5e5e5);
 }
 
 .nav-dropdown-link:hover {
-  background-color: var(--nav-dropdown-hover-bg, #f1f5f9);
-  color: var(--nav-dropdown-hover-text, #4338ca);
+  background-color: var(--nav-dropdown-hover-bg, #f5f5f5);
+  color: var(--nav-dropdown-hover-text, #000000);
   text-decoration: none;
 }
 
 .dark .nav-dropdown-link:hover {
-  background-color: var(--nav-dropdown-hover-bg-dark, #1e293b);
-  color: var(--nav-dropdown-hover-text-dark, #818cf8);
+  background-color: var(--nav-dropdown-hover-bg-dark, #262626);
+  color: var(--nav-dropdown-hover-text-dark, #ffffff);
 }
 
 /* items passed with current: true */
 .nav-dropdown-link[aria-current] {
   font-weight: 700;
-  color: var(--nav-dropdown-hover-text, #4338ca);
+  color: var(--nav-dropdown-hover-text, #000000);
 }
 
 .dark .nav-dropdown-link[aria-current] {
-  color: var(--nav-dropdown-hover-text-dark, #818cf8);
+  color: var(--nav-dropdown-hover-text-dark, #ffffff);
 }
 
 /* ---------------------------------------------------------------
@@ -337,7 +341,7 @@ details[open] > .nav-dropdown-summary {
 
 .nav-icon-btn:hover {
   background-color: rgba(255,255,255,0.1);
-  color: var(--nav-hover, #6366f1);
+  color: var(--nav-hover, #a3a3a3);
 }
 
 .nav-login-link {
@@ -350,14 +354,14 @@ details[open] > .nav-dropdown-summary {
 }
 
 .nav-login-link:hover {
-  color: var(--nav-hover, #6366f1);
+  color: var(--nav-hover, #a3a3a3);
   text-decoration: none;
 }
 
 .nav-cta-btn {
   display: inline-block;
-  background-color: var(--nav-cta-bg, #f97316);
-  color: var(--nav-cta-text, #ffffff);
+  background-color: var(--nav-cta-bg, #ffffff);
+  color: var(--nav-cta-text, #000000);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: -0.025em;
@@ -370,9 +374,9 @@ details[open] > .nav-dropdown-summary {
 }
 
 .nav-cta-btn:hover {
-  background-color: var(--nav-cta-hover-bg, #ea580c);
+  background-color: var(--nav-cta-hover-bg, #d4d4d4);
   text-decoration: none;
-  color: var(--nav-cta-text, #ffffff);
+  color: var(--nav-cta-text, #000000);
 }
 
 /* ---------------------------------------------------------------
@@ -478,9 +482,9 @@ details[open] > .nav-dropdown-summary {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: 600;
-  color: #cbd5e1;
-  background-color: var(--nav-mobile-item-bg, #1e293b);
-  border: 1px solid var(--nav-mobile-item-border, #475569);
+  color: var(--nav-mobile-item-text, #e5e5e5);
+  background-color: var(--nav-mobile-item-bg, #171717);
+  border: 1px solid var(--nav-mobile-item-border, #525252);
   border-radius: 0.25rem;
   cursor: pointer;
   white-space: nowrap;
@@ -489,7 +493,7 @@ details[open] > .nav-dropdown-summary {
 
 .nav-mobile-dropdown-summary:hover {
   color: var(--nav-text, #ffffff);
-  background-color: #334155;
+  background-color: var(--nav-mobile-item-hover-bg, #404040);
 }
 
 /* plain links in the mobile bar, styled like a mobile dropdown pill */
@@ -499,9 +503,9 @@ details[open] > .nav-dropdown-summary {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: 600;
-  color: #cbd5e1;
-  background-color: var(--nav-mobile-item-bg, #1e293b);
-  border: 1px solid var(--nav-mobile-item-border, #475569);
+  color: var(--nav-mobile-item-text, #e5e5e5);
+  background-color: var(--nav-mobile-item-bg, #171717);
+  border: 1px solid var(--nav-mobile-item-border, #525252);
   border-radius: 0.25rem;
   text-decoration: none;
   white-space: nowrap;
@@ -511,7 +515,7 @@ details[open] > .nav-dropdown-summary {
 .nav-mobile-top-link:hover,
 .nav-mobile-top-link[data-current] {
   color: var(--nav-text, #ffffff);
-  background-color: #334155;
+  background-color: var(--nav-mobile-item-hover-bg, #404040);
 }
 
 /* breadcrumbs */
@@ -543,19 +547,19 @@ details[open] > .nav-dropdown-summary {
 .nav-breadcrumb-item a {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--nav-text-muted, #94a3b8);
+  color: var(--nav-text-muted, #a3a3a3);
   text-decoration: none;
   text-transform: capitalize;
   transition: color 0.15s;
 }
 
 .nav-breadcrumb-item a:hover {
-  color: var(--nav-hover, #6366f1);
+  color: var(--nav-hover, #a3a3a3);
 }
 
 .nav-breadcrumb-sep {
   margin: 0 0.5rem;
-  color: var(--nav-text-muted, #94a3b8);
+  color: var(--nav-text-muted, #a3a3a3);
   font-size: 0.875rem;
 }
 

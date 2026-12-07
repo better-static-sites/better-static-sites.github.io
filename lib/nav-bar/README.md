@@ -209,26 +209,28 @@ All colors and the max-width are overridable. Set these on `:root` or any ancest
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `--nav-bg` | `#0f172a` | Header background |
-| `--nav-border` | `#475569` | Header bottom border |
+| `--nav-bg` | `#000000` | Header background |
+| `--nav-border` | `#404040` | Header bottom border |
 | `--nav-text` | `#ffffff` | Primary nav text |
-| `--nav-text-muted` | `#94a3b8` | Muted text (breadcrumbs, separator) |
-| `--nav-hover` | `#6366f1` | Hover color for links and icons |
-| `--nav-mobile-item-bg` | `#1e293b` | Mobile dropdown pill background |
-| `--nav-mobile-item-border` | `#475569` | Mobile dropdown pill border |
+| `--nav-text-muted` | `#a3a3a3` | Muted text (breadcrumbs, separator) |
+| `--nav-hover` | `#a3a3a3` | Hover color for links and icons |
+| `--nav-mobile-item-bg` | `#171717` | Mobile dropdown pill background |
+| `--nav-mobile-item-border` | `#525252` | Mobile dropdown pill border |
+| `--nav-mobile-item-text` | `#e5e5e5` | Mobile dropdown pill text |
+| `--nav-mobile-item-hover-bg` | `#404040` | Mobile dropdown pill hover and current background |
 | `--nav-dropdown-bg` | `#ffffff` | Dropdown panel background |
-| `--nav-dropdown-bg-dark` | `#0f172a` | Dropdown panel background in dark mode |
-| `--nav-dropdown-border` | `#64748b` | Dropdown panel border |
-| `--nav-dropdown-text` | `#374151` | Dropdown item text |
-| `--nav-dropdown-hover-bg` | `#f1f5f9` | Dropdown item hover background |
-| `--nav-dropdown-hover-text` | `#4338ca` | Dropdown item hover text |
-| `--nav-dropdown-border-dark` | `#1e293b` | Dropdown panel border in dark mode |
-| `--nav-dropdown-text-dark` | `#cbd5e1` | Dropdown item text in dark mode |
-| `--nav-dropdown-hover-bg-dark` | `#1e293b` | Dropdown item hover background in dark mode |
-| `--nav-dropdown-hover-text-dark` | `#818cf8` | Dropdown item hover text in dark mode |
-| `--nav-cta-bg` | `#f97316` | CTA button background |
-| `--nav-cta-hover-bg` | `#ea580c` | CTA button hover background |
-| `--nav-cta-text` | `#ffffff` | CTA button text |
+| `--nav-dropdown-bg-dark` | `#000000` | Dropdown panel background in dark mode |
+| `--nav-dropdown-border` | `#737373` | Dropdown panel border |
+| `--nav-dropdown-text` | `#171717` | Dropdown item text |
+| `--nav-dropdown-hover-bg` | `#f5f5f5` | Dropdown item hover background |
+| `--nav-dropdown-hover-text` | `#000000` | Dropdown item hover text |
+| `--nav-dropdown-border-dark` | `#404040` | Dropdown panel border in dark mode |
+| `--nav-dropdown-text-dark` | `#e5e5e5` | Dropdown item text in dark mode |
+| `--nav-dropdown-hover-bg-dark` | `#262626` | Dropdown item hover background in dark mode |
+| `--nav-dropdown-hover-text-dark` | `#ffffff` | Dropdown item hover text in dark mode |
+| `--nav-cta-bg` | `#ffffff` | CTA button background |
+| `--nav-cta-hover-bg` | `#d4d4d4` | CTA button hover background |
+| `--nav-cta-text` | `#000000` | CTA button text |
 | `--nav-max-width` | `90rem` | Maximum width of the desktop bar content |
 
 Example:
