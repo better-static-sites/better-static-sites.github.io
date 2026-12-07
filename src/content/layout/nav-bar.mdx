@@ -2,7 +2,7 @@
 title: Top Nav/Menu Bar
 description: Configurable top navigation bar with dropdowns, theme selector, search, login link, and CTA button.
 order: 3
-version: "0.3.2"
+version: "0.3.3"
 badges: ["component"]
 ---
 
@@ -55,6 +55,7 @@ import { NavBar } from 'astro-better-nav-bar';
 | `logoAriaLabel` | `string` | `Home` | aria-label for logo link |
 | `sectionTitle` | `string` | -- | Section label displayed next to logo |
 | `sectionTitleHref` | `string` | -- | URL the section title links to |
+| `links` | `{ name, href }[]` | `[]` | Plain links before the dropdowns, on desktop and mobile. A link gets `data-current` on pages under its `href`. |
 | `dropdowns` | `Dropdown[]` | `[]` | Dropdown menus (see below) |
 | `showThemeSelector` | `boolean` | `false` | Show the light/dark theme toggle |
 | `showSearch` | `boolean` | `false` | Show a search button (opens native browser search) |

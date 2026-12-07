@@ -54,6 +54,7 @@ import MyLogo from './MyLogo.astro';
 | `logoAriaLabel` | `string` | `'Home'` | Accessible label for the logo link |
 | `sectionTitle` | `string` | — | Text shown next to the logo (e.g. "Docs", "Blog") |
 | `sectionTitleHref` | `string` | `'/'` | URL the section title links to |
+| `links` | `{ name: string; href: string }[]` | `[]` | Plain links shown before the dropdowns, on desktop and mobile. A link is marked `data-current` on every page whose path starts with its `href`. |
 | `dropdowns` | `NavDropdown[]` | `[]` | Dropdown menus; see shape below |
 | `showThemeSelector` | `boolean` | `true` | Show the built-in Light/Dark/System theme selector |
 | `showSearch` | `boolean` | `false` | Show a search icon button |

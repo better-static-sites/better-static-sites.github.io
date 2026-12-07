@@ -1,6 +1,6 @@
 ---
 import SidebarItem from './SidebarItem.astro';
-import { sidebarFor } from './tree.js';
+import { scopeNodes, sidebarFor } from './tree.js';
 
 type FolderBehavior = 'page' | 'unclickable' | 'overview';
 
@@ -10,6 +10,8 @@ interface Props {
   basePath: string;
   folderBehavior?: FolderBehavior;
   overviewLabel?: string;
+  root?: string;
+  linkFolders?: string[];
 }
 
 const {
@@ -18,9 +20,11 @@ const {
   basePath,
   folderBehavior = 'page',
   overviewLabel = 'Overview',
+  root,
+  linkFolders,
 } = Astro.props;
 
-const treeArray = sidebarFor(collection, { basePath, folderBehavior, overviewLabel }, Astro.url.pathname);
+const treeArray = scopeNodes(sidebarFor(collection, { basePath, folderBehavior, overviewLabel }, Astro.url.pathname), { root, linkFolders });
 ---
 
 

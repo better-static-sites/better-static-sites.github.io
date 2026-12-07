@@ -178,6 +178,21 @@ details[open] > .nav-dropdown-summary {
   color: var(--nav-hover, #6366f1);
 }
 
+/* plain links before the dropdowns, styled like a dropdown summary */
+.nav-top-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--nav-text, #ffffff);
+  padding: 0.25rem 0.75rem;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.nav-top-link:hover,
+.nav-top-link[data-current] {
+  color: var(--nav-hover, #6366f1);
+}
+
 /* dropdown panel */
 .nav-dropdown-panel {
   position: absolute;
@@ -430,6 +445,28 @@ details[open] > .nav-dropdown-summary {
 }
 
 .nav-mobile-dropdown-summary:hover {
+  color: var(--nav-text, #ffffff);
+  background-color: #334155;
+}
+
+/* plain links in the mobile bar, styled like a mobile dropdown pill */
+.nav-mobile-top-link {
+  padding: 0.375rem 0.5rem;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: #cbd5e1;
+  background-color: var(--nav-mobile-item-bg, #1e293b);
+  border: 1px solid var(--nav-mobile-item-border, #475569);
+  border-radius: 0.25rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.nav-mobile-top-link:hover,
+.nav-mobile-top-link[data-current] {
   color: var(--nav-text, #ffffff);
   background-color: #334155;
 }

@@ -9,6 +9,7 @@ export interface Props {
   logoAriaLabel?: string;
   sectionTitle?: string;
   sectionTitleHref?: string;
+  links?: NavItem[];
   dropdowns?: NavDropdown[];
   showThemeSelector?: boolean;
   showSearch?: boolean;
@@ -24,6 +25,7 @@ const {
   logoAriaLabel = 'Home',
   sectionTitle,
   sectionTitleHref = '/',
+  links = [],
   dropdowns = [],
   showThemeSelector = true,
   showSearch = false,
@@ -35,6 +37,8 @@ const {
 } = Astro.props as Props;
 
 const activeDropdowns = dropdowns.filter(d => d.items.length > 0);
+// a link is current for every page under its href; with format: 'file', index pages render as /folder.html
+const isCurrent = (href: string) => `${Astro.url.pathname.replace(/\.html$/, '')}/`.startsWith(href) || undefined;
 const hasSearchField = Astro.slots.has('search');
 ---
 
@@ -61,8 +65,11 @@ const hasSearchField = Astro.slots.has('search');
       </div>
     )}
 
-    {activeDropdowns.length > 0 && (
+    {(links.length > 0 || activeDropdowns.length > 0) && (
       <nav id="nav-header-nav" class="nav-dropdowns" aria-label="Site navigation">
+        {links.map(link => (
+          <a href={link.href} class="nav-top-link" data-current={isCurrent(link.href)}>{link.name}</a>
+        ))}
         {activeDropdowns.map(menu => (
           <details class="nav-dropdown-root">
             <summary class="nav-dropdown-summary">{menu.label}</summary>
@@ -105,8 +112,11 @@ const hasSearchField = Astro.slots.has('search');
 
     <slot name="sidebar-toggle" />
 
-    {activeDropdowns.length > 0 && (
+    {(links.length > 0 || activeDropdowns.length > 0) && (
       <div class="nav-mobile-dropdowns">
+        {links.map(link => (
+          <a href={link.href} class="nav-mobile-top-link" data-current={isCurrent(link.href)}>{link.name}</a>
+        ))}
         {activeDropdowns.map(menu => (
           <details class="nav-mobile-dropdown-root nav-dropdown-root">
             <summary class="nav-mobile-dropdown-summary">{menu.label}</summary>

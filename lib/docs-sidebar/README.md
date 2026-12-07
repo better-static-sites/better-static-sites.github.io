@@ -36,6 +36,8 @@ The sidebar renders into whatever element you place it in. The `aside.aside` CSS
 | `basePath` | `string` | required | URL prefix for all links, e.g. `"/docs"`. |
 | `folderBehavior` | `'page' \| 'unclickable' \| 'overview'` | `'page'` | Default behavior for folders that have an index page. See below. |
 | `overviewLabel` | `string` | `'Overview'` | Label for the synthetic overview child in `overview` mode. |
+| `root` | `string` | -- | Folder path, such as `"apis"`. Lists that folder's contents at the top level, with the folder's overview link first. Use it to give a section its own sidebar. |
+| `linkFolders` | `string[]` | `[]` | Folder paths to render as one link to the folder's index page, without children. Use it to point to a section that has its own sidebar. |
 
 ## Folder behavior
 
