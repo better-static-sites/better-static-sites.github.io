@@ -117,4 +117,4 @@ The components import `astro-better-glossary/styles.css`. Override the custom pr
 }
 ```
 
-To reuse the tooltip styles in other components, import the stylesheet globally.
+To reuse the tooltip styles in other components, import the stylesheet globally. Give each reused tooltip an inline `style="display: none"` and a `data-nosnippet` attribute, as `<GlossaryTerm>` does. The inline style keeps the definition out of reader views, such as Firefox Reader View, and `data-nosnippet` keeps the definition out of Google search snippets.

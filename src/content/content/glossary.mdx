@@ -2,7 +2,7 @@
 title: Glossary Terms
 description: Link terms to their definitions with [[term]] syntax, accessible tooltips, and a generated glossary page.
 order: 8
-version: "0.1.1"
+version: "0.1.2"
 badges: ["integration", "component"]
 ---
 
@@ -169,3 +169,5 @@ The components import `astro-better-glossary/styles.css`. Override the custom pr
 ```
 
 Under Tailwind Typography, pass `listClass="not-prose"` to `<Glossary>`.
+
+To reuse the tooltip styles in other components, import the stylesheet globally. Give each reused tooltip an inline `style="display: none"` and a `data-nosnippet` attribute, as `<GlossaryTerm>` does. The inline style keeps the definition out of reader views, such as Firefox Reader View, and `data-nosnippet` keeps the definition out of Google search snippets.

@@ -64,9 +64,10 @@
 }
 
 @media (hover: hover) {
-  .glossary-term:hover:not([data-dismissed]) > .glossary-tooltip { display: block; }
+  .glossary-term:hover:not([data-dismissed]) > .glossary-tooltip { display: block !important; }
 }
-.glossary-term:has(> a:focus-visible):not([data-dismissed]) > .glossary-tooltip { display: block; }
+/* !important beats the inline display:none on the tooltip */
+.glossary-term:has(> a:focus-visible):not([data-dismissed]) > .glossary-tooltip { display: block !important; }
 
 .glossary-list {
   display: grid;
