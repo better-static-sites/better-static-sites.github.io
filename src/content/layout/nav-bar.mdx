@@ -55,10 +55,12 @@ import { NavBar } from 'astro-better-nav-bar';
 | `logoAriaLabel` | `string` | `Home` | aria-label for logo link |
 | `sectionTitle` | `string` | -- | Section label displayed next to logo |
 | `sectionTitleHref` | `string` | -- | URL the section title links to |
+| `sections` | `{ name, href, current? }[]` | `[]` | Turn the section title into a menu of these links. On mobile, the menu renders as the first pill. Mark the active section with `current: true` (since 0.4.0) |
 | `links` | `{ name, href }[]` | `[]` | Plain links before the dropdowns, on desktop and mobile. A link gets `data-current` on pages under its `href`. |
 | `dropdowns` | `Dropdown[]` | `[]` | Dropdown menus (see below) |
 | `showThemeSelector` | `boolean` | `false` | Show the light/dark theme toggle |
 | `showSearch` | `boolean` | `false` | Show a search button (opens native browser search) |
+| `searchPosition` | `'start' \| 'end'` | `'start'` | Put the `search` slot after the section title (`start`) or before the theme selector (`end`). With `end`, the links and dropdowns sit next to the section title (since 0.4.0) |
 | `loginHref` | `string` | -- | URL for the "Log in" link |
 | `loginLabel` | `string` | `Log in` | Text for the login link |
 | `ctaHref` | `string` | -- | URL for the CTA button |
@@ -72,7 +74,7 @@ import { NavBar } from 'astro-better-nav-bar';
 | `logo` | Logo element (image, SVG, or Astro component) |
 | `sidebar-toggle` | Renders at the left of the mobile bar; use for a docs sidebar hamburger |
 | `extra-actions` | Additional items in the desktop and mobile action area |
-| `search` | Search field shown after the section title on desktop; replaces the desktop search icon (since 0.3.0) |
+| `search` | Search field shown on desktop, placed by `searchPosition`; replaces the desktop search icon (since 0.3.0) |
 
 ## Sidebar toggle
 
@@ -134,9 +136,11 @@ Then wire up the sidebar in CSS:
 Each dropdown takes a `label` (the button text) and an `items` array:
 
 ```ts
-type DropdownItem = { name: string; href: string };
+type DropdownItem = { name: string; href: string; current?: boolean };
 type Dropdown = { label: string; items: DropdownItem[] };
 ```
+
+An item with `current: true` gets `aria-current="true"` and a bold, accent-colored label (since 0.4.0).
 
 ```astro
 <NavBar

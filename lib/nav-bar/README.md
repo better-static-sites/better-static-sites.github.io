@@ -54,10 +54,12 @@ import MyLogo from './MyLogo.astro';
 | `logoAriaLabel` | `string` | `'Home'` | Accessible label for the logo link |
 | `sectionTitle` | `string` | — | Text shown next to the logo (e.g. "Docs", "Blog") |
 | `sectionTitleHref` | `string` | `'/'` | URL the section title links to |
+| `sections` | `{ name: string; href: string; current?: boolean }[]` | `[]` | When set, the section title opens a menu of these links instead of linking to `sectionTitleHref`. On mobile, the menu renders as the first pill. Mark the active section with `current: true`. |
 | `links` | `{ name: string; href: string }[]` | `[]` | Plain links shown before the dropdowns, on desktop and mobile. A link is marked `data-current` on every page whose path starts with its `href`. |
 | `dropdowns` | `NavDropdown[]` | `[]` | Dropdown menus; see shape below |
 | `showThemeSelector` | `boolean` | `true` | Show the built-in Light/Dark/System theme selector |
 | `showSearch` | `boolean` | `false` | Show a search icon button |
+| `searchPosition` | `'start' \| 'end'` | `'start'` | Where the `search` slot renders on desktop. `start` puts the field after the section title. `end` puts the field before the theme selector, and the links and dropdowns move next to the section title. Focus order follows the visual order in both cases. |
 | `loginHref` | `string` | — | If provided, renders a login link |
 | `loginLabel` | `string` | `'Log In'` | Text for the login link |
 | `ctaHref` | `string` | — | If provided, renders a CTA button |
@@ -69,9 +71,11 @@ import MyLogo from './MyLogo.astro';
 ```ts
 interface NavDropdown {
   label: string;
-  items: { name: string; href: string }[];
+  items: { name: string; href: string; current?: boolean }[];
 }
 ```
+
+An item with `current: true` renders with `aria-current="true"` and a bold, accent-colored label.
 
 Dropdowns with zero items are silently omitted.
 
@@ -82,7 +86,7 @@ Dropdowns with zero items are silently omitted.
 | `logo` | Logo SVG or image. Rendered inside a link to `logoHref`. |
 | `sidebar-toggle` | Optional button to open a docs sidebar. Rendered at the left of the mobile bar. |
 | `extra-actions` | Additional items injected before the search/theme/login/CTA cluster in the desktop action area. |
-| `search` | Optional search field rendered right after the section title on desktop. When filled, it replaces the desktop search icon; the mobile icon still shows if `showSearch` is `true`. |
+| `search` | Optional search field rendered on desktop, after the section title or before the theme selector (see `searchPosition`). When filled, it replaces the desktop search icon; the mobile icon still shows if `showSearch` is `true`. |
 
 ## Section title per page
 

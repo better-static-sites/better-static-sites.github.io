@@ -1,7 +1,7 @@
 ---
 import ThemeSelector from './ThemeSelector.astro';
 
-interface NavItem { name: string; href: string; }
+interface NavItem { name: string; href: string; current?: boolean; }
 interface NavDropdown { label: string; items: NavItem[]; }
 
 export interface Props {
@@ -9,10 +9,12 @@ export interface Props {
   logoAriaLabel?: string;
   sectionTitle?: string;
   sectionTitleHref?: string;
+  sections?: NavItem[];
   links?: NavItem[];
   dropdowns?: NavDropdown[];
   showThemeSelector?: boolean;
   showSearch?: boolean;
+  searchPosition?: 'start' | 'end';
   loginHref?: string;
   loginLabel?: string;
   ctaHref?: string;
@@ -25,10 +27,12 @@ const {
   logoAriaLabel = 'Home',
   sectionTitle,
   sectionTitleHref = '/',
+  sections = [],
   links = [],
   dropdowns = [],
   showThemeSelector = true,
   showSearch = false,
+  searchPosition = 'start',
   loginHref,
   loginLabel = 'Log In',
   ctaHref,
@@ -40,12 +44,14 @@ const activeDropdowns = dropdowns.filter(d => d.items.length > 0);
 // a link is current for every page under its href; with format: 'file', index pages render as /folder.html
 const isCurrent = (href: string) => `${Astro.url.pathname.replace(/\.html$/, '')}/`.startsWith(href) || undefined;
 const hasSearchField = Astro.slots.has('search');
+// end puts the search field beside the actions, so the links sit next to the brand
+const searchAtEnd = searchPosition === 'end';
 ---
 
 <div id="main-header" class="nav-header">
 
   <!-- Desktop bar (lg and above) -->
-  <div class="nav-desktop">
+  <div class:list={['nav-desktop', searchAtEnd && 'nav-desktop--search-end']}>
 
     <div class="nav-brand">
       <a href={logoHref} class="nav-logo-link" aria-label={logoAriaLabel}>
@@ -54,12 +60,27 @@ const hasSearchField = Astro.slots.has('search');
       {sectionTitle && (
         <>
           <span class="nav-brand-sep" aria-hidden="true">/</span>
-          <a href={sectionTitleHref} class="nav-brand-title">{sectionTitle}</a>
+          {sections.length > 0 ? (
+            <details class="nav-dropdown-root">
+              <summary class="nav-brand-title nav-brand-summary">{sectionTitle}</summary>
+              <div class="nav-dropdown-panel nav-dropdown-panel--left">
+                <ul class="nav-dropdown-list">
+                  {sections.map(item => (
+                    <li class="nav-dropdown-item">
+                      <a href={item.href} class="nav-dropdown-link" aria-current={item.current ? 'true' : undefined}>{item.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          ) : (
+            <a href={sectionTitleHref} class="nav-brand-title">{sectionTitle}</a>
+          )}
         </>
       )}
     </div>
 
-    {hasSearchField && (
+    {hasSearchField && !searchAtEnd && (
       <div class="nav-search">
         <slot name="search" />
       </div>
@@ -73,11 +94,11 @@ const hasSearchField = Astro.slots.has('search');
         {activeDropdowns.map(menu => (
           <details class="nav-dropdown-root">
             <summary class="nav-dropdown-summary">{menu.label}</summary>
-            <div class="nav-dropdown-panel">
+            <div class:list={['nav-dropdown-panel', searchAtEnd && 'nav-dropdown-panel--left']}>
               <ul class="nav-dropdown-list">
                 {menu.items.map(item => (
                   <li class="nav-dropdown-item">
-                    <a href={item.href} class="nav-dropdown-link">{item.name}</a>
+                    <a href={item.href} class="nav-dropdown-link" aria-current={item.current ? 'true' : undefined}>{item.name}</a>
                   </li>
                 ))}
               </ul>
@@ -89,6 +110,11 @@ const hasSearchField = Astro.slots.has('search');
 
     <div class="nav-actions">
       <slot name="extra-actions" />
+      {hasSearchField && searchAtEnd && (
+        <div class="nav-search">
+          <slot name="search" />
+        </div>
+      )}
       {showSearch && !hasSearchField && (
         <button class="nav-icon-btn nav-search-btn" aria-label="Search" data-widget="search-button">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
@@ -112,8 +138,23 @@ const hasSearchField = Astro.slots.has('search');
 
     <slot name="sidebar-toggle" />
 
-    {(links.length > 0 || activeDropdowns.length > 0) && (
+    {(links.length > 0 || activeDropdowns.length > 0 || sections.length > 0) && (
       <div class="nav-mobile-dropdowns">
+        {/* the brand is hidden on mobile, so the section menu leads the pills */}
+        {sectionTitle && sections.length > 0 && (
+          <details class="nav-mobile-dropdown-root nav-dropdown-root">
+            <summary class="nav-mobile-dropdown-summary">{sectionTitle}</summary>
+            <div class="nav-dropdown-panel nav-dropdown-panel--left">
+              <ul class="nav-dropdown-list">
+                {sections.map(item => (
+                  <li class="nav-dropdown-item">
+                    <a href={item.href} class="nav-dropdown-link" aria-current={item.current ? 'true' : undefined}>{item.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        )}
         {links.map(link => (
           <a href={link.href} class="nav-mobile-top-link" data-current={isCurrent(link.href)}>{link.name}</a>
         ))}
@@ -124,7 +165,7 @@ const hasSearchField = Astro.slots.has('search');
               <ul class="nav-dropdown-list">
                 {menu.items.map(item => (
                   <li class="nav-dropdown-item">
-                    <a href={item.href} class="nav-dropdown-link">{item.name}</a>
+                    <a href={item.href} class="nav-dropdown-link" aria-current={item.current ? 'true' : undefined}>{item.name}</a>
                   </li>
                 ))}
               </ul>

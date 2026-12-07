@@ -99,8 +99,15 @@
   transition: color 0.15s ease-in;
 }
 
-.nav-brand-title:hover {
+.nav-brand-title:hover,
+details[open] > .nav-brand-summary {
   color: var(--nav-text-muted, #94a3b8);
+}
+
+/* section title as a menu (sections prop) */
+.nav-brand-summary {
+  display: flex;
+  align-items: center;
 }
 
 /* inline search field after the brand (search slot) */
@@ -119,6 +126,28 @@
   z-index: 50;
 }
 
+/* searchPosition="end": links follow the brand, search joins the actions */
+.nav-desktop--search-end .nav-dropdowns {
+  margin-left: 1.5rem;
+}
+
+.nav-desktop--search-end .nav-actions {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.nav-desktop--search-end .nav-search {
+  margin-left: 0;
+  min-width: 8rem;
+}
+
+/* only the search field gives up width */
+.nav-desktop--search-end .nav-actions > :not(.nav-search) {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 /* ---------------------------------------------------------------
    Shared dropdown primitives (desktop + mobile)
 --------------------------------------------------------------- */
@@ -129,19 +158,22 @@
 
 /* chevron arrow via CSS */
 .nav-dropdown-summary,
-.nav-mobile-dropdown-summary {
+.nav-mobile-dropdown-summary,
+.nav-brand-summary {
   list-style: none;
   cursor: pointer;
   user-select: none;
 }
 
 .nav-dropdown-summary::-webkit-details-marker,
-.nav-mobile-dropdown-summary::-webkit-details-marker {
+.nav-mobile-dropdown-summary::-webkit-details-marker,
+.nav-brand-summary::-webkit-details-marker {
   display: none;
 }
 
 .nav-dropdown-summary::after,
-.nav-mobile-dropdown-summary::after {
+.nav-mobile-dropdown-summary::after,
+.nav-brand-summary::after {
   content: '';
   display: inline-block;
   width: 0.375rem;
@@ -156,7 +188,8 @@
 }
 
 details[open] > .nav-dropdown-summary::after,
-details[open] > .nav-mobile-dropdown-summary::after {
+details[open] > .nav-mobile-dropdown-summary::after,
+details[open] > .nav-brand-summary::after {
   transform: rotate(-135deg);
   margin-bottom: -0.125rem;
 }
@@ -263,6 +296,16 @@ details[open] > .nav-dropdown-summary {
 
 .dark .nav-dropdown-link:hover {
   background-color: var(--nav-dropdown-hover-bg-dark, #1e293b);
+  color: var(--nav-dropdown-hover-text-dark, #818cf8);
+}
+
+/* items passed with current: true */
+.nav-dropdown-link[aria-current] {
+  font-weight: 700;
+  color: var(--nav-dropdown-hover-text, #4338ca);
+}
+
+.dark .nav-dropdown-link[aria-current] {
   color: var(--nav-dropdown-hover-text-dark, #818cf8);
 }
 
