@@ -64,12 +64,15 @@
 
 <script>
   class NavThemeSelector extends HTMLElement {
+    // fallback when storage is blocked, so the choice lasts for the page
+    theme = 'system';
+
     connectedCallback() {
       const mobileBtn = this.querySelector('.nav-theme-mobile-btn');
       const optionBtns = this.querySelectorAll('.nav-theme-option');
       const details = this.querySelector('.nav-theme-details') as HTMLDetailsElement | null;
 
-      const getTheme = () => localStorage.getItem('theme') || 'system';
+      const getTheme = () => { try { return localStorage.getItem('theme') || this.theme; } catch { return this.theme; } };
       this.applyTheme(getTheme());
 
       mobileBtn?.addEventListener('click', () => {
@@ -98,7 +101,8 @@
     }
 
     applyTheme(theme: string) {
-      localStorage.setItem('theme', theme);
+      this.theme = theme;
+      try { localStorage.setItem('theme', theme); } catch { /* blocked site data */ }
       const isDark = theme === 'system'
         ? window.matchMedia('(prefers-color-scheme: dark)').matches
         : theme === 'dark';
