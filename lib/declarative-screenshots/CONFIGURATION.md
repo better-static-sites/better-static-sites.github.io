@@ -308,6 +308,8 @@ beforeAll: async (context) => {
 
 Called before each individual screenshot. Receives the Playwright `Page` (already navigated to the target URL) and a spec object `{ url, name, highlights, colorScheme, timings }`. `timings` is an object only when `SCREENSHOT_TIMING=1` is set. Add `<stage>: <milliseconds>` entries to it, and the progress line prints them after the capture phases. With `colorScheme: 'both'`, the hook runs once per scheme. Use `colorScheme` to set app state that `prefers-color-scheme` doesn't control, such as a theme cookie. Use this to dismiss notifications, close modals, or set up per-page state.
 
+The browser context ignores each page's Content Security Policy, so `page.addStyleTag` and `page.addScriptTag` work on pages with a strict `style-src` or `script-src`, in `0.8.5` and later.
+
 ```js
 beforeScreenshot: async (page, { url, name }) => {
   await page.evaluate(() => {
