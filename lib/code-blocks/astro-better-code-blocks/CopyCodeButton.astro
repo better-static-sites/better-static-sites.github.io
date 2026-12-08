@@ -39,7 +39,9 @@
     #timeout: number | undefined;
 
     connectedCallback() {
-      this.innerHTML = `<button class="ccb-btn" title="Copy contents">${svgUse('#ccb-copy')}</button>`;
+      // aria-label keeps the ::after label out of the name; status span announces copies
+      this.innerHTML = `<button class="ccb-btn" title="Copy contents" aria-label="Copy contents">${svgUse('#ccb-copy')}</button>`
+        + `<span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></span>`;
       this.querySelector('button')!.addEventListener('click', () => this.#handleCopy());
     }
 
@@ -65,10 +67,13 @@
       navigator.clipboard.writeText(text).then(() => {
         const btn = this.querySelector('button')!;
         btn.innerHTML = svgUse('#ccb-check');
+        const status = this.querySelector('[role="status"]')!;
+        status.textContent = 'Copied';
         wrapper!.classList.add('ccb-active');
         clearTimeout(this.#timeout);
         this.#timeout = window.setTimeout(() => {
           btn.innerHTML = svgUse('#ccb-copy');
+          status.textContent = '';
           wrapper!.classList.remove('ccb-active');
         }, 1500);
       }).catch(err => console.error('Failed to copy:', err));

@@ -117,4 +117,22 @@ The components import `astro-better-glossary/styles.css`. Override the custom pr
 }
 ```
 
+The package sets its defaults on `:where(:root)`, so a plain `:root` rule in your stylesheet wins in any load order. The stylesheet reads the following custom properties:
+
+| Property | Default | Controls |
+|----------|---------|----------|
+| `--glossary-accent` | `light-dark(#4338ca, #818cf8)` | Dotted underline on terms and the color of links in glossary entries |
+| `--glossary-tooltip-bg` | `light-dark(#0f172a, #334155)` | Tooltip background |
+| `--glossary-tooltip-fg` | `#ffffff` | Tooltip text |
+| `--glossary-tooltip-max-width` | `24rem` | Tooltip maximum width |
+| `--glossary-tooltip-z` | `100` | Tooltip stacking order |
+| `--glossary-tooltip-shadow` | `0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)` | Tooltip `box-shadow`, such as a drop shadow or a ring |
+| `--glossary-entry-bg` | `light-dark(#ffffff, #0f172a)` | Glossary entry card background |
+| `--glossary-entry-border` | `light-dark(#cbd5e1, #475569)` | Glossary entry card border |
+| `--glossary-entry-text` | `light-dark(#334155, #cbd5e1)` | Entry definition text |
+| `--glossary-entry-muted` | `light-dark(#475569, #94a3b8)` | Entry metadata text |
+| `--glossary-entry-min-width` | `16rem` | Minimum card width in the default auto-fill grid |
+| `--glossary-entry-link-hover` | `--glossary-accent` | Hover color of links in glossary entries |
+| `--glossary-list-columns` | `repeat(auto-fill, minmax(min(var(--glossary-entry-min-width), 100%), 1fr))` | `grid-template-columns` of the glossary list. Set the property in media queries for fixed column counts. |
+
 To reuse the tooltip styles in other components, import the stylesheet globally. Give each reused tooltip an inline `style="display: none"` and a `data-nosnippet` attribute, as `<GlossaryTerm>` does. The inline style keeps the definition out of reader views, such as Firefox Reader View, and `data-nosnippet` keeps the definition out of Google search snippets.

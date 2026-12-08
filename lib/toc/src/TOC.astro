@@ -2,11 +2,12 @@
 interface Props {
   maxDepth?: number;
   class?: string;
+  label?: string;
 }
-const { maxDepth = 4, class: className } = Astro.props;
+const { maxDepth = 4, class: className, label } = Astro.props;
 ---
 
-<nav id="toc-container" data-server-toc data-max-depth={maxDepth} class={className}></nav>
+<nav id="toc-container" data-server-toc data-max-depth={maxDepth} class={className} aria-label={label}></nav>
 
 <script>
   // Hide the nearest [data-toc-aside] ancestor if the TOC is empty.

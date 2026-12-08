@@ -8,7 +8,9 @@
   To also support OS dark mode, add a prefers-color-scheme media query in your
   project CSS that re-declares the .dark rules below, or sets the .dark class.
 
-  All colors are driven by --admonition-color, set inline by the component.
+  All colors are driven by --admonition-color, which the component sets inline from
+  --admonition-<type>-color (falling back to the type's configured color). Title and
+  badge text use --admonition-<type>-text when set.
 */
 
 /* ---------------------------------------------------------------
@@ -31,11 +33,11 @@
 .admonition-title {
   display: flex;
   align-items: center;
-  color: var(--admonition-color, #3b82f6);
+  color: var(--admonition-text, var(--admonition-color, #3b82f6));
 }
 
 .dark .admonition-title {
-  color: color-mix(in srgb, var(--admonition-color, #3b82f6) 70%, white);
+  color: var(--admonition-text, color-mix(in srgb, var(--admonition-color, #3b82f6) 70%, white));
 }
 
 .admonition-title-bold {
@@ -72,10 +74,10 @@
   font-weight: 600;
   border-radius: 4px;
   border: 1px solid color-mix(in srgb, var(--admonition-color, #3b82f6) 40%, transparent);
-  color: var(--admonition-color, #3b82f6);
+  color: var(--admonition-text, var(--admonition-color, #3b82f6));
 }
 
 .dark .admonition-badge {
-  color: color-mix(in srgb, var(--admonition-color, #3b82f6) 80%, white);
+  color: var(--admonition-text, color-mix(in srgb, var(--admonition-color, #3b82f6) 80%, white));
   border-color: color-mix(in srgb, var(--admonition-color, #3b82f6) 50%, transparent);
 }

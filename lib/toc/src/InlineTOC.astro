@@ -1,8 +1,9 @@
 ---
 interface Props {
   maxDepth?: number;
+  label?: string;
 }
-const { maxDepth = 4 } = Astro.props;
+const { maxDepth = 4, label } = Astro.props;
 ---
 
 <details class="toc-inline not-prose" data-toc-inline data-markdown-ignore>
@@ -13,7 +14,7 @@ const { maxDepth = 4 } = Astro.props;
     On this page
   </summary>
   <div class="toc-inline-body">
-    <nav data-server-toc data-max-depth={maxDepth}></nav>
+    <nav data-server-toc data-max-depth={maxDepth} aria-label={label}></nav>
   </div>
 </details>
 

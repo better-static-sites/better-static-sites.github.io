@@ -58,6 +58,7 @@ To skip the TOC on a specific page, omit `<TOC>` from that page's layout slot, o
 |------|------|---------|-------------|
 | `maxDepth` | `number` | `4` | Deepest heading level to include (2 = h2 only, 4 = h2–h4). |
 | `class` | `string` | — | CSS classes applied to the `<nav>` container. |
+| `label` | `string` | — | `aria-label` for the `<nav>` landmark, such as `On this page`. Omitted when unset. |
 
 ```astro
 <TOC maxDepth={3} class="overflow-y-auto max-h-screen" />
@@ -138,12 +139,12 @@ Default is `4` (h2–h4 and API markers one level below their enclosing heading)
 The TOC is a nested `<ul>` list. Active entries (managed by the scroll spy) receive an `active` class on their `[data-widget="scroll-spy-item"]` wrapper:
 
 ```html
-<ul id="toc-list" class="space-y-3 pt-4" data-widget="scroll-spy">
+<ul id="toc-list" class="space-y-[...] pt-[...]" data-widget="scroll-spy">
   <li>
     <div class="group" data-widget="scroll-spy-item">
-      <a href="#overview" class="block font-medium text-slate-600 text-sm ...">Overview</a>
+      <a href="#overview" class="block ... font-medium text-sm ...">Overview</a>
     </div>
-    <ul class="space-y-2 ml-4 pt-2" data-widget="scroll-spy">
+    <ul class="space-y-[...] ml-[...] pt-[...]" data-widget="scroll-spy">
       <li>
         <div class="group" data-widget="scroll-spy-item">
           <a href="#details" class="...">Details</a>
@@ -155,3 +156,43 @@ The TOC is a nested `<ul>` list. Active entries (managed by the scroll spy) rece
 ```
 
 The classes on `<a>` and `<ul>` elements are Tailwind utility classes. If you are not using Tailwind, you can target the `data-widget` attributes for styling instead.
+
+## Theme variables
+
+The utility classes on the generated links and lists read CSS custom properties, so you can restyle the TOC by setting variables instead of overriding package markup. Every variable is optional, and the fallback reproduces the stock look. The light and dark defaults come from separate `dark:` utilities, so when you set a color variable for one mode, set it for the other too (for example in `:root` and `.dark`).
+
+The `<TOC>` and `<InlineTOC>` components share the same generated markup. To style only one of them, set the variables on a wrapper, such as your `[data-toc-aside]` element or `.toc-inline`.
+
+| Variable | Default (light / dark) | Styles |
+|----------|------------------------|--------|
+| `--abt-toc-link-color` | `slate-600` / `slate-400` | Link text color. |
+| `--abt-toc-hover-color` | `slate-800` / `slate-100` | Link text color on hover. |
+| `--abt-toc-active-color` | `indigo-600` / `indigo-400` | Text color of the scroll spy's active link. |
+| `--abt-toc-active-hover-color` | `--abt-toc-hover-color` | Text color of the active link on hover. |
+| `--abt-toc-active-weight` | `500` (API links inherit) | Font weight of the active link. |
+| `--abt-toc-link-padding` | `0` | Padding around each link. |
+| `--abt-toc-accent-width` | `0` | Width of the left border on each link. |
+| `--abt-toc-accent-color` | `transparent` | Color of the left border. |
+| `--abt-toc-active-accent-color` | `--abt-toc-accent-color` | Color of the left border on the active link. |
+| `--abt-toc-item-gap` | `calc(var(--spacing) * 2)` | Vertical space between items in a list. |
+| `--abt-toc-padding-top` | `calc(var(--spacing) * 4)` | Top padding of the top-level list. |
+| `--abt-toc-nested-padding-top` | `calc(var(--spacing) * 2)` | Top padding of each nested list. |
+| `--abt-toc-indent` | `calc(var(--spacing) * 4)` | Left margin of each nested list. |
+
+Colors default to the Tailwind palette variables, such as `var(--color-slate-600)`.
+
+An accent bar on the active link:
+
+```css
+:root {
+  --abt-toc-link-padding: 0.125rem 0.5rem;
+  --abt-toc-accent-width: 3px;
+  --abt-toc-active-accent-color: #0284c7;
+  --abt-toc-active-color: #075985;
+  --abt-toc-active-weight: 700;
+}
+.dark {
+  --abt-toc-active-accent-color: #38bdf8;
+  --abt-toc-active-color: #7dd3fc;
+}
+```

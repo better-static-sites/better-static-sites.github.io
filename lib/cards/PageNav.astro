@@ -86,24 +86,24 @@ const nextTitle: string | null = nextEntry ? await remark.parseInline(nextEntry.
   <div class="grid grid-cols-2 gap-4">
     {prevEntry ? (
       <a href={prevHref}
-        class="group flex items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 no-underline hover:border-indigo-500 dark:hover:border-indigo-400 transition-colors">
-        <span class="text-2xl leading-none text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors shrink-0" aria-hidden="true">&larr;</span>
+        class="abc-pagenav-link group flex items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 no-underline hover:border-[color:var(--abc-card-hover-border,var(--color-indigo-500))] dark:hover:border-[color:var(--abc-card-hover-border,var(--color-indigo-400))] hover:[box-shadow:var(--abc-card-hover-ring,revert-layer)] focus-visible:[outline:var(--abc-card-focus-outline,revert-layer)] focus-visible:[outline-offset:var(--abc-card-focus-offset,revert-layer)] transition-colors">
+        <span class="text-2xl leading-none text-[color:var(--abc-card-muted,var(--color-slate-300))] dark:text-[color:var(--abc-card-muted,var(--color-slate-600))] group-hover:text-[color:var(--abc-card-arrow-hover,var(--abc-card-hover-text,var(--color-indigo-500)))] dark:group-hover:text-[color:var(--abc-card-arrow-hover,var(--abc-card-hover-text,var(--color-indigo-400)))] transition-colors shrink-0" aria-hidden="true">&larr;</span>
         <div class="min-w-0">
-          <div class="text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">Previous</div>
-          <div class="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate"
+          <div class="text-xs font-semibold uppercase tracking-wide text-[color:var(--abc-card-muted,var(--color-slate-400))] dark:text-[color:var(--abc-card-muted,var(--color-slate-500))]">Previous</div>
+          <div class="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-[color:var(--abc-card-hover-text,var(--color-indigo-600))] dark:group-hover:text-[color:var(--abc-card-hover-text,var(--color-indigo-400))] truncate"
             set:html={prevTitle} />
         </div>
       </a>
     ) : <div />}
     {nextEntry ? (
       <a href={nextHref}
-        class="group flex items-center justify-end gap-3 rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 text-right no-underline hover:border-indigo-500 dark:hover:border-indigo-400 transition-colors">
+        class="abc-pagenav-link group flex items-center justify-end gap-3 rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 text-right no-underline hover:border-[color:var(--abc-card-hover-border,var(--color-indigo-500))] dark:hover:border-[color:var(--abc-card-hover-border,var(--color-indigo-400))] hover:[box-shadow:var(--abc-card-hover-ring,revert-layer)] focus-visible:[outline:var(--abc-card-focus-outline,revert-layer)] focus-visible:[outline-offset:var(--abc-card-focus-offset,revert-layer)] transition-colors">
         <div class="min-w-0">
-          <div class="text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">Next</div>
-          <div class="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate"
+          <div class="text-xs font-semibold uppercase tracking-wide text-[color:var(--abc-card-muted,var(--color-slate-400))] dark:text-[color:var(--abc-card-muted,var(--color-slate-500))]">Next</div>
+          <div class="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-[color:var(--abc-card-hover-text,var(--color-indigo-600))] dark:group-hover:text-[color:var(--abc-card-hover-text,var(--color-indigo-400))] truncate"
             set:html={nextTitle} />
         </div>
-        <span class="text-2xl leading-none text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors shrink-0" aria-hidden="true">&rarr;</span>
+        <span class="text-2xl leading-none text-[color:var(--abc-card-muted,var(--color-slate-300))] dark:text-[color:var(--abc-card-muted,var(--color-slate-600))] group-hover:text-[color:var(--abc-card-arrow-hover,var(--abc-card-hover-text,var(--color-indigo-500)))] dark:group-hover:text-[color:var(--abc-card-arrow-hover,var(--abc-card-hover-text,var(--color-indigo-400)))] transition-colors shrink-0" aria-hidden="true">&rarr;</span>
       </a>
     ) : <div />}
   </div>

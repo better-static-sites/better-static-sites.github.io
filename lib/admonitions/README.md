@@ -115,6 +115,28 @@ interface AdmonitionTypeConfig {
 }
 ```
 
+## Theming
+
+Each type reads two optional CSS custom properties, named after the type key. Set them anywhere above the admonition, such as `:root`, with a plain rule. No `!important` or extra specificity is needed.
+
+| Property | Default | Controls |
+|----------|---------|----------|
+| `--admonition-<type>-color` | the type's `color` config | Left border, background tint, icon, badge border, and the default text color |
+| `--admonition-<type>-text` | unset: `--admonition-<type>-color` in light mode, that color mixed 70% with white (title) or 80% with white (badge) in dark mode | Title and badge text color, in both modes |
+
+```css
+:root {
+  --admonition-note-color: #0284c7;
+  --admonition-danger-color: #b91c1c;
+}
+/* darker text in light mode only; dark mode keeps the mixed default */
+:root:not(.dark) {
+  --admonition-note-text: #075985;
+}
+```
+
+The component sets `--admonition-color` and `--admonition-text` inline from these properties, so read those two inside your own admonition rules.
+
 ## Dark mode
 
 The stylesheet supports both `@media (prefers-color-scheme: dark)` and a `.dark` ancestor class. If your project uses Tailwind's class-based dark mode, both are covered automatically.

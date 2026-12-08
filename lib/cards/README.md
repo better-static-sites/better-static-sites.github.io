@@ -103,3 +103,35 @@ Or override frontmatter on a specific instance:
 | `collection` | `string` | `'docs'` | Astro content collection name |
 | `prev` | `string` | frontmatter `prev` | Path to the previous page (relative filename, collection-relative, or absolute `/`) |
 | `next` | `string` | frontmatter `next` | Path to the next page |
+
+## Theming
+
+Cards and PageNav links read optional CSS custom properties through Tailwind arbitrary-value utilities. Each default reproduces the original utility class, so nothing needs to be defined. Set the properties on `:root`, and again on `.dark` for dark-mode values, with a plain rule. No `!important` or extra specificity is needed.
+
+| Property | Default | Controls |
+|----------|---------|----------|
+| `--abc-card-hover-border` | `indigo-500` (dark: `indigo-600` on full cards, `indigo-500` on compact and quickstart cards, `indigo-400` on PageNav) | Border color on hover |
+| `--abc-card-hover-ring` | none (`revert-layer`) | `box-shadow` on hover, such as `inset 0 0 0 1px <color>` to thicken the border without shifting layout |
+| `--abc-card-hover-bg` | `slate-300` on full cards, `slate-100` on compact and quickstart cards (dark: `slate-700`, `slate-800`) | Card background on hover. PageNav links have no fill and ignore this property. |
+| `--abc-card-hover-text` | `indigo-500` on cards, `indigo-600` on PageNav titles (dark: `indigo-400`) | Title color on hover. Set to `currentColor` to keep the resting title color. |
+| `--abc-card-arrow-hover` | `--abc-card-hover-text`, then `indigo-500` (dark: `indigo-400`) | PageNav arrow color on hover |
+| `--abc-card-muted` | `slate-400` (dark: `slate-500`) for the version line and the Previous and Next labels; `slate-300` (dark: `slate-600`) for PageNav arrows | Secondary text color |
+| `--abc-card-focus-outline` | browser default (`revert-layer`) | `outline` on keyboard focus, such as `2px solid <color>` |
+| `--abc-card-focus-offset` | browser default (`revert-layer`) | `outline-offset` on keyboard focus |
+
+```css
+:root {
+  --abc-card-hover-border: #0284c7;
+  --abc-card-hover-ring: inset 0 0 0 1px #0284c7;
+  --abc-card-hover-text: currentColor;
+  --abc-card-focus-outline: 2px solid #0284c7;
+  --abc-card-focus-offset: 2px;
+}
+.dark {
+  --abc-card-muted: #94a3b8;
+}
+```
+
+Each card link has the class `abc-card`, and each PageNav link has the class `abc-pagenav-link`, for rules the properties don't cover.
+
+The defaults read Tailwind v4 theme variables such as `--color-indigo-500`, so the cards require Tailwind v4. Add the package files to Tailwind's sources, for example `@source "../node_modules/astro-better-cards";`.

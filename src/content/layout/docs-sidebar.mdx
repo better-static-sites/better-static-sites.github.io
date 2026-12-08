@@ -2,7 +2,7 @@
 title: Navigation Sidebar
 description: Auto-building docs sidebar from a content collection, with tree expansion and active-page tracking.
 order: 1
-version: "1.3.0"
+version: "1.4.0"
 badges: ["component"]
 ---
 
@@ -36,7 +36,45 @@ npm install astro-better-docs-sidebar
 The sidebar requires Tailwind for its internal `<style>` block.
 The component renders `<nav class="abt-sidebar">`, and every style is scoped to that class, so the sidebar works in any wrapper.
 Wrap it in an `<aside>` with the `aside` class for the default width, border, and background, or let it render inline.
-To override a style, target `nav.abt-sidebar`, such as `nav.abt-sidebar a[aria-current="page"]`.
+
+### Theme the sidebar
+
+The sidebar exposes CSS custom properties for its colors, weights, and focus ring.
+Set them on `:root` or any ancestor of the sidebar. Each variable falls back to the default below, so set only the ones you change.
+Light and dark mode read the same variable, so set the dark value in a `.dark` rule:
+
+| Variable | Default (light / dark) | Styles |
+|----------|------------------------|--------|
+| `--abt-sidebar-text` | slate-700 / slate-400 | link and label text |
+| `--abt-sidebar-hover-bg` | slate-100 / slate-800 | hover fill on links, folder rows, and the chevron |
+| `--abt-sidebar-hover-text` | indigo-600 / indigo-400 | link and label text on hover |
+| `--abt-sidebar-current-text` | indigo-600 / indigo-400 | current page text |
+| `--abt-sidebar-current-bg` | indigo-50 / indigo-950 at 40% | current page fill |
+| `--abt-sidebar-current-weight` | `600` | current page font weight |
+| `--abt-sidebar-current-radius` | `0.25rem` | current page corner radius |
+| `--abt-sidebar-ancestor-text` | slate-900 / white | text of folders and links above the current page |
+| `--abt-sidebar-ancestor-weight` | `600` | font weight of folders and links above the current page |
+| `--abt-sidebar-chevron` | gray-400 | folder chevron |
+| `--abt-sidebar-chevron-current` | indigo-500 | chevron of the folders that contain the current page |
+| `--abt-sidebar-chevron-hover` | slate-700 / slate-200 | chevron on hover, in an open folder with a link |
+| `--abt-sidebar-focus` | indigo-600 / indigo-400 | keyboard focus ring on links and folder rows |
+
+The following example sets a blue hover fill and current page:
+
+```css
+:root {
+  --abt-sidebar-hover-bg: #e0f2fe;
+  --abt-sidebar-current-text: #075985;
+  --abt-sidebar-current-bg: #bae6fd;
+}
+.dark {
+  --abt-sidebar-hover-bg: rgb(14 165 233 / 0.2);
+  --abt-sidebar-current-text: #7dd3fc;
+  --abt-sidebar-current-bg: rgb(56 189 248 / 0.14);
+}
+```
+
+Links and folder rows show a 2px focus ring inset by 2px, so a scrolling container doesn't clip the ring.
 
 ## Setup
 

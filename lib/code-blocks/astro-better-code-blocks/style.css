@@ -155,6 +155,8 @@ pre[data-has-line-meta] code .line-collapsed.expanded:not(:has(~ .line-collapsed
 
 /* ---------------------------------------------------------------
    Copy button
+   Theme with the --ccb-* variables. State selectors use :where(),
+   so a plain .ccb-btn rule in your stylesheet wins.
 --------------------------------------------------------------- */
 .ccb-wrapper {
   position: relative;
@@ -170,17 +172,47 @@ pre[data-has-line-meta] code .line-collapsed.expanded:not(:has(~ .line-collapsed
   font-size: 0.875rem;
   line-height: 1;
   border-radius: 0.25rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--ccb-btn-color, rgba(255, 255, 255, 0.5));
   background: transparent;
   border: none;
   cursor: pointer;
 }
 
-.ccb-wrapper:hover .ccb-btn,
-.ccb-wrapper.ccb-active .ccb-btn {
+/* keyboard users see the button once focus enters the block */
+:where(.ccb-wrapper:hover, .ccb-wrapper:focus-within, .ccb-wrapper.ccb-active) .ccb-btn {
   opacity: 1;
 }
 
-.ccb-btn:hover {
-  background-color: #4338ca;
+.ccb-btn:where(:hover, :focus-visible) {
+  background-color: var(--ccb-btn-hover-bg, #4338ca);
+  color: var(--ccb-btn-hover-color, var(--ccb-btn-color, rgba(255, 255, 255, 0.5)));
+}
+
+.ccb-btn:where(:focus-visible) {
+  outline: 2px solid var(--ccb-btn-focus-color, #ffffff);
+  outline-offset: 1px;
+}
+
+/* visual "Copied!" label; the live region in CopyCodeButton announces the copy */
+.ccb-btn::after {
+  content: "Copied!";
+  position: absolute;
+  right: calc(100% + 0.375rem);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--ccb-tooltip-bg, #f8fafc);
+  color: var(--ccb-tooltip-color, #0f172a);
+  font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+:where(.ccb-wrapper.ccb-active) .ccb-btn::after {
+  opacity: 1;
 }

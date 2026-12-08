@@ -2,12 +2,14 @@
  * astro-better-glossary. Override the custom properties to match your site;
  * light-dark() follows the page's color-scheme.
  */
-:root {
+/* :where() keeps the defaults at zero specificity, so a site :root rule wins in any load order */
+:where(:root) {
   --glossary-accent: light-dark(#4338ca, #818cf8);
   --glossary-tooltip-bg: light-dark(#0f172a, #334155);
   --glossary-tooltip-fg: #ffffff;
   --glossary-tooltip-max-width: 24rem;
   --glossary-tooltip-z: 100;
+  --glossary-tooltip-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   --glossary-entry-bg: light-dark(#ffffff, #0f172a);
   --glossary-entry-border: light-dark(#cbd5e1, #475569);
   --glossary-entry-text: light-dark(#334155, #cbd5e1);
@@ -53,7 +55,7 @@
   /* transparent border shows as an outline in forced-colors mode */
   border: 1px solid transparent;
   border-radius: 0.25rem;
-  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  box-shadow: var(--glossary-tooltip-shadow);
   background: var(--glossary-tooltip-bg);
   color: var(--glossary-tooltip-fg);
   font-size: 0.875rem;
@@ -71,7 +73,7 @@
 
 .glossary-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(var(--glossary-entry-min-width), 100%), 1fr));
+  grid-template-columns: var(--glossary-list-columns, repeat(auto-fill, minmax(min(var(--glossary-entry-min-width), 100%), 1fr)));
   gap: 0.75rem;
   margin: 0;
 }
@@ -93,6 +95,9 @@
   color: var(--glossary-accent);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+@media (hover: hover) {
+  :is(.glossary-entry-term, .glossary-entry-definition, .glossary-entry-meta) a:hover { color: var(--glossary-entry-link-hover, var(--glossary-accent)); }
 }
 .glossary-entry-term { font-size: 1rem; font-weight: 600; }
 .glossary-entry-definition { flex: 1; color: var(--glossary-entry-text); }

@@ -2,7 +2,7 @@
 title: Table of Contents
 description: Server-side table of contents with scroll spy and optional inline mobile accordion, injected at build time.
 order: 2
-version: "1.2.3"
+version: "1.3.0"
 badges: ["integration", "component"]
 ---
 
@@ -93,12 +93,14 @@ The `<details>` element on this page is a live example -- resize the window belo
 |------|------|---------|-------------|
 | `maxDepth` | `number` | `4` | Maximum heading depth to include (h2=2, h3=3, ...) |
 | `class` | `string` | -- | Additional CSS classes on the TOC container |
+| `label` | `string` | -- | `aria-label` for the `<nav>` landmark, such as `On this page`. Omitted when unset |
 
 ## InlineTOC component props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `maxDepth` | `number` | `4` | Maximum heading depth to include |
+| `label` | `string` | -- | `aria-label` for the inner `<nav>` landmark. Omitted when unset |
 
 ## Styling
 
@@ -120,12 +122,57 @@ Minimal example:
 @media (min-width: 1280px) { .toc-inline { display: none; } }
 .toc-inline[hidden] { display: none; }
 .toc-inline a { border-bottom: none; }
-.toc-inline ul { list-style: none; padding: 0 !important; }
-.toc-inline ul > * + * { margin-top: 0 !important; }
+.toc-inline { --abt-toc-item-gap: 0px; --abt-toc-padding-top: 0; --abt-toc-nested-padding-top: 0; }
+.toc-inline ul { list-style: none; padding-left: 0; }
 .toc-inline-summary { display: flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.75rem; cursor: pointer; }
 .toc-inline-summary svg { transition: transform 0.2s; }
 .toc-inline[open] .toc-inline-summary svg { transform: rotate(90deg); }
 .toc-inline-body { padding: 0.25rem 0.75rem 0.5rem; }
+```
+
+### Theme variables
+
+The generated links and lists read CSS custom properties, so you can restyle the TOC by
+setting variables instead of overriding package markup. Every variable is optional, and the
+fallback reproduces the stock look. The light and dark defaults come from separate `dark:`
+utilities, so when you set a color variable for one mode, set it for the other too (for
+example in `:root` and `.dark`).
+
+`<TOC>` and `<InlineTOC>` share the same generated markup. To style only one of them, set
+the variables on a wrapper, such as your `[data-toc-aside]` element or `.toc-inline`.
+
+| Variable | Default (light / dark) | Styles |
+|----------|------------------------|--------|
+| `--abt-toc-link-color` | `slate-600` / `slate-400` | Link text color |
+| `--abt-toc-hover-color` | `slate-800` / `slate-100` | Link text color on hover |
+| `--abt-toc-active-color` | `indigo-600` / `indigo-400` | Text color of the scroll spy's active link |
+| `--abt-toc-active-hover-color` | `--abt-toc-hover-color` | Text color of the active link on hover |
+| `--abt-toc-active-weight` | `500` (API links inherit) | Font weight of the active link |
+| `--abt-toc-link-padding` | `0` | Padding around each link |
+| `--abt-toc-accent-width` | `0` | Width of the left border on each link |
+| `--abt-toc-accent-color` | `transparent` | Color of the left border |
+| `--abt-toc-active-accent-color` | `--abt-toc-accent-color` | Color of the left border on the active link |
+| `--abt-toc-item-gap` | `calc(var(--spacing) * 2)` | Vertical space between items in a list |
+| `--abt-toc-padding-top` | `calc(var(--spacing) * 4)` | Top padding of the top-level list |
+| `--abt-toc-nested-padding-top` | `calc(var(--spacing) * 2)` | Top padding of each nested list |
+| `--abt-toc-indent` | `calc(var(--spacing) * 4)` | Left margin of each nested list |
+
+Colors default to the Tailwind palette variables, such as `var(--color-slate-600)`.
+
+An accent bar on the active sidebar link:
+
+```css
+[data-toc-aside] {
+  --abt-toc-link-padding: 0.125rem 0.5rem;
+  --abt-toc-accent-width: 3px;
+  --abt-toc-active-accent-color: #0284c7;
+  --abt-toc-active-color: #075985;
+  --abt-toc-active-weight: 700;
+}
+.dark [data-toc-aside] {
+  --abt-toc-active-accent-color: #38bdf8;
+  --abt-toc-active-color: #7dd3fc;
+}
 ```
 
 ## How it works

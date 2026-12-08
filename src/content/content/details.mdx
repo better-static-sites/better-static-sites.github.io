@@ -2,7 +2,7 @@
 title: Collapsible Content
 description: Native details/summary disclosure panels with animated chevron and CSS custom property theming.
 order: 7
-version: "0.1.4"
+version: "0.2.0"
 badges: ["component"]
 ---
 
@@ -81,10 +81,36 @@ The component exposes CSS custom properties on `.abt-details`:
 | Property | Controls |
 |----------|----------|
 | `--abt-details-border` | Border color of the outer container |
+| `--abt-details-border-hover` | Border color while the header is hovered or has keyboard focus (defaults to `--abt-details-border`) |
 | `--abt-details-separator` | Border color of the line between header and body when open (defaults to `--abt-details-border`; set to `transparent` to hide) |
 | `--abt-details-summary-bg` | Background color of the summary/header bar |
+| `--abt-details-summary-hover-bg` | Header background while hovered or focused (defaults to `--abt-details-summary-bg`) |
+| `--abt-details-summary-color` | Header text color (inherited when unset); set `--abt-details-chevron` to `currentColor` to match the chevron |
+| `--abt-details-summary-hover-color` | Header text color while hovered or focused (defaults to `--abt-details-summary-color`) |
 | `--abt-details-chevron` | Color of the rotating chevron icon |
 | `--abt-details-focus` | Color of the keyboard focus ring on the header (defaults to the text color) |
+| `--abt-details-title-size` | Title font size (inherited when unset) |
+| `--abt-details-title-weight` | Title font weight (inherited from the header's `500` when unset) |
+| `--abt-details-title-line-height` | Title line height (inherited when unset) |
+
+The text color and title variables have no fixed default.
+When unset, the component leaves those properties alone, so your own stylesheet, including Tailwind `@layer` rules, still applies.
+Hover and focus styles only change custom properties, so a plain rule such as `.abt-details-summary { background: ... }` keeps working in every state.
+
+To make the header read as a link:
+
+```css
+:root {
+  --abt-details-summary-color:       #0369a1;
+  --abt-details-summary-hover-color: #075985;
+  --abt-details-summary-hover-bg:    #e0f2fe;
+  --abt-details-chevron:             currentColor;
+  --abt-details-title-weight:        400;
+}
+```
+
+The component does not color elements inside the title.
+If your prose styles color inline `code` or `span` elements, add `.abt-details-title, .abt-details-title * { color: inherit; }` so the whole title takes the header color.
 
 Override to match your brand:
 

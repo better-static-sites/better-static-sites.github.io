@@ -87,6 +87,9 @@ const titleText = renderInline(resolvedTitle, false);
 const hasDefaultSlot = Astro.slots.has('default');
 const hasTitleSlot = Astro.slots.has('title');
 
+// per-type vars let consumers theme from plain css: --admonition-<type>-color, --admonition-<type>-text
+const themeStyle = `--admonition-color: var(--admonition-${type}-color, ${config.color}); --admonition-text: var(--admonition-${type}-text)`;
+
 // auto: badge when no content slot, callout when has content slot
 const isBlock = display === 'block' || (display === 'auto' && hasDefaultSlot);
 ---
@@ -97,7 +100,7 @@ const isBlock = display === 'block' || (display === 'auto' && hasDefaultSlot);
       role="note"
       aria-label={titleText}
       class:list={['admonition', `admonition-type-${type}`, extraClass]}
-      style={`--admonition-color: ${config.color}`}
+      style={themeStyle}
     >
       <div class:list={['admonition-title', titleBold && 'admonition-title-bold']}>
         {config.icon && (
@@ -119,7 +122,7 @@ const isBlock = display === 'block' || (display === 'auto' && hasDefaultSlot);
     <span
       role="note"
       class:list={['admonition-badge', `admonition-badge-${type}`, extraClass]}
-      style={`--admonition-color: ${config.color}`}
+      style={themeStyle}
     >
       {hasTitleSlot ? <slot name="title" /> : <Fragment set:html={titleHtml} />}
     </span>

@@ -22,7 +22,9 @@ const { open, class: cls, title, ...rest } = Astro.props;
 
 <style is:global>
   .abt-details {
-    border: 1px solid var(--abt-details-border, #d1d5db);
+    /* hover-only override; reset so nested panels don't inherit it */
+    --_abt-details-border: initial;
+    border: 1px solid var(--_abt-details-border, var(--abt-details-border, #d1d5db));
     border-radius: 0.375rem;
     margin: 1rem 0;
     overflow: hidden;
@@ -37,7 +39,7 @@ const { open, class: cls, title, ...rest } = Astro.props;
     padding: 0.5rem 0.75rem;
     cursor: pointer;
     list-style: none;
-    background: var(--abt-details-summary-bg, #f9fafb);
+    background: var(--_abt-details-summary-bg, var(--abt-details-summary-bg, #f9fafb));
     font-weight: 500;
     user-select: none;
     /* always present so open/close is a color-only change -- no layout shift */
@@ -53,6 +55,21 @@ const { open, class: cls, title, ...rest } = Astro.props;
   .abt-details-summary::-webkit-details-marker { display: none; }
   .abt-details-summary::marker { display: none; }
 
+  /* unset vars revert-layer so a consumer's own rules still apply; :where() keeps specificity at zero */
+  :where(.abt-details-summary) { color: var(--abt-details-summary-color, revert-layer); }
+  :where(.abt-details-summary:hover, .abt-details-summary:focus-visible) {
+    color: var(--abt-details-summary-hover-color, var(--abt-details-summary-color, revert-layer));
+  }
+
+  /* hover sets private vars only, so a consumer's own background or border rule still wins */
+  .abt-details-summary:is(:hover, :focus-visible) {
+    --_abt-details-summary-bg: var(--abt-details-summary-hover-bg);
+  }
+
+  .abt-details:has(> .abt-details-summary:is(:hover, :focus-visible)) {
+    --_abt-details-border: var(--abt-details-border-hover);
+  }
+
   .abt-details[open] > .abt-details-summary {
     border-bottom-color: var(--abt-details-separator, var(--abt-details-border, #d1d5db));
   }
@@ -60,6 +77,12 @@ const { open, class: cls, title, ...rest } = Astro.props;
   .abt-details-title {
     flex: 1;
     min-width: 0;
+  }
+
+  :where(.abt-details-title) {
+    font-size: var(--abt-details-title-size, revert-layer);
+    font-weight: var(--abt-details-title-weight, revert-layer);
+    line-height: var(--abt-details-title-line-height, revert-layer);
   }
 
   .abt-details-chevron {

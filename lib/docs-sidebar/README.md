@@ -171,7 +171,7 @@ order: 1
 
 The component uses Tailwind CSS `@apply` directives and expects Tailwind to be configured in the consuming project. All styles are injected with `<style is:global>` so they apply regardless of where the component is placed.
 
-The sidebar renders a `<nav class="abt-sidebar">` element, and every style is scoped to that class, so the sidebar works in any wrapper. To override a style, target `nav.abt-sidebar`, such as `nav.abt-sidebar a[aria-current="page"]`. Wrap the sidebar in `<aside class="aside">` to get the default width, border, and background:
+The sidebar renders a `<nav class="abt-sidebar">` element, and every style is scoped to that class, so the sidebar works in any wrapper. Wrap the sidebar in `<aside class="aside">` to get the default width, border, and background:
 
 ```astro
 <aside class="aside">
@@ -181,9 +181,50 @@ The sidebar renders a `<nav class="abt-sidebar">` element, and every style is sc
 
 Dark mode is supported via the `.dark` class on a parent element.
 
+### Theme variables
+
+To restyle the sidebar, set CSS custom properties on `:root` or any ancestor of the sidebar. Each variable falls back to the default below, so you only set the ones you change. Light and dark mode read the same variable, so set the dark value in a `.dark` rule:
+
+| Variable | Default (light / dark) | Styles |
+|----------|------------------------|--------|
+| `--abt-sidebar-text` | slate-700 / slate-400 | link and label text |
+| `--abt-sidebar-hover-bg` | slate-100 / slate-800 | hover fill on links, folder rows, and the chevron |
+| `--abt-sidebar-hover-text` | indigo-600 / indigo-400 | link and label text on hover |
+| `--abt-sidebar-current-text` | indigo-600 / indigo-400 | current page text |
+| `--abt-sidebar-current-bg` | indigo-50 / indigo-950 at 40% | current page fill |
+| `--abt-sidebar-current-weight` | `600` | current page font weight |
+| `--abt-sidebar-current-radius` | `0.25rem` | current page corner radius |
+| `--abt-sidebar-ancestor-text` | slate-900 / white | text of folders and links above the current page |
+| `--abt-sidebar-ancestor-weight` | `600` | font weight of folders and links above the current page |
+| `--abt-sidebar-chevron` | gray-400 | folder chevron |
+| `--abt-sidebar-chevron-current` | indigo-500 | chevron of the folders that contain the current page |
+| `--abt-sidebar-chevron-hover` | slate-700 / slate-200 | chevron on hover, in an open folder with a link |
+| `--abt-sidebar-focus` | indigo-600 / indigo-400 | keyboard focus ring on links and folder rows |
+
+The following example sets a blue hover fill and current page:
+
+```css
+:root {
+  --abt-sidebar-hover-bg: #e0f2fe;
+  --abt-sidebar-current-text: #075985;
+  --abt-sidebar-current-bg: #bae6fd;
+}
+.dark {
+  --abt-sidebar-hover-bg: rgb(14 165 233 / 0.2);
+  --abt-sidebar-current-text: #7dd3fc;
+  --abt-sidebar-current-bg: rgb(56 189 248 / 0.14);
+}
+```
+
+Links and folder rows show a 2px focus ring inset by 2px, so a scrolling container doesn't clip the ring.
+
 ## Upgrading to 1.2.0
 
 Styles are scoped to `nav.abt-sidebar` instead of `#side-nav nav`, so the sidebar no longer needs a `#side-nav` ancestor. The new selectors are less specific than the old ones. If your site overrides sidebar styles with selectors weaker than `#side-nav nav ...`, check that the overrides still apply.
+
+## Upgrading to 1.4.0
+
+Sidebar colors, the current page and ancestor font weights, the current page radius, and the focus ring read the theme variables above. The default look stays the same. Links and folder rows now show an inset focus ring by default, in place of the browser's focus outline. To keep a site's override selectors working, replace them with variable assignments.
 
 ## SidebarItem
 

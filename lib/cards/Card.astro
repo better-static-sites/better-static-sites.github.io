@@ -30,15 +30,15 @@ const {
 } = Astro.props;
 ---
 {variant === 'full' && (
-  <a href={href} class="border border-slate-300 dark:bg-slate-900 bg-white border-solid block dark:hover:bg-slate-700 dark:border-slate-600 group hover:bg-slate-300 hover:border-indigo-500 dark:hover:border-indigo-600 rounded-lg overflow-hidden">
+  <a href={href} class="abc-card border border-slate-300 dark:bg-slate-900 bg-white border-solid block dark:border-slate-600 group hover:bg-[color:var(--abc-card-hover-bg,var(--color-slate-300))] dark:hover:bg-[color:var(--abc-card-hover-bg,var(--color-slate-700))] hover:border-[color:var(--abc-card-hover-border,var(--color-indigo-500))] dark:hover:border-[color:var(--abc-card-hover-border,var(--color-indigo-600))] hover:[box-shadow:var(--abc-card-hover-ring,revert-layer)] focus-visible:[outline:var(--abc-card-focus-outline,revert-layer)] focus-visible:[outline-offset:var(--abc-card-focus-offset,revert-layer)] rounded-lg overflow-hidden">
     {cardImage && <img src={cardImage} class="w-full object-cover" alt="" aria-hidden="true" />}
     <div class="flex items-start gap-x-6 p-5">
       {icon && <img class:list={["block w-14 h-14 object-contain shrink-0", darkIcon ? "dark:hidden" : ""]} src={icon} alt="" aria-hidden="true" />}
       {darkIcon && <img class="hidden dark:block w-14 h-14 object-contain shrink-0" src={darkIcon} alt="" aria-hidden="true" />}
       <div>
-        <p class="font-bold group-hover:text-indigo-500 pb-1 text-xl sm:leading-tight sm:pb-2 sm:text-lg md:text-xl lg:text-2xl 2xl:leading-tight" set:html={title}></p>
+        <p class="font-bold group-hover:text-[color:var(--abc-card-hover-text,var(--color-indigo-500))] pb-1 text-xl sm:leading-tight sm:pb-2 sm:text-lg md:text-xl lg:text-2xl 2xl:leading-tight" set:html={title}></p>
         {(version || (badges && badges.length > 0)) && (
-          <p class="flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500 mb-1.5">
+          <p class="flex items-center gap-1.5 text-xs text-[color:var(--abc-card-muted,var(--color-slate-400))] dark:text-[color:var(--abc-card-muted,var(--color-slate-500))] mb-1.5">
             {version && <span>v{version}</span>}
             {version && badges && badges.length > 0 && <span>&mdash;</span>}
             {badges && badges.map((b: string) => <span class={`badge badge-${b}`}>{b}</span>)}
@@ -50,19 +50,19 @@ const {
   </a>
 )}
 {variant === 'compact' && (
-  <a href={href} class="border border-solid block rounded-lg border-slate-200 dark:bg-slate-900 dark:border-slate-800 bg-white dark:hover:bg-slate-800 dark:hover:border-indigo-500 group hover:bg-slate-100 hover:border-indigo-500">
+  <a href={href} class="abc-card border border-solid block rounded-lg border-slate-200 dark:bg-slate-900 dark:border-slate-800 bg-white group hover:bg-[color:var(--abc-card-hover-bg,var(--color-slate-100))] dark:hover:bg-[color:var(--abc-card-hover-bg,var(--color-slate-800))] hover:border-[color:var(--abc-card-hover-border,var(--color-indigo-500))] dark:hover:border-[color:var(--abc-card-hover-border,var(--color-indigo-500))] hover:[box-shadow:var(--abc-card-hover-ring,revert-layer)] focus-visible:[outline:var(--abc-card-focus-outline,revert-layer)] focus-visible:[outline-offset:var(--abc-card-focus-offset,revert-layer)]">
     <div class="flex items-center gap-x-6 px-5 py-3">
       {!labelFirst && label && <p class="basis-7 shrink-0">{label}</p>}
-      <p class={(labelFirst ? "text-right " : "text-left ") + "basis-full font-medium group-hover:text-indigo-500 sm:leading-tight text-md 1xl:leading-tight"} set:html={title}></p>
+      <p class={(labelFirst ? "text-right " : "text-left ") + "basis-full font-medium group-hover:text-[color:var(--abc-card-hover-text,var(--color-indigo-500))] sm:leading-tight text-md 1xl:leading-tight"} set:html={title}></p>
       {labelFirst && label && <p class="basis-7 shrink-0">{label}</p>}
     </div>
   </a>
 )}
 {variant === 'quickstart' && (
-  <a href={href} class={"border border-solid block rounded-lg " + (comingSoon ? "border-slate-800 dark:border-slate-700" : "border-slate-200 dark:bg-slate-900 dark:border-slate-800 bg-white dark:hover:bg-slate-800 dark:hover:border-indigo-500 group hover:bg-slate-100 hover:border-indigo-500")}>
+  <a href={href} class={"abc-card border border-solid block rounded-lg focus-visible:[outline:var(--abc-card-focus-outline,revert-layer)] focus-visible:[outline-offset:var(--abc-card-focus-offset,revert-layer)] " + (comingSoon ? "border-slate-800 dark:border-slate-700" : "border-slate-200 dark:bg-slate-900 dark:border-slate-800 bg-white group hover:bg-[color:var(--abc-card-hover-bg,var(--color-slate-100))] dark:hover:bg-[color:var(--abc-card-hover-bg,var(--color-slate-800))] hover:border-[color:var(--abc-card-hover-border,var(--color-indigo-500))] dark:hover:border-[color:var(--abc-card-hover-border,var(--color-indigo-500))] hover:[box-shadow:var(--abc-card-hover-ring,revert-layer)]")}>
     <div class="flex items-center gap-x-6 px-5 py-3">
       {icon && <img class={"h-9 w-9 object-contain shrink-0" + (comingSoon ? " opacity-40" : "")} src={icon} alt="" aria-hidden="true" />}
-      <p class={"font-medium group-hover:text-indigo-500 sm:leading-tight text-sm 1xl:leading-tight " + (comingSoon ? "text-slate-400" : "")} set:html={comingSoon ? title + ' * Coming Soon' : title}></p>
+      <p class={"font-medium group-hover:text-[color:var(--abc-card-hover-text,var(--color-indigo-500))] sm:leading-tight text-sm 1xl:leading-tight " + (comingSoon ? "text-slate-400" : "")} set:html={comingSoon ? title + ' * Coming Soon' : title}></p>
     </div>
   </a>
 )}

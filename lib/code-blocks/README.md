@@ -209,6 +209,29 @@ If your project uses a class-based dark mode (e.g. Tailwind's `darkMode: 'class'
 
 The stylesheet uses no `!important` except where Prism's own styles require it.
 
+### Copy button theming
+
+The copy button reads CSS custom properties. Every property is optional:
+
+| Property | Default | Controls |
+|----------|---------|----------|
+| `--ccb-btn-color` | `rgba(255, 255, 255, 0.5)` | Icon color of the copy button |
+| `--ccb-btn-hover-bg` | `#4338ca` | Copy button background on hover and keyboard focus |
+| `--ccb-btn-hover-color` | `--ccb-btn-color` | Icon color on hover and keyboard focus |
+| `--ccb-btn-focus-color` | `#ffffff` | Keyboard focus outline of the copy button |
+| `--ccb-tooltip-bg` | `#f8fafc` | Background of the "Copied!" label |
+| `--ccb-tooltip-color` | `#0f172a` | Text color of the "Copied!" label |
+
+```css
+:root {
+  --ccb-btn-color: rgb(255 255 255 / 0.7);
+  --ccb-btn-hover-bg: #075985;
+  --ccb-btn-hover-color: #ffffff;
+}
+```
+
+The copy button shows when the pointer hovers the block or keyboard focus enters the block. After a copy, a "Copied!" label appears next to the button for 1.5 seconds, and a visually hidden `role="status"` region announces "Copied" to screen readers.
+
 ## Custom Prism languages
 
 Register additional languages before importing the plugin:

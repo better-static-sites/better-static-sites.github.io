@@ -53,8 +53,21 @@ The component uses CSS custom properties for all visual values. Override them on
 | Property | Default | Controls |
 |----------|---------|----------|
 | `--abt-details-border` | `#d1d5db` | Border color around the whole component and between summary/body |
+| `--abt-details-border-hover` | `--abt-details-border` | Border color while the summary is hovered or has keyboard focus |
+| `--abt-details-separator` | `--abt-details-border` | Line between summary and body when open; set to `transparent` to hide |
 | `--abt-details-summary-bg` | `#f9fafb` | Background of the summary bar |
+| `--abt-details-summary-hover-bg` | `--abt-details-summary-bg` | Summary background while hovered or focused |
+| `--abt-details-summary-color` | inherited | Summary text color; the chevron follows it when `--abt-details-chevron` is `currentColor` |
+| `--abt-details-summary-hover-color` | `--abt-details-summary-color` | Summary text color while hovered or focused |
 | `--abt-details-chevron` | `#9ca3af` | Chevron icon color |
+| `--abt-details-focus` | `currentColor` | Keyboard focus ring on the summary |
+| `--abt-details-title-size` | inherited | Title font size |
+| `--abt-details-title-weight` | inherited (`500` from the summary) | Title font weight |
+| `--abt-details-title-line-height` | inherited | Title line height |
+
+The text color and title variables have no fixed default. When unset, the component leaves those properties alone, so your own stylesheet (including Tailwind `@layer` rules) still applies. Hover and focus styles only change custom properties, so a plain rule such as `.abt-details-summary { background: ... }` keeps working in every state.
+
+The component does not color elements inside the title. If your prose styles color inline `code` or `span` elements, add `.abt-details-title, .abt-details-title * { color: inherit; }` so the whole title takes the summary color.
 
 Example -- purple light mode, orange dark mode to match a common docs site palette:
 

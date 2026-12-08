@@ -205,7 +205,7 @@ In your CSS:
 
 ## CSS custom properties
 
-All colors and the max-width are overridable. Set these on `:root` or any ancestor of `.nav-header`:
+All colors, sizes, and the max-width are overridable. Set these on `:root` or any ancestor of `.nav-header`:
 
 | Property | Default | Description |
 |----------|---------|-------------|
@@ -233,6 +233,58 @@ All colors and the max-width are overridable. Set these on `:root` or any ancest
 | `--nav-cta-text` | `#000000` | CTA button text |
 | `--nav-max-width` | `90rem` | Maximum width of the desktop bar content |
 
+The following properties restyle the bar's shape, labels, and controls. Every default reproduces the plain bar, so you only set the ones you change.
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `--nav-border-width` | `1px` | Header bottom border width. Set `0` to drop the border. |
+| `--nav-header-padding` | `0` | Padding around the desktop and mobile bars, inside the header |
+| `--nav-bar-bg` | `transparent` | Desktop and mobile bar background |
+| `--nav-bar-border` | `none` | Desktop and mobile bar border (shorthand, such as `1px solid #ddd`) |
+| `--nav-bar-radius` | `0` | Desktop and mobile bar corner radius |
+| `--nav-bar-shadow` | `none` | Desktop and mobile bar `box-shadow` |
+| `--nav-bar-backdrop` | `none` | Desktop and mobile bar `backdrop-filter`, such as `blur(16px)` |
+| `--nav-desktop-padding` | `0.5rem 1rem` | Desktop bar padding |
+| `--nav-scrim` | `none` | Background (shorthand) of a layer behind the bars, the header's `::before`. Paints nothing by default. |
+| `--nav-scrim-inset` | `0` | Scrim `inset`. A negative bottom value extends the scrim below the header. |
+| `--nav-scrim-mask` | `none` | Scrim `mask-image`, such as a gradient that fades the scrim out |
+| `--nav-scrim-animation` | `none` | Scrim `animation` shorthand. Define the `@keyframes` in your stylesheet. |
+| `--nav-scrim-timeline` | `auto` | Scrim `animation-timeline`, such as `scroll(root)` |
+| `--nav-scrim-range` | `normal` | Scrim `animation-range` |
+| `--nav-label-font` | `inherit` | Font family of the desktop links and dropdown labels, mobile pills, login link, and CTA |
+| `--nav-label-size` | per element | Font size of the same labels. Defaults: `0.875rem` desktop links and login, `0.6875rem` mobile pills, `0.75rem` CTA. |
+| `--nav-label-transform` | per element | `text-transform` of the same labels. Defaults: inherited on desktop links and login, `uppercase` on mobile pills and the CTA. |
+| `--nav-label-tracking` | per element | `letter-spacing` of the same labels. Defaults: inherited on desktop links and login, `0.05em` mobile pills, `-0.025em` CTA. |
+| `--nav-link-padding` | `0.25rem 0.75rem` | Desktop link and dropdown label padding |
+| `--nav-link-radius` | `0` | Desktop link and dropdown label corner radius |
+| `--nav-link-hover-text` | `var(--nav-hover)` | Desktop link and dropdown label text on hover, when open, and when current |
+| `--nav-link-hover-bg` | `transparent` | Desktop link and dropdown label background on hover, when open, and when current |
+| `--nav-link-chevron-offset` | `0.125rem` | Bottom margin of the desktop dropdown chevron |
+| `--nav-link-chevron-offset-open` | `-0.125rem` | Bottom margin of the desktop dropdown chevron when open |
+| `--nav-mobile-item-border-width` | `1px` | Mobile pill border width |
+| `--nav-mobile-item-padding` | `0.375rem 0.5rem` | Mobile pill padding |
+| `--nav-mobile-item-radius` | `0.25rem` | Mobile pill corner radius |
+| `--nav-mobile-item-weight` | `600` | Mobile pill font weight |
+| `--nav-mobile-item-hover-text` | `var(--nav-text)` | Mobile pill text on hover and when current |
+| `--nav-mobile-item-open-text` | `var(--nav-mobile-item-text)` | Mobile dropdown pill text while its menu is open |
+| `--nav-mobile-item-open-bg` | `var(--nav-mobile-item-bg)` | Mobile dropdown pill background while its menu is open |
+| `--nav-login-border-width` | `0` | Login link border width. Set `1px` for an outlined button. |
+| `--nav-login-border-color` | `currentColor` | Login link border color |
+| `--nav-login-radius` | `0` | Login link corner radius |
+| `--nav-login-padding` | `0 0.75rem` | Login link padding |
+| `--nav-login-hover-text` | `var(--nav-hover)` | Login link text on hover |
+| `--nav-login-hover-border-color` | `var(--nav-login-border-color)` | Login link border color on hover |
+| `--nav-login-hover-bg` | `transparent` | Login link background on hover |
+| `--nav-cta-radius` | `0.25rem` | CTA button corner radius |
+| `--nav-cta-weight` | `800` | CTA button font weight |
+| `--nav-icon-hover-bg` | `rgba(255,255,255,0.1)` | Icon button (search, theme) hover background |
+| `--nav-search-icon` | `var(--nav-text)` | Search button icon color |
+| `--nav-search-icon-hover` | `var(--nav-hover)` | Search button icon color on hover |
+| `--nav-brand-title-size` | `1.5rem` | Section title font size |
+| `--nav-brand-title-weight` | `700` | Section title font weight |
+| `--nav-brand-sep-size` | `1.5rem` | Font size of the `/` between the logo and the section title |
+| `--nav-focus` | `currentColor` | Keyboard focus ring on the theme selector controls |
+
 Example:
 
 ```css
@@ -243,6 +295,39 @@ Example:
   --nav-max-width: 80rem;
 }
 ```
+
+### Floating bar
+
+To float the bar as a rounded, frosted panel with a gap around it, set the bar properties. A scrim behind the bar hides the page content that scrolls through the gap:
+
+```css
+:root {
+  --nav-bg: transparent;
+  --nav-border-width: 0;
+  --nav-header-padding: 0.25rem 0.75rem;
+  --nav-bar-bg: rgb(255 255 255 / 0.6);
+  --nav-bar-border: 1px solid rgb(15 23 42 / 0.1);
+  --nav-bar-radius: 1rem;
+  --nav-bar-shadow: 0 4px 24px rgb(15 23 42 / 0.1);
+  --nav-bar-backdrop: blur(16px) saturate(1.4);
+  --nav-scrim: #ffffff;
+  --nav-scrim-inset: 0 0 -1rem 0;
+  --nav-scrim-mask: linear-gradient(to bottom, #000 1.25rem, transparent);
+}
+```
+
+### Uppercase monospace labels
+
+```css
+:root {
+  --nav-label-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --nav-label-size: 0.75rem;
+  --nav-label-tracking: 0.04em;
+  --nav-label-transform: uppercase;
+}
+```
+
+The theme selector's desktop summary and mobile toggle show a 2px focus ring in `--nav-focus` on keyboard focus.
 
 ## Dark mode
 
