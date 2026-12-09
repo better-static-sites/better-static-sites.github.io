@@ -1,6 +1,6 @@
 {
   "name": "astro-better-code-snippet-extractor",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Astro component and integration for loading Bluehawk-annotated code snippets and local source files",
   "keywords": [
     "astro",
@@ -32,7 +32,7 @@
     "test": "node --test test/"
   },
   "dependencies": {
-    "astro-better-code-blocks": "^0.5.0",
+    "astro-better-code-blocks": ">=0.5.0 <1.0.0",
     "bluehawk": "^1.6.0"
   },
   "peerDependencies": {
