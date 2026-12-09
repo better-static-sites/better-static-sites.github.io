@@ -198,6 +198,8 @@ pre[data-has-line-meta] code .line-collapsed-last.expanded {
 /* visual "Copied!" label; the live region in CopyCodeButton announces the copy */
 .ccb-btn::after {
   content: "Copied!";
+  /* empty alt text keeps the label out of the a11y tree; the status region announces instead */
+  content: "Copied!" / "";
   position: absolute;
   right: calc(100% + 0.375rem);
   top: 50%;
