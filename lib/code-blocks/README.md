@@ -131,7 +131,7 @@ const f = 6;  // highlighted
 }
 ```
 
-Lines 3-8 are hidden by default with a "N hidden lines" toggle. Clicking it expands them inline.
+Lines 3-8 are hidden by default behind a "N hidden lines" toggle. The toggle is a `<button>` with `aria-expanded`, so keyboard and screen reader users can open and close the range. Activating the toggle expands the lines inline.
 
 ### Diff overlay
 

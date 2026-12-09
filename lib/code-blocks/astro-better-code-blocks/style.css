@@ -68,22 +68,33 @@ pre[data-has-line-meta] code .line-highlighted {
 pre[data-has-line-meta] code .line-collapsed { display: none; }
 pre[data-has-line-meta] code .line-collapsed.expanded { display: block; }
 
-/* the "N hidden lines" toggle row */
+/* the "N hidden lines" toggle row, a <button> reset to look like a code line */
 pre[data-has-line-meta] code .line-collapse-toggle {
   display: block;
+  width: 100%;
+  margin: 0;
+  font: inherit;
   color: #58a6ff;
+  background: none;
   cursor: pointer;
   user-select: none;
   font-style: italic;
-  opacity: 0.75;
   padding: 0.25em 0 0.2em;
   text-align: center;
+  border: none;
+  border-radius: 0;
   border-top: 1px dashed rgba(88, 166, 255, 0.4);
   border-bottom: 1px dashed rgba(88, 166, 255, 0.4);
 }
-pre[data-has-line-meta] code .line-collapse-toggle:hover { opacity: 1; }
+pre[data-has-line-meta] code .line-collapse-toggle:hover { text-decoration: underline; }
+pre[data-has-line-meta] code .line-collapse-toggle:focus-visible {
+  outline: 2px solid var(--ccb-btn-focus-color, #ffffff);
+  outline-offset: -2px;
+}
 pre[data-has-line-meta] code .line-collapse-toggle::before {
   content: "▶";
+  /* decorative; aria-expanded carries the state */
+  content: "▶" / "";
   display: inline-block;
   margin-right: 0.4em;
   transition: transform 0.2s ease;
@@ -91,6 +102,8 @@ pre[data-has-line-meta] code .line-collapse-toggle::before {
 /* faint preview of the first hidden line */
 pre[data-has-line-meta] code .line-collapse-toggle::after {
   content: attr(data-preview);
+  /* visual hint only; keeps the hidden line out of the button name */
+  content: attr(data-preview) / "";
   display: block;
   text-align: left;
   font-style: normal;

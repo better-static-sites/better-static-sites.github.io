@@ -2,7 +2,7 @@
 title: Code Snippets
 description: Remark/rehype and Sätteri plugins for enhanced code blocks with copy button, line highlighting, diff mode, collapsible sections, file titles, and shell session formatting.
 order: 1
-version: "0.5.1"
+version: "0.5.2"
 badges: ["integration"]
 ---
 
@@ -136,6 +136,8 @@ export default defineConfig({
 
 `[lines]` hides a range of lines behind an expandable toggle. Use this to keep
 examples focused while still making the full code accessible.
+
+The toggle is a `<button>` with `aria-expanded`, so keyboard and screen reader users can open and close the range.
 
 A range with no start, such as `-3`, begins at the first line. A range with no end, such as `40-`, runs to the last line, so the range still covers the whole tail after the code grows. `{lines}` accepts the same open ranges.
 
