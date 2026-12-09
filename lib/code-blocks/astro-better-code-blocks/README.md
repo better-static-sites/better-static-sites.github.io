@@ -26,10 +26,14 @@ The copy button reads CSS custom properties, so you can restyle the button witho
 |----------|---------|----------|
 | `--ccb-btn-color` | `rgba(255, 255, 255, 0.5)` | Icon color of the copy button |
 | `--ccb-btn-hover-bg` | `#4338ca` | Copy button background on hover and keyboard focus |
-| `--ccb-btn-hover-color` | `--ccb-btn-color` | Icon color on hover and keyboard focus |
+| `--ccb-btn-hover-color` | `#ffffff` | Icon color on hover and keyboard focus |
 | `--ccb-btn-focus-color` | `#ffffff` | Keyboard focus outline of the copy button |
 | `--ccb-tooltip-bg` | `#f8fafc` | Background of the "Copied!" label |
 | `--ccb-tooltip-color` | `#0f172a` | Text color of the "Copied!" label |
+| `--ccb-highlight-bg` | `rgba(255, 215, 0, 0.18)` | Background of highlighted lines |
+| `--ccb-highlight-bar` | `rgba(255, 195, 0, 0.9)` | Left accent bar of highlighted lines |
+| `--ccb-highlight-bg-dark` | `rgba(255, 230, 0, 0.08)` | Background of highlighted lines under `.dark` |
+| `--ccb-highlight-bar-dark` | `rgba(255, 210, 0, 0.6)` | Left accent bar of highlighted lines under `.dark` |
 
 ```css
 :root {
@@ -39,7 +43,7 @@ The copy button reads CSS custom properties, so you can restyle the button witho
 }
 ```
 
-The copy button shows when the pointer hovers the block or keyboard focus enters the block. After a copy, a "Copied!" label appears next to the button for 1.5 seconds, and a visually hidden `role="status"` region announces "Copied" to screen readers.
+The copy button shows when the pointer hovers the block or keyboard focus enters the block. On touch screens, the copy button always shows. After a copy, a "Copied!" label appears next to the button for 1.5 seconds, and a visually hidden `role="status"` region announces "Copied" to screen readers.
 
 ## Documentation
 

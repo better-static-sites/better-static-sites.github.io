@@ -3,10 +3,8 @@
 
   Import this file in your project (e.g. in a root layout) to enable
   all code block enhancements. This file has no external dependencies --
-  no Tailwind, no framework. Dark mode uses @media (prefers-color-scheme: dark).
-
-  If your project uses a .dark class instead (e.g. Tailwind's darkMode: 'class'),
-  add overrides in your own stylesheet using .dark as the selector prefix.
+  no Tailwind, no framework. Dark mode uses a .dark ancestor class
+  (e.g. Tailwind's darkMode: 'class'), like the other astro-better-* packages.
 */
 
 /* ---------------------------------------------------------------
@@ -52,8 +50,8 @@ pre[data-has-line-meta] code .line {
 
 /* highlighted lines: warm yellow tint + left accent bar */
 pre[data-has-line-meta] code .line-highlighted {
-  background-color: rgba(255, 215, 0, 0.18);
-  box-shadow: inset 3px 0 0 0 rgba(255, 195, 0, 0.9);
+  background-color: var(--ccb-highlight-bg, rgba(255, 215, 0, 0.18));
+  box-shadow: inset 3px 0 0 0 var(--ccb-highlight-bar, rgba(255, 195, 0, 0.9));
   /* negative margin + equal padding keeps text alignment while extending the
      background color to the block's left/right edges */
   margin-left: -1rem;
@@ -61,11 +59,9 @@ pre[data-has-line-meta] code .line-highlighted {
   margin-right: -1rem;
   padding-right: 1rem;
 }
-@media (prefers-color-scheme: dark) {
-  pre[data-has-line-meta] code .line-highlighted {
-    background-color: rgba(255, 230, 0, 0.08);
-    box-shadow: inset 3px 0 0 0 rgba(255, 210, 0, 0.6);
-  }
+.dark pre[data-has-line-meta] code .line-highlighted {
+  background-color: var(--ccb-highlight-bg-dark, rgba(255, 230, 0, 0.08));
+  box-shadow: inset 3px 0 0 0 var(--ccb-highlight-bar-dark, rgba(255, 210, 0, 0.6));
 }
 
 /* collapsed lines */
@@ -183,9 +179,15 @@ pre[data-has-line-meta] code .line-collapsed-last.expanded {
   opacity: 1;
 }
 
+/* touch screens have no hover, so always show the button */
+@media (hover: none) {
+  .ccb-btn { opacity: 1; }
+}
+
 .ccb-btn:where(:hover, :focus-visible) {
   background-color: var(--ccb-btn-hover-bg, #4338ca);
-  color: var(--ccb-btn-hover-color, var(--ccb-btn-color, rgba(255, 255, 255, 0.5)));
+  /* full white keeps the icon above 3:1 on the hover background */
+  color: var(--ccb-btn-hover-color, #ffffff);
 }
 
 .ccb-btn:where(:focus-visible) {
