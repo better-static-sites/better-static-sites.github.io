@@ -114,8 +114,8 @@ pre[data-has-line-meta] code .line-collapse-toggle.expanded {
   border-bottom: none;
 }
 pre[data-has-line-meta] code .line-collapse-toggle.expanded::after { display: none; }
-/* bottom dashed border on the last visible expanded line */
-pre[data-has-line-meta] code .line-collapsed.expanded:not(:has(~ .line-collapsed.expanded)) {
+/* bottom dashed border on the last line of each expanded run */
+pre[data-has-line-meta] code .line-collapsed-last.expanded {
   border-bottom: 1px dashed rgba(88, 166, 255, 0.4);
   padding-bottom: 0.25em;
 }
