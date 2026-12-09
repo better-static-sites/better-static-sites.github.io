@@ -80,7 +80,8 @@ pre[data-has-line-meta] code .line-collapse-toggle {
   user-select: none;
   font-style: italic;
   padding: 0.25em 0 0.2em;
-  text-align: center;
+  /* left, since a long expanded line widens the row far past the visible area */
+  text-align: left;
   border: none;
   border-radius: 0;
   border-top: 1px dashed rgba(88, 166, 255, 0.4);
