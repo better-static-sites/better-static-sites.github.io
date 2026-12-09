@@ -2,7 +2,7 @@
 title: Code Snippets
 description: Remark/rehype and Sätteri plugins for enhanced code blocks with copy button, line highlighting, diff mode, collapsible sections, file titles, and shell session formatting.
 order: 1
-version: "0.3.0"
+version: "0.4.0"
 badges: ["integration"]
 ---
 
@@ -137,6 +137,8 @@ export default defineConfig({
 `[lines]` hides a range of lines behind an expandable toggle. Use this to keep
 examples focused while still making the full code accessible.
 
+A range with no start, such as `-3`, begins at the first line. A range with no end, such as `40-`, runs to the last line, so the range still covers the whole tail after the code grows. `{lines}` accepts the same open ranges.
+
 ````text
 ```ts [4-8]
 ````
@@ -263,7 +265,23 @@ $ git log --oneline -3
 
 ### Components That Highlight Their Own Code
 
-When a component highlights code with Prism instead of rendering a fenced block, the remark and rehype plugins never see the code. To give the component the same prompts and copy behavior, import `addShellPrompts` and `markShellPromptsHtml`. Call `addShellPrompts` on the code before highlighting, and `markShellPromptsHtml` on the HTML that Prism returns:
+When a component renders code instead of a fenced block, the remark and rehype plugins never see the code. To render the same block a fence builds, call `buildCodeBlockHtml`. The function takes each meta string feature as an option, and adds the copy button:
+
+```js
+import { addShellPrompts, buildCodeBlockHtml } from 'astro-better-code-blocks';
+
+const html = await buildCodeBlockHtml({
+  language: 'shell-session',
+  code: addShellPrompts(code),
+  highlight: '1',
+  collapse: '3-20',
+  title: 'setup.sh',
+});
+```
+
+`highlight` and `collapse` take the ranges inside a fence's `{}` and `[]`. For `shell-session`, call `addShellPrompts` on the code first, because the remark plugin adds the prompts for a fence.
+
+When a component highlights code with Prism itself, call `addShellPrompts` on the code before highlighting, and `markShellPromptsHtml` on the HTML that Prism returns:
 
 ```js
 import { addShellPrompts, markShellPromptsHtml } from 'astro-better-code-blocks';
@@ -272,7 +290,7 @@ const { html } = await runHighlighterWithAstro('shell-session', addShellPrompts(
 const marked = markShellPromptsHtml(html);
 ```
 
-`ExtractedCode` from `astro-better-code-snippet-extractor` already does this for `lang="shell-session"`.
+`ExtractedCode` from `astro-better-code-snippet-extractor` renders through `buildCodeBlockHtml`.
 
 ## Theming
 

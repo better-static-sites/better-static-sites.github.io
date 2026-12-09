@@ -2,7 +2,7 @@
 title: Code Snippet Extraction
 description: Load Bluehawk-annotated code snippets and local source files into Astro pages.
 order: 2
-version: "0.3.4"
+version: "0.4.0"
 badges: ["integration", "component"]
 ---
 
@@ -49,10 +49,10 @@ import ExtractedCode from 'astro-better-code-snippet-extractor/ExtractedCode.ast
 
 <ExtractedCode src="my-app/login.snippet.loginExample.ts" lang="typescript" />
 
-<ExtractedCode src="my-app/src/auth/login.ts" lang="typescript" title="login.ts" />
+<ExtractedCode src="my-app/src/auth/login.ts" lang="typescript" title="login.ts" collapse="20-80" />
 ```
 
-The first renders the `loginExample` snippet. The second renders the whole file.
+The first renders the `loginExample` snippet. The second renders the whole file, with lines 20 through 80 hidden behind a toggle.
 
 </Steps>
 
@@ -75,6 +75,9 @@ For each project, the integration runs `bluehawk snip` to write the snippets and
 | `src` | `string` | (required) | Path relative to `sourceDir`. A path containing `.snippet.` names a snippet. Any other path renders a whole file |
 | `lang` | `string` | `plaintext` | Language for syntax highlighting. `shell-session` adds a `$ ` prompt to each command, like a fenced `shell-session` block, and the copy button skips the prompts |
 | `title` | `string` | -- | Filename label shown above the code block |
+| `highlight` | `string` | -- | Lines to highlight, such as `2,4-6`, like a fence's `{2,4-6}` |
+| `collapse` | `string` | -- | Lines to hide behind a toggle, such as `3-5`, like a fence's `[3-5]`. `40-` hides every line from line 40 to the end |
+| `diff` | `boolean` | `false` | Color lines that start with `+` or `-`, like a fence's `diff` |
 | `snippetRoot` | `string` | `src/generated-code-snippets` | Where to read snippets and whole files. Match the integration's `outputDir` |
 | `sourceRoot` | `string` | `extractedcode` | Where to read whole files the integration ignored, such as `package.json` |
 

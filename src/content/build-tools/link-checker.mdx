@@ -2,14 +2,14 @@
 title: Link Checker
 description: Learn how to find broken internal links, images, and anchors in your Astro build output.
 order: 6
-version: "1.1.0"
+version: "1.1.1"
 badges: ["integration"]
 ---
 
 import { Admonition } from 'astro-better-admonitions';
 import PkgMeta from 'src/components/PkgMeta.astro';
 
-`astro-better-link-checker` checks every internal link, image, and anchor in your Astro build output after the build finishes. The checker deduplicates destinations first, so a page linked from hundreds of pages gets one check.
+`astro-better-link-checker` checks every internal link, image, and anchor in your Astro build output after the build finishes. The checker deduplicates destinations first, so a page linked from hundreds of pages gets one check. The checker skips text inside `<pre>` and `<code>` elements, because code samples aren't links.
 
 <PkgMeta pkg="astro-better-link-checker" />
 

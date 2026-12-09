@@ -2,7 +2,7 @@
 
 Fast intra-site broken link checker for Astro. The checker runs after `astro build` and reports every link, image, and anchor that doesn't resolve in the build output.
 
-The checker skips external links. For external links, point a tool such as [lychee](https://github.com/lycheeverse/lychee) at your deployed site.
+The checker skips external links, and skips text inside `<pre>` and `<code>` elements, because code samples aren't links. For external links, point a tool such as [lychee](https://github.com/lycheeverse/lychee) at your deployed site.
 
 ## Why Faster
 

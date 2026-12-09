@@ -1,14 +1,14 @@
 ---
 /**
- * Loads a code file from disk and renders it with Prism, as a focusable block keyboard users can scroll.
+ * Loads a code file from disk and renders it like a fenced code block: Prism highlighting,
+ * a copy button, and the same line highlights, collapsed ranges, and diff overlay.
  * Supports two file conventions:
  *   - Bluehawk snippets: paths containing ".snippet." are resolved relative to snippetRoot
  *   - Whole files: resolved relative to snippetRoot, where the integration writes a copy with
  *     Bluehawk markup removed. Files the integration ignored fall back to sourceRoot.
  */
 
-import { runHighlighterWithAstro } from '@astrojs/prism/dist/highlighter';
-import { addShellPrompts, markShellPromptsHtml } from 'astro-better-code-blocks';
+import { addShellPrompts, buildCodeBlockHtml } from 'astro-better-code-blocks';
 import fs from 'fs';
 import path from 'path';
 import { resolveExtractedCodePath } from './resolve.js';
@@ -20,6 +20,12 @@ interface Props {
   lang?: string;
   /** Optional title shown above the code block as a .code-title tab. */
   title?: string;
+  /** Lines to highlight, as in a fence's `{2,4-6}`. */
+  highlight?: string;
+  /** Lines to hide behind a toggle, as in a fence's `[3-5]`. */
+  collapse?: string;
+  /** Color lines that start with `+` or `-`, as in a fence's `diff`. */
+  diff?: boolean;
   /**
    * Root directory for Bluehawk-generated snippets and processed whole files.
    * @default path.join(process.cwd(), 'src', 'generated-code-snippets')
@@ -36,6 +42,9 @@ const {
   src,
   lang = 'plaintext',
   title,
+  highlight,
+  collapse,
+  diff = false,
   snippetRoot = path.join(process.cwd(), 'src', 'generated-code-snippets'),
   sourceRoot = path.join(process.cwd(), 'extractedcode'),
 } = Astro.props;
@@ -52,17 +61,14 @@ try {
 }
 
 // shell-session gets the same prompts and copy behavior as fenced shell-session blocks
-const isShellSession = lang === 'shell-session';
-const highlighted = await runHighlighterWithAstro(lang, isShellSession ? addShellPrompts(code) : code);
-const { classLanguage } = highlighted;
-const html = isShellSession ? markShellPromptsHtml(highlighted.html) : highlighted.html;
+const html = await buildCodeBlockHtml({
+  language: lang,
+  code: lang === 'shell-session' ? addShellPrompts(code) : code,
+  highlight,
+  collapse,
+  diff,
+  title,
+});
 ---
 
-{title ? (
-  <figure class="code-figure">
-    <figcaption class="code-title">{title}</figcaption>
-    <pre class={classLanguage} tabindex="0"><code class={classLanguage} set:html={html} /></pre>
-  </figure>
-) : (
-  <pre class={classLanguage} tabindex="0"><code class={classLanguage} set:html={html} /></pre>
-)}
+<Fragment set:html={html} />

@@ -1,6 +1,6 @@
 {
   "name": "astro-better-code-blocks",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Remark/rehype and Sätteri plugins plus a copy-code web component for enhanced code blocks in Astro",
   "keywords": [
     "astro",
@@ -39,6 +39,7 @@
   },
   "dependencies": {
     "hast-util-from-html": "^2.0.0",
+    "hast-util-to-html": "^9.0.0",
     "hast-util-to-text": "^4.0.0",
     "unist-util-remove-position": "^5.0.0",
     "unist-util-visit": "^5.0.0"

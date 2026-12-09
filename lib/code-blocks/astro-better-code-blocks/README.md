@@ -10,8 +10,8 @@ npm install astro-better-code-blocks
 
 ## What it does
 
-- Line highlights with `{n,m-p}` syntax
-- Collapsible line ranges with `[n-p]` syntax
+- Line highlights with `{n,m-p}` syntax, including open ranges such as `{-3}` and `{40-}`
+- Collapsible line ranges with `[n-p]` syntax, including open ranges such as `[40-]`
 - Diff overlay on any language with the `diff` keyword
 - File name tabs with `title="..."` syntax
 - A copy button that works correctly with all of the above
