@@ -338,3 +338,5 @@ No `@media (prefers-color-scheme: dark)` rules are included. The built-in `Theme
 ## Mobile breakpoint
 
 The desktop bar is shown at `min-width: 1024px`. Below that, the mobile bar is shown instead. This matches Tailwind's `lg` breakpoint. The breakpoint is not currently configurable via a CSS variable.
+
+When the mobile bar runs out of room, the section, dropdown, and link pills shrink and cut off long labels with an ellipsis (since `0.6.1`). The breadcrumbs give up their space first. The sidebar toggle, the action buttons, and the dropdown menus keep their full size.
