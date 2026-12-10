@@ -143,7 +143,7 @@ const searchAtEnd = searchPosition === 'end';
         {/* the brand is hidden on mobile, so the section menu leads the pills */}
         {sectionTitle && sections.length > 0 && (
           <details class="nav-mobile-dropdown-root nav-dropdown-root">
-            <summary class="nav-mobile-dropdown-summary">{sectionTitle}</summary>
+            <summary class="nav-mobile-dropdown-summary"><span class="nav-mobile-label">{sectionTitle}</span></summary>
             <div class="nav-dropdown-panel nav-dropdown-panel--left">
               <ul class="nav-dropdown-list">
                 {sections.map(item => (
@@ -160,7 +160,7 @@ const searchAtEnd = searchPosition === 'end';
         ))}
         {activeDropdowns.map(menu => (
           <details class="nav-mobile-dropdown-root nav-dropdown-root">
-            <summary class="nav-mobile-dropdown-summary">{menu.label}</summary>
+            <summary class="nav-mobile-dropdown-summary"><span class="nav-mobile-label">{menu.label}</span></summary>
             <div class="nav-dropdown-panel nav-dropdown-panel--left">
               <ul class="nav-dropdown-list">
                 {menu.items.map(item => (

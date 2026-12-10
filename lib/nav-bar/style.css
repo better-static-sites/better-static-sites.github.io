@@ -589,6 +589,21 @@ details[open] > .nav-dropdown-summary {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
+}
+
+/* pills shrink + truncate on narrow screens; no overflow clip, panels live inside */
+.nav-mobile-dropdown-root {
+  min-width: 0;
+}
+
+.nav-mobile-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-mobile-dropdown-summary::after {
   flex-shrink: 0;
 }
 
@@ -635,6 +650,9 @@ details[open] > .nav-dropdown-summary {
   border-radius: var(--nav-mobile-item-radius, 0.25rem);
   text-decoration: none;
   white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color 0.15s, background-color 0.15s;
 }
 
