@@ -268,6 +268,8 @@ import { getCategoryColor, getCategoryLabel, DEFAULT_CATEGORIES } from 'astro-be
 | `issueBaseUrl` | `string` | Base URL for issue links (no default) |
 | `categoryColor` | `string` | CSS color for the badge (default `#71717a`) |
 | `categoryLabel` | `string` | Human label for the badge (default: generated from id) |
+| `id` | `string` | Stable anchor for the item; without it, the anchor includes a hash of the content |
+| `itemNoun` | `string` | Names the item in the permalink's accessible label; defaults to `release note` |
 | `tags` | `string[]` | Extra filter ids the item matches, besides its category. See [Filter by tag](#filter-by-tag). |
 
 ## Injecting category color and label automatically

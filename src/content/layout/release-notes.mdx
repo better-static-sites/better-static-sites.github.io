@@ -154,6 +154,8 @@ The headings then read "Week of 7 December 2026". Add `anchorPrefix="week-"` to 
 | `viaIssue` | `string` | Issue that resolved a known issue. Optional: without it, `resolvedIn` renders as "Resolved in version X." |
 | `categoryColor` | `string` | Badge color; defaults to the `--rn-color-{category}` CSS variable |
 | `categoryLabel` | `string` | Badge label; defaults to a title-cased category id |
+| `id` | `string` | A stable anchor for the item. Without **`id`**, the anchor combines the category, the issue, and a hash of the item's content, so the anchor changes when the content changes. |
+| `itemNoun` | `string` | Names the item in the permalink's accessible label. Defaults to `release note`. Set `changelog entry` or similar when the items aren't release notes. |
 | `tags` | `string[]` | Extra filter ids the item matches, besides its category. See [Filter by tag](#filter-by-tag). |
 
 ## Category filtering

@@ -319,21 +319,42 @@
   }
 }
 
+/* on narrow screens the badge sits above the text, so the text gets the full width */
+@media (max-width: 767px) {
+  .issue-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .issue-aside {
+    flex-direction: row;
+    align-items: center;
+    align-self: flex-start;
+    width: auto;
+  }
+}
+
 .issue-row:target {
   border-color: rgba(148, 163, 184, 0.5);
 }
 
 /* the badge column: the badge, then anything in the item's badge slot */
+/* a fixed width, so every item's text starts in the same place and longer slot content wraps */
 .issue-aside {
   flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
+  width: 8rem;
 }
 
 .issue-aside > :not(.issue-badge) {
   margin: 0;
+  max-width: 100%;
+  text-align: center;
 }
 
 .issue-badge {
@@ -376,6 +397,15 @@
 .rni-body {
   max-width: 100%;
   overflow-x: auto;
+}
+
+/* the row sets the spacing between items, so the body's own outer margins don't add to it */
+.rni-body > :first-child {
+  margin-top: 0;
+}
+
+.rni-body > :last-child {
+  margin-bottom: 0;
 }
 
 .rni-meta {

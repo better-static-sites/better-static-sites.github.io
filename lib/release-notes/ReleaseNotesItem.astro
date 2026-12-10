@@ -17,6 +17,10 @@ export interface Props {
   categoryLabel?: string;
   // extra filter ids this item matches, besides its category
   tags?: string[];
+  // a stable anchor for the item; without it, the anchor comes from the category, issue, and a hash of the content
+  id?: string;
+  // names the item in the permalink's accessible label, such as "changelog entry"
+  itemNoun?: string;
 }
 
 const {
@@ -32,6 +36,8 @@ const {
   categoryColor,
   categoryLabel,
   tags = [],
+  id,
+  itemNoun = 'release note',
 } = Astro.props as Props;
 
 const label = categoryLabel
@@ -61,7 +67,7 @@ for (let i = 0; i < slotContent.length; i++) {
   hash |= 0;
 }
 const contentSlug = Math.abs(hash).toString(36).substring(0, 4);
-const rowId = baseId ? `${baseId}--${contentSlug}` : contentSlug;
+const rowId = id ?? (baseId ? `${baseId}--${contentSlug}` : contentSlug);
 ---
 
 <div
@@ -76,7 +82,7 @@ const rowId = baseId ? `${baseId}--${contentSlug}` : contentSlug;
       href={`#${rowId}`}
       class="issue-badge not-prose"
       data-md-text
-      aria-label={`${label} - permalink to this release note`}
+      aria-label={`${label} - permalink to this ${itemNoun}`}
     >
       {label}
     </a>
