@@ -40,6 +40,8 @@ export interface ReleaseEntry {
     description?: string;
   };
   Content: any;
+  // props for Content, so one component can render a group of entries
+  props?: Record<string, unknown>;
 }
 
 export interface Props {
@@ -51,6 +53,8 @@ export interface Props {
   showSelector?: boolean;
   // the selector's accessible label and placeholder, for entries that aren't versions
   selectorLabel?: string;
+  // set false to hide the date beside each heading, for titles that already carry the date
+  showDates?: boolean;
 }
 
 const {
@@ -59,6 +63,7 @@ const {
   components: extraComponents = {},
   showSelector = true,
   selectorLabel,
+  showDates = true,
 } = Astro.props as Props;
 
 const mergedComponents = { ReleaseNotesItem, ...extraComponents };
@@ -133,10 +138,10 @@ const filterCSS = [
               </h2>
               <a class="anchor-link" href={`#${versionId}`} aria-label={`Permalink to ${shortName}`}>#</a>
             </div>
-            <time class="version-date" datetime={item.data.date.toISOString()}>
+            {showDates && <time class="version-date" datetime={item.data.date.toISOString()}>
               {/* utc, so a front matter date shows the same day on every build machine */}
               {item.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
-            </time>
+            </time>}
           </header>
 
           {item.data.description && (
@@ -153,8 +158,7 @@ const filterCSS = [
           )}
 
           <div class="version-content">
-            {/* data lets one shared Content component render many entries */}
-            <Content components={mergedComponents} data={item.data} />
+            <Content components={mergedComponents} {...item.props} />
           </div>
         </article>
       );

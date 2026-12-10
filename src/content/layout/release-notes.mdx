@@ -110,11 +110,12 @@ const updates = await Promise.all(
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `updates` | `ReleaseEntry[]` | required | Rendered entries: `{ data: { version, date, name?, title?, description? }, Content }`. When an entry sets **`title`**, the heading and the selector show the title instead of `Version {version}`. See [Group by Something Other Than Versions](#group-by-something-other-than-versions). |
+| `updates` | `ReleaseEntry[]` | required | Rendered entries: `{ data: { version, date, name?, title?, description? }, Content, props? }`. **`props`** passes props to `Content`. When an entry sets **`title`**, the heading and the selector show the title instead of `Version {version}`. See [Group by Something Other Than Versions](#group-by-something-other-than-versions). |
 | `categories` | `Category[]` | `DEFAULT_CATEGORIES` | Categories shown as filter chips: `{ id, label, color, description? }`. When a category has a **`description`**, its chip shows the description in a tooltip on hover and keyboard focus, and Escape hides the tooltip. |
 | `components` | `Record<string, any>` | `{}` | Components passed to each entry's `Content`, e.g. a custom `ReleaseNotesItem` wrapper |
 | `showSelector` | `boolean` | `true` | Set `false` to hide the version selector |
 | `selectorLabel` | `string` | `Jump to a release version` | The selector's accessible label. The placeholder shows the label followed by `...`. |
+| `showDates` | `boolean` | `true` | Set `false` to hide the date beside each heading, such as when **`title`** already names the date. |
 
 ## Group by Something Other Than Versions
 
@@ -124,15 +125,17 @@ To group entries by date instead of by version, such as a weekly changelog, set 
 <ReleaseNotes
   updates={weeks.map(week => ({
     data: { version: week.start, date: week.lastUpdated, title: `Week of ${week.label}` },
-    Content: week.Content,
+    Content: WeekEntries,
+    props: { entries: week.entries },
   }))}
   selectorLabel="Jump to a week"
+  showDates={false}
 />
 ```
 
 The headings then read "Week of 7 December 2026", with the anchor `#version-2026-12-07`.
 
-Each entry's `Content` receives the entry's `data` as a **`data`** prop. When one component renders every week, pass the same component as each `Content`, and read the week's entries from **`data`**.
+`ReleaseNotes` passes each entry's **`props`** to the entry's `Content`. One component, here `WeekEntries`, can then render every week from the entries in its props. Because the heading names the week, **`showDates`** hides the separate date.
 
 ## ReleaseNotesItem props
 

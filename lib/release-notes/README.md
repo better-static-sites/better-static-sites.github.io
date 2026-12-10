@@ -87,11 +87,12 @@ const rendered = await Promise.all(
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `updates` | `ReleaseEntry[]` | required | Pre-rendered version entries |
+| `updates` | `ReleaseEntry[]` | required | Pre-rendered version entries: `{ data, Content, props? }`. `ReleaseNotes` passes **`props`** to `Content`. |
 | `categories` | `Category[]` | `DEFAULT_CATEGORIES` | Category definitions: `{ id, label, color, description? }`. When a category has a **`description`**, its filter chip shows the description in a tooltip on hover and keyboard focus. |
 | `components` | `Record<string, any>` | `{}` | Component overrides (e.g. custom `ReleaseNotesItem`) |
 | `showSelector` | `boolean` | `true` | Set `false` to hide the version jump dropdown |
 | `selectorLabel` | `string` | `Jump to a release version` | The selector's accessible label. The placeholder shows the label followed by `...`. |
+| `showDates` | `boolean` | `true` | Set `false` to hide the date beside each heading |
 
 ### Sticky offset and scroll margins
 
