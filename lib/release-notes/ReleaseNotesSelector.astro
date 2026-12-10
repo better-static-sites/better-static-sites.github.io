@@ -4,28 +4,31 @@ export interface SelectorEntry {
     version: string;
     date: Date;
     name?: string;
+    title?: string;
   };
 }
 
 export interface Props {
   updates: SelectorEntry[];
+  // accessible label and placeholder text, such as "Jump to a week"
+  label?: string;
 }
 
-const { updates } = Astro.props as Props;
+const { updates, label } = Astro.props as Props;
 ---
 
 <div class="release-selector">
-  <label for="release-notes-version" class="rn-sr-only">Jump to a release version</label>
+  <label for="release-notes-version" class="rn-sr-only">{label ?? 'Jump to a release version'}</label>
   <select
     id="release-notes-version"
     class="release-selector-select"
   >
-    <option value="">Jump to a version...</option>
+    <option value="">{label ? `${label}...` : 'Jump to a version...'}</option>
     {updates.map((item) => {
       const versionId = `version-${item.data.version.replaceAll('.', '-')}`;
       // bare version so typing in the select jumps straight to it; the label supplies the context
-      const label = `${item.data.version}${item.data.name ? ` (${item.data.name})` : ''}`;
-      return <option value={versionId}>{label}</option>;
+      const optionLabel = item.data.title ?? `${item.data.version}${item.data.name ? ` (${item.data.name})` : ''}`;
+      return <option value={versionId}>{optionLabel}</option>;
     })}
   </select>
   <p id="release-notes-version-status" class="rn-sr-only" aria-live="polite"></p>

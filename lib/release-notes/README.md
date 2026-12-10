@@ -35,6 +35,8 @@ const releases = defineCollection({
     version: z.string(),
     date:    z.coerce.date(),
     name:    z.string().optional(),
+    // optional; replaces "Version {version}" in the heading and selector
+    title:   z.string().optional(),
     // optional; rendered as HTML in a collapsed summary under the version header
     description: z.string().optional(),
   }),
@@ -89,6 +91,7 @@ const rendered = await Promise.all(
 | `categories` | `Category[]` | `DEFAULT_CATEGORIES` | Category definitions: `{ id, label, color, description? }`. When a category has a **`description`**, its filter chip shows the description in a tooltip on hover and keyboard focus. |
 | `components` | `Record<string, any>` | `{}` | Component overrides (e.g. custom `ReleaseNotesItem`) |
 | `showSelector` | `boolean` | `true` | Set `false` to hide the version jump dropdown |
+| `selectorLabel` | `string` | `Jump to a release version` | The selector's accessible label. The placeholder shows the label followed by `...`. |
 
 ### Sticky offset and scroll margins
 
