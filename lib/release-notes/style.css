@@ -232,6 +232,9 @@
 }
 .filter-chip-wrap:has(.filter-input:focus-visible):not([data-dismissed]) > .rn-tooltip { display: block; }
 
+/* the header's z-index traps its tooltips below a site's sticky nav, so lift the header while a tooltip shows */
+.release-sticky-header:has(.filter-chip-wrap:hover, .filter-input:focus-visible) { z-index: var(--rn-tooltip-z, 100); }
+
 .filter-chip:has(.filter-input:focus-visible) {
   outline: 2px solid var(--rn-focus, #6366f1);
   outline-offset: 2px;
