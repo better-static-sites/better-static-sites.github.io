@@ -314,6 +314,16 @@ Long pages that grow forever, such as release notes or a changelog, make a large
 
 Section files stay out of `llms.txt`, because the page's `.md` links to each one. The HTML page doesn't change, so existing anchors keep working.
 
+### Plain text in Markdown
+
+Add `data-md-text` to an element to keep only the element's text in the Markdown, without its link or markup. Use it for permalinks and badges whose links point back into the same page:
+
+```html
+<a href="#fix--login-loop" class="badge" data-md-text>Fix</a>
+```
+
+The Markdown shows `Fix` instead of `[Fix](#fix--login-loop)`.
+
 ### MarkdownOnly
 
 `MarkdownOnly` is the inverse: content that is hidden in the browser but included in the Markdown output. Use it for LLM-facing context that would clutter the visual page.

@@ -105,6 +105,10 @@ When a page grows forever, such as release notes or a changelog, the page's `.md
 
 The HTML page doesn't change, so anchors keep working. Section files stay out of `llms.txt`, because the page's `.md` links to each one. [ReleaseNotes](/layout/release-notes) sets these attributes for you with **`markdownSections`**.
 
+## Plain Text in Markdown
+
+Add `data-md-text` to an element to keep only the element's text in the `.md` file. Use it for permalinks and badges that link back into the same page, so the Markdown shows `Fix` instead of `[Fix](#fix--login-loop)`. [ReleaseNotes](/layout/release-notes) sets the attribute on each category badge.
+
 ## How it works
 
 The integration hooks into `astro:build:done`. For each `.html` file in the output,
