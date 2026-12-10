@@ -116,6 +116,8 @@ const updates = await Promise.all(
 | `showSelector` | `boolean` | `true` | Set `false` to hide the version selector |
 | `selectorLabel` | `string` | `Jump to a release version` | The selector's accessible label. The placeholder shows the label followed by `...`. |
 | `showDates` | `boolean` | `true` | Set `false` to hide the date beside each heading, such as when **`title`** already names the date. |
+| `anchorPrefix` | `string` | `version-` | Starts each heading's anchor, and each section file name with **`markdownSections`**. Set `week-` for weekly entries, so the anchors read `#week-2026-12-07`. The **`since`** and **`resolvedIn`** links on `ReleaseNotesItem` always point to `version-` anchors. |
+| `markdownSections` | `number` | None | Splits each entry into its own `.md` file with [astro-better-gen-markdown-pages](/build-tools/gen-markdown-pages#split-long-pages), and keeps this many entries in full in the page's `.md`. The page's `.md` links to the rest, with each entry's **`description`** as the summary. |
 
 ## Group by Something Other Than Versions
 
@@ -133,7 +135,7 @@ To group entries by date instead of by version, such as a weekly changelog, set 
 />
 ```
 
-The headings then read "Week of 7 December 2026", with the anchor `#version-2026-12-07`.
+The headings then read "Week of 7 December 2026". Add `anchorPrefix="week-"` to make the anchor `#week-2026-12-07` instead of `#version-2026-12-07`.
 
 `ReleaseNotes` passes each entry's **`props`** to the entry's `Content`. One component, here `WeekEntries`, can then render every week from the entries in its props. Because the heading names the week, **`showDates`** hides the separate date.
 

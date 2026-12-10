@@ -12,9 +12,11 @@ export interface Props {
   updates: SelectorEntry[];
   // accessible label and placeholder text, such as "Jump to a week"
   label?: string;
+  // must match the anchorPrefix passed to ReleaseNotes
+  anchorPrefix?: string;
 }
 
-const { updates, label } = Astro.props as Props;
+const { updates, label, anchorPrefix = 'version-' } = Astro.props as Props;
 ---
 
 <div class="release-selector">
@@ -25,7 +27,7 @@ const { updates, label } = Astro.props as Props;
   >
     <option value="">{label ? `${label}...` : 'Jump to a version...'}</option>
     {updates.map((item) => {
-      const versionId = `version-${item.data.version.replaceAll('.', '-')}`;
+      const versionId = `${anchorPrefix}${item.data.version.replaceAll('.', '-')}`;
       // bare version so typing in the select jumps straight to it; the label supplies the context
       const optionLabel = item.data.title ?? `${item.data.version}${item.data.name ? ` (${item.data.name})` : ''}`;
       return <option value={versionId}>{optionLabel}</option>;

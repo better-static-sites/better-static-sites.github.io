@@ -293,6 +293,27 @@ Add a `data-nomd` or `data-markdown-ignore` attribute to any HTML element to exc
 </div>
 ```
 
+### Split a long page into section files
+
+Long pages that grow forever, such as release notes or a changelog, make a large `.md` file that fills an AI agent's context. Add `data-md-split` to the element that holds the page's sections. Each child element of that element becomes its own `.md` file, and the page's `.md` becomes a short index:
+
+```html
+<div data-md-split data-md-split-inline="12">
+  <article>
+    <h2 id="version-2-1-0">Version 2.1.0</h2>
+    <p data-md-summary>Adds dark mode and fixes the login redirect loop.</p>
+    ...
+  </article>
+</div>
+```
+
+* The first heading in each child names the section. The heading's `id` names the file, next to the page's `.md`: the section above lands at `/notes/version-2-1-0.md` for the page `/notes.md`. The file's title combines the page title and the heading.
+* **`data-md-split-inline`** keeps the first N children in full in the page's `.md` as well. The default is `0`.
+* The page's `.md` lists every other child as a link to the child's file. When a child contains a `data-md-summary` element, the summary text follows the link.
+* A child with no heading `id` stays in the page's `.md`.
+
+Section files stay out of `llms.txt`, because the page's `.md` links to each one. The HTML page doesn't change, so existing anchors keep working.
+
 ### MarkdownOnly
 
 `MarkdownOnly` is the inverse: content that is hidden in the browser but included in the Markdown output. Use it for LLM-facing context that would clutter the visual page.

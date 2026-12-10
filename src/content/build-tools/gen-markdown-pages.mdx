@@ -85,6 +85,26 @@ import MarkdownOnly from 'astro-better-gen-markdown-pages/MarkdownOnly.astro';
 </MarkdownOnly>
 ```
 
+## Split Long Pages
+
+When a page grows forever, such as release notes or a changelog, the page's `.md` fills an AI agent's context. Add `data-md-split` to the element that holds the page's sections. Each child of the element becomes its own `.md` file, and the page's `.md` becomes a short index:
+
+```html
+<div data-md-split data-md-split-inline="12">
+  <article>
+    <h2 id="version-2-1-0">Version 2.1.0</h2>
+    <p data-md-summary>Adds dark mode and fixes the login redirect loop.</p>
+  </article>
+</div>
+```
+
+* The first heading in each child names the section, and the heading's `id` names the file. For the page `/notes.md`, the section above lands at `/notes/version-2-1-0.md`.
+* `data-md-split-inline` keeps the first N children in full in the page's `.md`. The default is `0`.
+* The page's `.md` links to every other child. A `data-md-summary` element in a child adds summary text after the link.
+* A child with no heading `id` stays in the page's `.md`.
+
+The HTML page doesn't change, so anchors keep working. Section files stay out of `llms.txt`, because the page's `.md` links to each one. [ReleaseNotes](/layout/release-notes) sets these attributes for you with **`markdownSections`**.
+
 ## How it works
 
 The integration hooks into `astro:build:done`. For each `.html` file in the output,

@@ -93,6 +93,8 @@ const rendered = await Promise.all(
 | `showSelector` | `boolean` | `true` | Set `false` to hide the version jump dropdown |
 | `selectorLabel` | `string` | `Jump to a release version` | The selector's accessible label. The placeholder shows the label followed by `...`. |
 | `showDates` | `boolean` | `true` | Set `false` to hide the date beside each heading |
+| `anchorPrefix` | `string` | `version-` | Starts each heading's anchor and section file name, such as `week-` for weekly entries |
+| `markdownSections` | `number` | none | Splits each entry into its own `.md` file with `astro-better-gen-markdown-pages` `1.4.0` or later, keeping this many entries in full in the page's `.md` |
 
 ### Sticky offset and scroll margins
 

@@ -55,6 +55,10 @@ export interface Props {
   selectorLabel?: string;
   // set false to hide the date beside each heading, for titles that already carry the date
   showDates?: boolean;
+  // split each entry into its own .md file with astro-better-gen-markdown-pages, keeping this many in the page's .md
+  markdownSections?: number;
+  // starts each heading's anchor and section file name, such as "week-" for weekly entries
+  anchorPrefix?: string;
 }
 
 const {
@@ -64,7 +68,10 @@ const {
   showSelector = true,
   selectorLabel,
   showDates = true,
+  markdownSections,
+  anchorPrefix = 'version-',
 } = Astro.props as Props;
+const split = markdownSections === undefined ? {} : { 'data-md-split': '', 'data-md-split-inline': String(markdownSections) };
 
 const mergedComponents = { ReleaseNotesItem, ...extraComponents };
 
@@ -82,7 +89,7 @@ const filterCSS = [
 
 <div class="release-container">
   <div class="release-sticky-header" data-nomd>
-    {showSelector && <ReleaseNotesSelector {updates} label={selectorLabel} />}
+    {showSelector && <ReleaseNotesSelector {updates} label={selectorLabel} {anchorPrefix} />}
 
     <button
       type="button"
@@ -122,10 +129,10 @@ const filterCSS = [
     <noscript><style>@media (max-width: 1023px) { #release-notes-filters { display: flex !important; flex-wrap: wrap; } .filter-toggle-btn { display: none !important; } }</style></noscript>
   </div>
 
-  <div class="version-list">
+  <div class="version-list" {...split}>
     {updates.map((item) => {
       const { Content } = item;
-      const versionId = `version-${item.data.version.replaceAll('.', '-')}`;
+      const versionId = `${anchorPrefix}${item.data.version.replaceAll('.', '-')}`;
       const heading = item.data.title ?? `Version ${item.data.version}${item.data.name ? ` (${item.data.name})` : ''}`;
       const shortName = item.data.title ?? `version ${item.data.version}`;
       return (
@@ -147,13 +154,14 @@ const filterCSS = [
           {item.data.description && (
             <details class="version-summary">
               {/* the hidden version keeps each summary's accessible name unique on a page of many */}
-              <summary>
+              {/* the toggle label only matters in a browser, so the .md keeps just the description */}
+              <summary data-nomd>
                 <span>Summary<span class="rn-sr-only"> of {shortName}</span></span>
                 <svg class="version-summary-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
                 </svg>
               </summary>
-              <p set:html={item.data.description} />
+              <p set:html={item.data.description} data-md-summary />
             </details>
           )}
 
