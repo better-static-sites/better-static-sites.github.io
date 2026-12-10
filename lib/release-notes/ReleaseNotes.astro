@@ -134,7 +134,8 @@ const filterCSS = [
               <a class="anchor-link" href={`#${versionId}`} aria-label={`Permalink to ${shortName}`}>#</a>
             </div>
             <time class="version-date" datetime={item.data.date.toISOString()}>
-              {item.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}
+              {/* utc, so a front matter date shows the same day on every build machine */}
+              {item.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
             </time>
           </header>
 
