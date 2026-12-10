@@ -2,7 +2,7 @@
 
 Astro integration that generates a `.md` companion file for every HTML page in your build output, plus an `llms.txt` hub and per-category spoke files. Useful for giving LLMs a plain-text version of your documentation without a separate pipeline.
 
-At build time, each HTML page is parsed and converted to Markdown. Rewrites internal links to point at the corresponding `.md` files. Tab panels that are hidden by default are revealed so their content is included.
+At build time, each HTML page is parsed and converted to Markdown. The integration rewrites links to other built pages to point at the corresponding `.md` files, and puts `.md` before any query string or fragment. A same-site link to a page outside the build, such as another app on the same domain, keeps its URL. Tab panels that are hidden by default are revealed so their content is included.
 
 In dev mode, any page can be previewed as Markdown by appending `?format=md` to its URL. The `llms.txt` endpoint returns a stub so nothing breaks during development.
 

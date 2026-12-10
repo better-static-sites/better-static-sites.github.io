@@ -54,6 +54,7 @@ export default defineConfig({
 
 After `astro build`:
 - Each HTML page gets a sibling `.md` file at the same path (e.g., `/docs/intro.md`)
+- Links to other built pages point at their `.md` files, with `.md` before any query string or fragment (e.g., `/pricing.md?step=plan`). Same-site links to pages outside the build keep their URL, so a link to another app on the same domain still works
 - A top-level `llms.txt` index lists all pages grouped by category
 
 ### llms.txt format
