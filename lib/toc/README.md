@@ -80,7 +80,7 @@ astroToc({
 
 ## Page structure requirements
 
-The integration scans for `h2`–`h6` elements (and `[data-toc-type="api"]` markers, see below) inside the element matched by `articleSelector`. Headings outside that element — navigation, footers, sidebars — are ignored.
+The integration scans for `h2`–`h6` elements (and `[data-toc-type="api"]` and `[data-toc-field]` markers, see below) inside the element matched by `articleSelector`. Headings outside that element — navigation, footers, sidebars — are ignored.
 
 A minimal layout that works with the default `['article', 'main']` selector:
 
@@ -121,6 +121,21 @@ If your content includes `[data-toc-type="api"]` elements, they appear in the TO
   <span>/api/users</span>
 </a>
 ```
+
+## Field markers
+
+Long reference lists, such as configuration options, can list each field in the TOC. Mark each field with `data-toc-field` and its name in `data-toc-text`. Fields appear in the TOC only inside an element with `data-toc-fields`, so you opt in one list at a time. The TOC nests each field under the preceding heading and shows the name in monospace:
+
+```html
+<div data-toc-fields>
+  <div data-toc-field data-toc-text="database.url">
+    <code>database.url</code>
+    <a data-toc-field-link aria-label="Link to database.url">#</a>
+  </div>
+</div>
+```
+
+Every `[data-toc-field]` element gets an anchor, inside `data-toc-fields` or not. When the element has no `id`, the integration builds one from `data-toc-text`, such as `database-url`. A repeated name or a name that matches another id gets a suffix, such as `database-url-1`. The integration sets the `href` of a `[data-toc-field-link]` inside the field to the field's id. Hide the link until the integration sets the `href`, with a rule such as `a[data-toc-field-link]:not([href]) { display: none; }`, because pages without a `<TOC>` component skip this step.
 
 ## Controlling depth
 

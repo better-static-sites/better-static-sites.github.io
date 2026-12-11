@@ -30,12 +30,14 @@ const { maxDepth = 4, class: className, label } = Astro.props;
 
   const SHIFT = 100;
   let headers: HTMLElement[] = [];
+  // document position, since offsetTop is relative to the nearest positioned ancestor
+  const top = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY;
 
   const handleScroll = () => {
     if (!headers.length) return;
 
     const scroll = document.documentElement.scrollTop;
-    const active = headers.findLast(h => scroll + SHIFT > h.offsetTop) ?? headers[0];
+    const active = headers.findLast(h => scroll + SHIFT > top(h)) ?? headers[0];
 
     // scope to #toc-container so the mobile inline TOC doesn't interfere
     const link = document.querySelector<HTMLElement>(
@@ -61,9 +63,11 @@ const { maxDepth = 4, class: className, label } = Astro.props;
   };
 
   const register = () => {
-    headers = [...document.querySelectorAll<HTMLElement>(
-      'h2[id], h3[id], h4[id], [data-toc-type="api"][id]'
-    )].sort((a, b) => a.offsetTop - b.offsetTop);
+    // spy on exactly what the TOC lists, so every entry type works without its own selector
+    headers = [...document.querySelectorAll<HTMLAnchorElement>('#toc-container a[href^="#"]')]
+      .map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+      .filter((el): el is HTMLElement => !!el)
+      .sort((a, b) => top(a) - top(b));
 
     handleScroll();
     document.addEventListener('scroll', throttle(handleScroll, 50));
