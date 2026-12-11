@@ -202,7 +202,7 @@ Checking **Breaking Change** shows every item tagged `breaking`, whatever its ca
 
 ## Content under the badge
 
-Content in the item's `badge` slot stacks under the category badge, centered in the badge column. Use the slot for a short marker, such as a "Breaking change" label. In a wrapper component, combine the slot with `tags`, so a filter chip finds the same items:
+Content in the item's `badge` slot stacks under the category badge, centered in the badge column. On screens narrower than 768px, the badge, the slot content, and the issue links share one line above the item text, so the text gets the full width. Use the slot for a short marker, such as a "Breaking change" label. In a wrapper component, combine the slot with `tags`, so a filter chip finds the same items:
 
 ```astro
 ---

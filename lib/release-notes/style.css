@@ -322,23 +322,6 @@
   }
 }
 
-/* on narrow screens the badge sits above the text, so the text gets the full width */
-@media (max-width: 767px) {
-  .issue-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
-    margin-bottom: 1.75rem;
-  }
-
-  .issue-aside {
-    flex-direction: row;
-    align-items: center;
-    align-self: flex-start;
-    width: auto;
-  }
-}
-
 .issue-row:target {
   border-color: rgba(148, 163, 184, 0.5);
 }
@@ -443,6 +426,58 @@
 
 .dark .github-link:hover {
   color: var(--release-notes-link-hover-color-dark, #fed7aa);
+}
+
+.issue-links {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* after the base rules, so these win at equal specificity */
+/* on narrow screens the badge, badge slot, and issue links share one line above the text, which gets the full width */
+@media (max-width: 767px) {
+  .issue-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .issue-aside {
+    grid-row: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    width: auto;
+  }
+
+  .issue-aside > :not(.issue-badge) {
+    text-align: left;
+  }
+
+  /* the badge fits its label instead of the desktop column width */
+  .issue-badge {
+    width: auto;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+
+  .issue-content {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .issue-links {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+    padding-top: 2px;
+  }
 }
 
 /* ---------------------------------------------------------------

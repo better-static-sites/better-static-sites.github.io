@@ -125,14 +125,18 @@ const rowId = id ?? (baseId ? `${baseId}--${contentSlug}` : contentSlug);
     </div>
   </div>
 
-  {issue && (
-    issueBaseUrl
-      ? <a class="github-link not-prose" target="_blank" rel="noopener noreferrer" href={`${issueBaseUrl}${issue}`}>#{issue}</a>
-      : <span class="github-link">#{issue}</span>
-  )}
-  {bonusIssue && (
-    issueBaseUrl
-      ? <a class="github-link not-prose" target="_blank" rel="noopener noreferrer" href={`${issueBaseUrl}${bonusIssue}`}>#{bonusIssue}</a>
-      : <span class="github-link">#{bonusIssue}</span>
+  {(issue || bonusIssue) && (
+    <span class="issue-links">
+      {issue && (
+        issueBaseUrl
+          ? <a class="github-link not-prose" target="_blank" rel="noopener noreferrer" href={`${issueBaseUrl}${issue}`}>#{issue}</a>
+          : <span class="github-link">#{issue}</span>
+      )}
+      {bonusIssue && (
+        issueBaseUrl
+          ? <a class="github-link not-prose" target="_blank" rel="noopener noreferrer" href={`${issueBaseUrl}${bonusIssue}`}>#{bonusIssue}</a>
+          : <span class="github-link">#{bonusIssue}</span>
+      )}
+    </span>
   )}
 </div>
