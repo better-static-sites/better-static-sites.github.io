@@ -2,8 +2,10 @@
 interface Props {
   maxDepth?: number;
   label?: string;
+  // true lists every field on the page, false lists none; unset follows the maxFields option
+  fields?: boolean;
 }
-const { maxDepth = 4, label } = Astro.props;
+const { maxDepth = 4, label, fields } = Astro.props;
 ---
 
 <details class="toc-inline not-prose" data-toc-inline data-markdown-ignore>
@@ -14,7 +16,7 @@ const { maxDepth = 4, label } = Astro.props;
     On this page
   </summary>
   <div class="toc-inline-body">
-    <nav data-server-toc data-max-depth={maxDepth} aria-label={label}></nav>
+    <nav data-server-toc data-max-depth={maxDepth} data-fields={fields === undefined ? undefined : String(fields)} aria-label={label}></nav>
   </div>
 </details>
 

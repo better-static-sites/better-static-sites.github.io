@@ -3,11 +3,13 @@ interface Props {
   maxDepth?: number;
   class?: string;
   label?: string;
+  // true lists every field on the page, false lists none; unset follows the maxFields option
+  fields?: boolean;
 }
-const { maxDepth = 4, class: className, label } = Astro.props;
+const { maxDepth = 4, class: className, label, fields } = Astro.props;
 ---
 
-<nav id="toc-container" data-server-toc data-max-depth={maxDepth} class={className} aria-label={label}></nav>
+<nav id="toc-container" data-server-toc data-max-depth={maxDepth} data-fields={fields === undefined ? undefined : String(fields)} class={className} aria-label={label}></nav>
 
 <script>
   // Hide the nearest [data-toc-aside] ancestor if the TOC is empty.

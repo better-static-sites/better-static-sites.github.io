@@ -86,6 +86,7 @@ The `<details>` element on this page is a live example -- resize the window belo
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `articleSelector` | `string[]` | `['article', 'main']` | CSS selectors tried in order to find the content area |
+| `maxFields` | `number` | `0` | List every field on pages with at most this many fields. `0` lists only fields inside `data-toc-fields` |
 
 ## TOC component props
 
@@ -94,6 +95,7 @@ The `<details>` element on this page is a live example -- resize the window belo
 | `maxDepth` | `number` | `4` | Maximum heading depth to include (h2=2, h3=3, ...) |
 | `class` | `string` | -- | Additional CSS classes on the TOC container |
 | `label` | `string` | -- | `aria-label` for the `<nav>` landmark, such as `On this page`. Omitted when unset |
+| `fields` | `boolean` | -- | `true` lists every field on the page, and `false` lists none. When unset, the page follows `maxFields` |
 
 ## InlineTOC component props
 
@@ -101,6 +103,7 @@ The `<details>` element on this page is a live example -- resize the window belo
 |------|------|---------|-------------|
 | `maxDepth` | `number` | `4` | Maximum heading depth to include |
 | `label` | `string` | -- | `aria-label` for the inner `<nav>` landmark. Omitted when unset |
+| `fields` | `boolean` | -- | Same as the `<TOC>` prop. Set both to the same value |
 
 ## Styling
 
@@ -177,7 +180,7 @@ An accent bar on the active sidebar link:
 
 ## Field markers
 
-Long reference lists, such as configuration options, can list each field in the TOC. Mark each field with `data-toc-field` and its name in `data-toc-text`. Fields appear in the TOC only inside an element with `data-toc-fields`, so you opt in one list at a time. The TOC nests each field under the preceding heading and shows the name in monospace:
+Long reference lists, such as configuration options, can list each field in the TOC. Mark each field with `data-toc-field` and its name in `data-toc-text`. By default, fields appear in the TOC only inside an element with `data-toc-fields`, so you opt in one list at a time. To list fields on every page instead, set the `maxFields` option. Pages with more fields than `maxFields` list only the fields inside `data-toc-fields`, so a page with hundreds of fields keeps a short TOC. To override the cutoff on one page, set the `fields` prop on `<TOC>` and `<InlineTOC>`. The TOC nests each field under the preceding heading and shows the name in monospace:
 
 ```html
 <div data-toc-fields>

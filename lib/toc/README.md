@@ -59,6 +59,7 @@ To skip the TOC on a specific page, omit `<TOC>` from that page's layout slot, o
 | `maxDepth` | `number` | `4` | Deepest heading level to include (2 = h2 only, 4 = h2–h4). |
 | `class` | `string` | — | CSS classes applied to the `<nav>` container. |
 | `label` | `string` | — | `aria-label` for the `<nav>` landmark, such as `On this page`. Omitted when unset. |
+| `fields` | `boolean` | — | `true` lists every field on the page, and `false` lists none. When unset, the page follows the `maxFields` option. `<InlineTOC>` takes the same prop. |
 
 ```astro
 <TOC maxDepth={3} class="overflow-y-auto max-h-screen" />
@@ -73,6 +74,9 @@ astroToc({
   // the full document if none match.
   // Default: ['article', 'main']
   articleSelector: ['article.my-content', 'main'],
+  // List every [data-toc-field] on pages with at most this many fields.
+  // Default: 0, which lists only fields inside [data-toc-fields]
+  maxFields: 75,
 })
 ```
 
@@ -124,7 +128,7 @@ If your content includes `[data-toc-type="api"]` elements, they appear in the TO
 
 ## Field markers
 
-Long reference lists, such as configuration options, can list each field in the TOC. Mark each field with `data-toc-field` and its name in `data-toc-text`. Fields appear in the TOC only inside an element with `data-toc-fields`, so you opt in one list at a time. The TOC nests each field under the preceding heading and shows the name in monospace:
+Long reference lists, such as configuration options, can list each field in the TOC. Mark each field with `data-toc-field` and its name in `data-toc-text`. By default, fields appear in the TOC only inside an element with `data-toc-fields`, so you opt in one list at a time. To list fields on every page instead, set the `maxFields` option. Pages with more fields than `maxFields` list only the fields inside `data-toc-fields`, so a page with hundreds of fields keeps a short TOC. To override the cutoff on one page, set the `fields` prop on `<TOC>` and `<InlineTOC>`. The TOC nests each field under the preceding heading and shows the name in monospace:
 
 ```html
 <div data-toc-fields>
