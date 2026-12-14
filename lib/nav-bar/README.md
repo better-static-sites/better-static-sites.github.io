@@ -79,6 +79,8 @@ An item with `current: true` renders with `aria-current="true"` and a bold, acce
 
 Dropdowns with zero items are silently omitted.
 
+A closed menu stays out of the browser's find-in-page search (since `0.6.2`). The nav bar marks the panel of each closed dropdown, the section menu, and the theme selector `inert`, so a match in a menu item doesn't open the menu. Without JavaScript, the menus work as before and find-in-page still searches them.
+
 ## Slots
 
 | Slot | Description |

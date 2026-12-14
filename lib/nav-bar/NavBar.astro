@@ -218,4 +218,12 @@ const searchAtEnd = searchPosition === 'end';
       if (d !== clicked) d.removeAttribute('open');
     });
   });
+
+  // closed panels stay out of find-in-page, which otherwise opens the menu on a match
+  document.querySelectorAll('#main-header details').forEach(details => {
+    const panel = details.querySelector<HTMLElement>('.nav-dropdown-panel');
+    if (!panel) return;
+    panel.inert = !(details as HTMLDetailsElement).open;
+    details.addEventListener('toggle', () => { panel.inert = !(details as HTMLDetailsElement).open; });
+  });
 </script>

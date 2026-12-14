@@ -72,6 +72,13 @@
       const optionBtns = this.querySelectorAll('.nav-theme-option');
       const details = this.querySelector('.nav-theme-details') as HTMLDetailsElement | null;
 
+      // closed panel stays out of find-in-page, which otherwise opens the menu on a match
+      const panel = details?.querySelector<HTMLElement>('.nav-dropdown-panel');
+      if (details && panel) {
+        panel.inert = !details.open;
+        details.addEventListener('toggle', () => { panel.inert = !details.open; });
+      }
+
       const getTheme = () => { try { return localStorage.getItem('theme') || this.theme; } catch { return this.theme; } };
       this.applyTheme(getTheme());
 

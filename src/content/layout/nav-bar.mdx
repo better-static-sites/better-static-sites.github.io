@@ -2,7 +2,7 @@
 title: Top Nav/Menu Bar
 description: Configurable top navigation bar with dropdowns, theme selector, search, login link, and CTA button.
 order: 3
-version: "0.6.1"
+version: "0.6.2"
 badges: ["component"]
 ---
 
@@ -143,6 +143,8 @@ type Dropdown = { label: string; items: DropdownItem[] };
 An item with `current: true` gets `aria-current="true"` and a bold, accent-colored label (since 0.4.0).
 
 On mobile, a long label cuts off with an ellipsis when the bar runs out of room (since `0.6.1`). The section, dropdown, and link pills shrink after the breadcrumbs, and the dropdown menus keep their full size.
+
+A closed menu stays out of the browser's find-in-page search (since `0.6.2`). The nav bar marks the panel of each closed dropdown, the section menu, and the theme selector `inert`, so a match in a menu item doesn't open the menu. Without JavaScript, the menus work as before and find-in-page still searches them.
 
 ```astro
 <NavBar
