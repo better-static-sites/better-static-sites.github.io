@@ -3,17 +3,32 @@ import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'details'> {
   title?: string;
+  preview?: string;
 }
 
-const { open, class: cls, title, ...rest } = Astro.props;
+const { open, class: cls, title, preview, ...rest } = Astro.props;
+const hasPreview = !!preview || Astro.slots.has('preview');
+
+// ids only need to be unique within a page; Astro.locals is per page
+const locals = Astro.locals as { detailsPreviewCount?: number };
+let titleId: string | undefined;
+let previewId: string | undefined;
+if (hasPreview) {
+  locals.detailsPreviewCount = (locals.detailsPreviewCount ?? 0) + 1;
+  titleId = `abt-details-title-${locals.detailsPreviewCount}`;
+  previewId = `abt-details-preview-${locals.detailsPreviewCount}`;
+}
 ---
 
-<details class:list={['abt-details', cls]} open={open} {...rest}>
-  <summary class="abt-details-summary">
-    <span class="abt-details-title">{title}<slot name="title" /></span>
+<details class:list={['abt-details', { 'abt-details-has-preview': hasPreview }, cls]} open={open} {...rest}>
+  <summary class="abt-details-summary" aria-labelledby={titleId} aria-describedby={previewId}>
+    <span class="abt-details-title" id={titleId}>{title}<slot name="title" /></span>
     <svg class="abt-details-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
       <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
     </svg>
+    {hasPreview && (
+      <span class="abt-details-preview" id={previewId}>{Astro.slots.has('preview') ? <slot name="preview" /> : preview}</span>
+    )}
   </summary>
   <div class="abt-details-body">
     <slot />
@@ -95,6 +110,29 @@ const { open, class: cls, title, ...rest } = Astro.props;
 
   .abt-details[open] .abt-details-chevron {
     transform: rotate(180deg);
+  }
+
+  /* preview wraps onto its own row below the title and chevron */
+  .abt-details-has-preview > .abt-details-summary {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+
+  .abt-details-preview {
+    flex-basis: 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--abt-details-preview-lines, 3);
+    line-clamp: var(--abt-details-preview-lines, 3);
+    overflow: hidden;
+    font-weight: 400;
+  }
+
+  :where(.abt-details-preview) { color: var(--abt-details-preview-color, revert-layer); }
+
+  /* the body replaces the preview once open */
+  .abt-details[open] > .abt-details-summary > .abt-details-preview {
+    display: none;
   }
 
   .abt-details-body {

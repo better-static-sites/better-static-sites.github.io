@@ -31,11 +31,35 @@ Use the `title` slot when the header needs inline markup -- code, links, or comp
 
 The `title` slot takes precedence over the `title` prop if both are provided. The default slot holds the body content shown when expanded.
 
+## Preview
+
+When readers need more than the title to decide whether to open the panel, add a preview. The preview shows below the title in regular-weight text while the panel is closed, clamped to 3 lines. The preview hides when the panel opens, because the body takes its place.
+
+Pass a plain string via the `preview` prop:
+
+```mdx
+<Details title="Rotate signing keys" preview="Create a new key, add the key to your JWT configuration, and wait for existing tokens to expire before you remove the old key.">
+  Full steps go here.
+</Details>
+```
+
+Use the `preview` slot when the preview needs inline markup:
+
+```mdx
+<Details title="Rotate signing keys">
+  <span slot="preview">Create a new key, then set the key as `signingKeyId` before you remove the old key.</span>
+  Full steps go here.
+</Details>
+```
+
+The `preview` slot takes precedence over the `preview` prop. Keep the slot content inline, such as text, links, and `code`, because the preview renders inside the `<summary>` element.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `title` | `string` | -- | Plain-text header label; use the `title` slot for inline markup |
+| `preview` | `string` | -- | Plain-text preview shown below the title while collapsed, clamped to 3 lines; use the `preview` slot for inline markup |
 | `open` | `boolean` | `false` | Render the component already expanded |
 | `class` | `string` | -- | Additional CSS class(es) applied to the `<details>` element |
 
@@ -44,6 +68,7 @@ The `title` slot takes precedence over the `title` prop if both are provided. Th
 | Slot | Description |
 |------|-------------|
 | `title` (named) | Header content with inline markup; takes precedence over the `title` prop |
+| `preview` (named) | Preview content with inline markup, shown while collapsed; takes precedence over the `preview` prop |
 | default | Body content, shown when expanded |
 
 ## Theming
@@ -64,6 +89,8 @@ The component uses CSS custom properties for all visual values. Override them on
 | `--abt-details-title-size` | inherited | Title font size |
 | `--abt-details-title-weight` | inherited (`500` from the summary) | Title font weight |
 | `--abt-details-title-line-height` | inherited | Title line height |
+| `--abt-details-preview-color` | inherited | Preview text color |
+| `--abt-details-preview-lines` | `3` | Number of lines the preview shows before it cuts off with an ellipsis |
 
 The text color and title variables have no fixed default. When unset, the component leaves those properties alone, so your own stylesheet (including Tailwind `@layer` rules) still applies. Hover and focus styles only change custom properties, so a plain rule such as `.abt-details-summary { background: ... }` keeps working in every state.
 
@@ -105,3 +132,5 @@ If your site needs prose-style typography inside the body, apply it via a wrappe
 ## Accessibility
 
 The component renders a native `<details>` / `<summary>` element pair. Screen readers expose this as a disclosure widget with the summary as the interactive label. No ARIA attributes need to be added manually.
+
+When the component has a preview, the summary gets `aria-labelledby` pointing at the title and `aria-describedby` pointing at the preview. Screen readers announce the title as the control's name and read the full preview as its description, including any text past the 3-line clamp.

@@ -1,0 +1,30 @@
+---
+// Renders a natural-language prompt for an AI agent with an always-visible copy button.
+// Needs <CopyCodeButton /> in the layout for the button and style.css for the styles.
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'figure'> {
+  prompt: string;
+  title?: string;
+}
+
+const { prompt, title, class: cls, ...rest } = Astro.props;
+
+// drop surrounding blank lines and the indentation a template literal picks up in MDX
+const lines = prompt.replace(/\r\n?/g, '\n').replace(/^(?:[ \t]*\n)+|\s+$/g, '').split('\n');
+const indent = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^[ \t]*/)![0].length));
+const text = lines.map(l => l.slice(indent)).join('\n');
+const copyLabel = title ? `Copy prompt: ${title}` : 'Copy prompt';
+---
+
+<figure class:list={['ccb-prompt', 'ccb-wrapper', cls]} {...rest}>
+  <figcaption class="ccb-prompt-header">
+    <svg class="ccb-prompt-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path d="M8 2l1.6 4.4L14 8l-4.4 1.6L8 14l-1.6-4.4L2 8l4.4-1.6zM15 11l.8 2.2L18 14l-2.2.8L15 17l-.8-2.2L12 14l2.2-.8z" />
+    </svg>
+    <span class="ccb-prompt-label">Prompt</span>
+    {title && <>{' '}<span class="ccb-prompt-title">{title}</span></>}
+  </figcaption>
+  <copy-code-button label={copyLabel}></copy-code-button>
+  <div class="ccb-prompt-text" data-ccb-copy>{text}</div>
+</figure>

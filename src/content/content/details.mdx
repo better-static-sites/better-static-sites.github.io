@@ -2,7 +2,7 @@
 title: Collapsible Content
 description: Native details/summary disclosure panels with animated chevron and CSS custom property theming.
 order: 7
-version: "0.2.0"
+version: "0.3.0"
 badges: ["component"]
 ---
 
@@ -42,6 +42,24 @@ Use the `title` slot when the header needs inline markup, like links, or monospa
 </Details>
 ````
 
+Add a preview when readers need more than the title to decide whether to open the panel. The preview shows below the title in regular-weight text while the panel is closed, and cuts off after 3 lines. The preview hides when the panel opens, because the body takes its place (since `0.3.0`):
+
+````mdx escape
+<Details title="Rotate signing keys" preview="Create a new key, add the key to your configuration, and wait for existing tokens to expire before you remove the old key.">
+  Full steps go here.
+</Details>
+````
+
+Use the `preview` slot when the preview needs inline markup. Keep the slot content inline, because the preview renders inside the `<summary>` element:
+
+````mdx escape
+<Details title="Rotate signing keys">
+  <span slot="preview">Create a new key, then set the key as `signingKeyId` before you remove the old key.</span>
+
+  Full steps go here.
+</Details>
+````
+
 ## Live examples
 
 <Details title="Click to expand">
@@ -59,11 +77,16 @@ Use the `title` slot when the header needs inline markup, like links, or monospa
   Use the `title` slot when the header needs inline markup that a plain string prop can't express.
 </Details>
 
+<Details title="Panel with a preview" preview="The preview gives readers enough context to decide whether to open the panel. The preview uses regular-weight text, so the preview reads as prose instead of a second title. A long preview cuts off after 3 lines with an ellipsis, so the closed panel keeps a predictable height on narrow screens. Open the panel to see the full body, which replaces the preview.">
+  The body replaces the preview when the panel opens.
+</Details>
+
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `title` | `string` | -- | Plain-text header label; use the `title` slot for inline markup |
+| `preview` | `string` | -- | Plain-text preview shown below the title while collapsed, cut off after 3 lines; use the `preview` slot for inline markup |
 | `open` | `boolean` | `false` | Render the panel pre-expanded |
 | `class` | `string` | -- | Extra class(es) added to the `<details>` element |
 
@@ -72,6 +95,7 @@ Use the `title` slot when the header needs inline markup, like links, or monospa
 | Slot | Description |
 |------|-------------|
 | `title` | Header content with basic inline markup, takes precedence over the `title` prop |
+| `preview` | Preview content with inline markup, shown while collapsed; takes precedence over the `preview` prop |
 | (default) | Body content revealed when expanded |
 
 ## Theming
@@ -92,6 +116,8 @@ The component exposes CSS custom properties on `.abt-details`:
 | `--abt-details-title-size` | Title font size (inherited when unset) |
 | `--abt-details-title-weight` | Title font weight (inherited from the header's `500` when unset) |
 | `--abt-details-title-line-height` | Title line height (inherited when unset) |
+| `--abt-details-preview-color` | Preview text color (inherited when unset) |
+| `--abt-details-preview-lines` | Lines the preview shows before the ellipsis (defaults to `3`) |
 
 The text color and title variables have no fixed default.
 When unset, the component leaves those properties alone, so your own stylesheet, including Tailwind `@layer` rules, still applies.

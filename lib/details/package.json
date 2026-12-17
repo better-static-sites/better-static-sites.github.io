@@ -1,6 +1,6 @@
 {
   "name": "astro-better-details",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Expandable details/disclosure component for Astro",
   "keywords": [
     "astro",
@@ -26,7 +26,13 @@
   "files": [
     "Details.astro"
   ],
+  "scripts": {
+    "test": "node --test test/"
+  },
   "peerDependencies": {
     "astro": ">=4.0.0"
+  },
+  "devDependencies": {
+    "astro": "^7.4.13"
   }
 }
