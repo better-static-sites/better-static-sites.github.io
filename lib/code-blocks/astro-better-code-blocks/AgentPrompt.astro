@@ -6,9 +6,11 @@ import type { HTMLAttributes } from 'astro/types';
 interface Props extends HTMLAttributes<'figure'> {
   prompt: string;
   title?: string;
+  /** where the copy button sits: the header bar, or inside the text field */
+  copyButton?: 'header' | 'field';
 }
 
-const { prompt, title, class: cls, ...rest } = Astro.props;
+const { prompt, title, copyButton = 'header', class: cls, ...rest } = Astro.props;
 
 // drop surrounding blank lines and the indentation a template literal picks up in MDX
 const lines = prompt.replace(/\r\n?/g, '\n').replace(/^(?:[ \t]*\n)+|\s+$/g, '').split('\n');
@@ -26,6 +28,15 @@ const copyLabel = title ? `Copy prompt: ${title}` : 'Copy prompt';
     <span class="ccb-prompt-label">Prompt</span>
     {title && <>{' '}<span class="ccb-prompt-title">{title}</span></>}
   </figcaption>
-  <copy-code-button label={copyLabel}></copy-code-button>
-  <div class="ccb-prompt-text" data-ccb-copy>{text}</div>
+  {copyButton === 'field' ? (
+    <div class="ccb-prompt-field">
+      <div class="ccb-prompt-text" data-ccb-copy>{text}</div>
+      <copy-code-button label={copyLabel}></copy-code-button>
+    </div>
+  ) : (
+    <>
+      <copy-code-button label={copyLabel}></copy-code-button>
+      <div class="ccb-prompt-text" data-ccb-copy>{text}</div>
+    </>
+  )}
 </figure>

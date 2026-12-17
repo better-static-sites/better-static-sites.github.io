@@ -273,6 +273,7 @@ Use the hosted login pages and store the session in a cookie.`}
 |------|------|---------|-------------|
 | `prompt` | `string` | required | Prompt text. Line breaks and inner spacing render and copy as written |
 | `title` | `string` | -- | Short description shown after the "Prompt" label, also added to the copy button's name |
+| `copyButton` | `'header' \| 'field'` | `'header'` | Where the copy button sits: at the right end of the header bar, or inside the text field next to the prompt |
 | `class` | `string` | -- | Extra class(es) added to the `<figure>` element |
 
 The component removes blank lines around the prompt and the indentation every line shares, so you can indent a template literal to match your MDX. The text wraps, with no horizontal scroll. The copy button writes the text exactly as the page shows the text, with no added whitespace. Without JavaScript, the copy button doesn't render, and readers can still read and select the text.
@@ -291,10 +292,10 @@ Theme the panel with CSS custom properties. Each property has a `-dark` twin tha
 | `--ccb-prompt-accent` | `#7c3aed` | `#a78bfa` | Left accent bar and the copy button focus ring |
 | `--ccb-prompt-label-color` | `#6d28d9` | `#c4b5fd` | Header icon, label, and title |
 | `--ccb-prompt-btn-color` | `#5b21b6` | `#c4b5fd` | Copy button icon |
+| `--ccb-prompt-btn-hover-bg` | `#6d28d9` | `#7c3aed` | Copy button background on hover and focus |
+| `--ccb-prompt-btn-hover-color` | `#ffffff` | `#ffffff` | Copy button icon on hover and focus |
 | `--ccb-prompt-tooltip-bg` | `#1f2937` | `#f8fafc` | Background of the "Copied!" label |
 | `--ccb-prompt-tooltip-color` | `#ffffff` | `#0f172a` | Text color of the "Copied!" label |
-
-The copy button's hover colors come from `--ccb-btn-hover-bg` and `--ccb-btn-hover-color`, shared with code blocks.
 
 ---
 

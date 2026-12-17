@@ -254,6 +254,8 @@ pre[data-has-line-meta] code .line-collapsed-last.expanded {
   /* the copy button sits on a light background, unlike in code blocks */
   --ccb-btn-color: var(--ccb-prompt-btn-color, #5b21b6);
   --ccb-btn-focus-color: var(--ccb-prompt-accent, #7c3aed);
+  --ccb-btn-hover-bg: var(--ccb-prompt-btn-hover-bg, #6d28d9);
+  --ccb-btn-hover-color: var(--ccb-prompt-btn-hover-color, #ffffff);
   --ccb-tooltip-bg: var(--ccb-prompt-tooltip-bg, #1f2937);
   --ccb-tooltip-color: var(--ccb-prompt-tooltip-color, #ffffff);
 }
@@ -265,6 +267,8 @@ pre[data-has-line-meta] code .line-collapsed-last.expanded {
   color: var(--ccb-prompt-color-dark, #e5e7eb);
   --ccb-btn-color: var(--ccb-prompt-btn-color-dark, #c4b5fd);
   --ccb-btn-focus-color: var(--ccb-prompt-accent-dark, #a78bfa);
+  --ccb-btn-hover-bg: var(--ccb-prompt-btn-hover-bg-dark, #7c3aed);
+  --ccb-btn-hover-color: var(--ccb-prompt-btn-hover-color-dark, #ffffff);
   --ccb-tooltip-bg: var(--ccb-prompt-tooltip-bg-dark, #f8fafc);
   --ccb-tooltip-color: var(--ccb-prompt-tooltip-color-dark, #0f172a);
 }
@@ -329,7 +333,8 @@ pre[data-has-line-meta] code .line-collapsed-last.expanded {
 }
 
 /* an inset monospace field marks the exact text to copy */
-.ccb-prompt-text {
+.ccb-prompt-text,
+.ccb-prompt-field {
   grid-column: 1 / -1;
   margin: 0 0.75rem 0.75rem;
   padding: 0.625rem 0.75rem;
@@ -344,9 +349,35 @@ pre[data-has-line-meta] code .line-collapsed-last.expanded {
   overflow-wrap: anywhere;
 }
 
-.dark .ccb-prompt-text {
+.dark .ccb-prompt-text,
+.dark .ccb-prompt-field {
   border-color: var(--ccb-prompt-border-dark, #3b2f5c);
   background: var(--ccb-prompt-text-bg-dark, #110d19);
+}
+
+/* copyButton="field": the field holds the text and the button, so the text drops its own box */
+.ccb-prompt-field {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 0 0 0.75rem;
+}
+
+.ccb-prompt-field > .ccb-prompt-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0.625rem 0;
+  border: none;
+  background: none;
+  font-size: 1em;
+}
+
+/* centers the button on a one-line prompt and keeps it beside the first line of a longer one */
+.ccb-prompt-field > copy-code-button {
+  display: block;
+  flex-shrink: 0;
+  /* (line-height + text padding - button height) / 2 */
+  padding: calc(0.8em - 0.25rem);
 }
 
 @media (prefers-reduced-motion: reduce) {
