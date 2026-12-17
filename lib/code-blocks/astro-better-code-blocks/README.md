@@ -48,6 +48,6 @@ The copy button shows when the pointer hovers the block or keyboard focus enters
 ## Documentation
 
 Full documentation, including configuration and examples, is at
-[https://better-static-sites.github.io/build-tools/code-blocks](https://better-static-sites.github.io/build-tools/code-blocks).
+[https://better-static-sites.github.io/content/code-blocks](https://better-static-sites.github.io/content/code-blocks).
 
 This package is published from the [Better Static Sites monorepo](https://github.com/better-static-sites/better-static-sites.github.io); the directory it lives in has a combined README covering it and its sibling package.

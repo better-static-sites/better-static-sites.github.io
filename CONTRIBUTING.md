@@ -112,7 +112,7 @@ For multi-step setup with a heading per step, wrap the steps in `<Steps>` from `
 * Use `shell-session` for commands the reader runs. Write the commands without a `$` prompt, because `remarkShellSession` adds the prompt.
 * Give a code block a `title` when the code belongs in a specific file: ```` ```ts title="astro.config.ts" ````.
 * Use `mdx escape` or `astro escape` when the example shows component markup that the page should display instead of render.
-* Highlight the lines that matter with `{2,6-8}`, and show changes with `diff`. For the full syntax, see [Code Blocks](/build-tools/code-blocks).
+* Highlight the lines that matter with `{2,6-8}`, and show changes with `diff`. For the full syntax, see [Code Blocks](/content/code-blocks).
 * Show the smallest working example first. Put options and variations after the reader has something running.
 * Follow a usage example with a live example when the package renders something visible, so the reader sees the output.
 
