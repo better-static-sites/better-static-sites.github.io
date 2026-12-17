@@ -1,6 +1,6 @@
 {
   "name": "astro-better-code-blocks",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Remark/rehype and Sätteri plugins, a copy-code web component, and an agent prompt component for enhanced code blocks in Astro",
   "keywords": [
     "astro",

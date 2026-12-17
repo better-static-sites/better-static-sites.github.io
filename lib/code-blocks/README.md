@@ -255,7 +255,7 @@ A `label` attribute on `<copy-code-button>` sets the button's accessible name an
 
 ## Agent prompts
 
-`AgentPrompt.astro` shows a natural-language prompt that readers paste into an AI agent. The component renders a light panel with a violet accent bar and a "Prompt" label, so a prompt doesn't read as prose or as a code block. The copy button stays visible on every device, including touch screens and keyboard navigation.
+`AgentPrompt.astro` shows a natural-language prompt that readers paste into an AI agent. The component renders a light panel with a violet accent bar, a "Prompt" label, and a monospace field for the prompt text, so a prompt doesn't read as prose or as a code block. The copy button stays visible on every device, including touch screens and keyboard navigation.
 
 The component needs `style.css` and `<CopyCodeButton />` in your layout, the same setup code blocks use. The component doesn't need the remark or rehype plugins. The figure carries the `not-prose` class, so Tailwind Typography leaves the panel's colors and margins alone, even when you import `style.css` into a lower cascade layer than the typography styles.
 
@@ -275,7 +275,7 @@ Use the hosted login pages and store the session in a cookie.`}
 | `title` | `string` | -- | Short description shown after the "Prompt" label, also added to the copy button's name |
 | `class` | `string` | -- | Extra class(es) added to the `<figure>` element |
 
-The component removes blank lines around the prompt and the indentation every line shares, so you can indent a template literal to match your MDX. The text wraps like prose, with no horizontal scroll. The copy button writes the text exactly as the page shows the text, with no added whitespace. Without JavaScript, the copy button doesn't render, and readers can still read and select the text.
+The component removes blank lines around the prompt and the indentation every line shares, so you can indent a template literal to match your MDX. The text wraps, with no horizontal scroll. The copy button writes the text exactly as the page shows the text, with no added whitespace. Without JavaScript, the copy button doesn't render, and readers can still read and select the text.
 
 The component renders a `<figure>` with a `<figcaption>` that names the prompt for screen readers. The copy button's name is "Copy prompt", or "Copy prompt: " plus the `title`. After a copy, a `role="status"` region announces "Copied". When the reader prefers reduced motion, the button and the "Copied!" label change without a fade.
 
@@ -285,7 +285,9 @@ Theme the panel with CSS custom properties. Each property has a `-dark` twin tha
 |----------|---------------|------------------------|----------|
 | `--ccb-prompt-bg` | `#faf5ff` | `#1c1628` | Panel background |
 | `--ccb-prompt-color` | `#1f2937` | `#e5e7eb` | Prompt text color |
-| `--ccb-prompt-border` | `#ddd6fe` | `#3b2f5c` | Outer border and the line under the header |
+| `--ccb-prompt-text-bg` | `#ffffff` | `#110d19` | Background of the field that holds the prompt text |
+| `--ccb-prompt-font` | `ui-monospace` stack | `ui-monospace` stack | Font of the prompt text |
+| `--ccb-prompt-border` | `#ddd6fe` | `#3b2f5c` | Outer border and the border of the text field |
 | `--ccb-prompt-accent` | `#7c3aed` | `#a78bfa` | Left accent bar and the copy button focus ring |
 | `--ccb-prompt-label-color` | `#6d28d9` | `#c4b5fd` | Header icon, label, and title |
 | `--ccb-prompt-btn-color` | `#5b21b6` | `#c4b5fd` | Copy button icon |

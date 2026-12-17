@@ -328,17 +328,25 @@ pre[data-has-line-meta] code .line-collapsed-last.expanded {
   opacity: 1;
 }
 
+/* an inset monospace field marks the exact text to copy */
 .ccb-prompt-text {
   grid-column: 1 / -1;
-  padding: 0.75rem 1rem;
-  border-top: 1px solid var(--ccb-prompt-border, #ddd6fe);
-  /* prose: wrap long lines, keep the author's line breaks */
+  margin: 0 0.75rem 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--ccb-prompt-border, #ddd6fe);
+  border-radius: 0.25rem;
+  background: var(--ccb-prompt-text-bg, #ffffff);
+  font-family: var(--ccb-prompt-font, ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace);
+  font-size: 0.875em;
+  line-height: 1.6;
+  /* wrap long lines, keep the author's line breaks */
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
 .dark .ccb-prompt-text {
-  border-top-color: var(--ccb-prompt-border-dark, #3b2f5c);
+  border-color: var(--ccb-prompt-border-dark, #3b2f5c);
+  background: var(--ccb-prompt-text-bg-dark, #110d19);
 }
 
 @media (prefers-reduced-motion: reduce) {
