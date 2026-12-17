@@ -2,7 +2,7 @@
 title: Agent Prompts
 description: Learn how to show a prompt that readers copy into an AI agent, with a copy button that stays visible.
 order: 12
-version: "0.6.0"
+version: "0.6.1"
 badges: ["component"]
 ---
 
@@ -95,6 +95,12 @@ Dark mode uses a `.dark` ancestor class, like the rest of the package. Each prop
 | `--ccb-prompt-tooltip-color` | `#ffffff` | `#0f172a` | Text color of the "Copied!" label |
 
 The copy button's hover colors come from `--ccb-btn-hover-bg` and `--ccb-btn-hover-color`, shared with code blocks.
+
+The figure carries the `not-prose` class, so Tailwind Typography leaves the panel's colors and margins alone. When a site rule outside Tailwind Typography colors every `span` in your content, such as `article span`, the rule also recolors the header label. To keep the label in the header color, add the following CSS:
+
+```css
+.ccb-prompt-header span { color: inherit; }
+```
 
 To match an orange dark mode accent:
 

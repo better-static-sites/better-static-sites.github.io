@@ -257,7 +257,7 @@ A `label` attribute on `<copy-code-button>` sets the button's accessible name an
 
 `AgentPrompt.astro` shows a natural-language prompt that readers paste into an AI agent. The component renders a light panel with a violet accent bar and a "Prompt" label, so a prompt doesn't read as prose or as a code block. The copy button stays visible on every device, including touch screens and keyboard navigation.
 
-The component needs `style.css` and `<CopyCodeButton />` in your layout, the same setup code blocks use. The component doesn't need the remark or rehype plugins.
+The component needs `style.css` and `<CopyCodeButton />` in your layout, the same setup code blocks use. The component doesn't need the remark or rehype plugins. The figure carries the `not-prose` class, so Tailwind Typography leaves the panel's colors and margins alone, even when you import `style.css` into a lower cascade layer than the typography styles.
 
 ```mdx
 import AgentPrompt from 'astro-better-code-blocks/AgentPrompt.astro';

@@ -17,7 +17,8 @@ const text = lines.map(l => l.slice(indent)).join('\n');
 const copyLabel = title ? `Copy prompt: ${title}` : 'Copy prompt';
 ---
 
-<figure class:list={['ccb-prompt', 'ccb-wrapper', cls]} {...rest}>
+{/* not-prose: typography plugins otherwise recolor the figcaption from a later cascade layer */}
+<figure class:list={['ccb-prompt', 'ccb-wrapper', 'not-prose', cls]} {...rest}>
   <figcaption class="ccb-prompt-header">
     <svg class="ccb-prompt-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
       <path d="M8 2l1.6 4.4L14 8l-4.4 1.6L8 14l-1.6-4.4L2 8l4.4-1.6zM15 11l.8 2.2L18 14l-2.2.8L15 17l-.8-2.2L12 14l2.2-.8z" />
