@@ -146,11 +146,11 @@ In your layout:
 ---
 // layout.astro
 ---
-<!-- checkbox drives sidebar open/close state via CSS :has() -->
-<input type="checkbox" id="nav-sidebar-open" class="nav-sidebar-checkbox" aria-hidden="true">
+<!-- checkbox drives sidebar open/close state via CSS :has(); keyboard and screen readers use it directly -->
+<input type="checkbox" id="nav-sidebar-open" class="nav-sidebar-checkbox" aria-label="Open navigation">
 
 <NavBar ...>
-  <label slot="sidebar-toggle" for="nav-sidebar-open" class="nav-sidebar-toggle" aria-label="Open navigation">
+  <label slot="sidebar-toggle" for="nav-sidebar-open" class="nav-sidebar-toggle">
     <!-- hamburger icon -->
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
       <path d="M1 2.75A.75.75 0 011.75 2h12.5a.75.75 0 010 1.5H1.75A.75.75 0 011 2.75zm0 5A.75.75 0 011.75 7h12.5a.75.75 0 010 1.5H1.75A.75.75 0 011 7.75zm0 5a.75.75 0 01.75-.75h12.5a.75.75 0 010 1.5H1.75a.75.75 0 01-.75-.75z"/>
@@ -181,7 +181,9 @@ In your CSS:
   cursor: pointer;
 }
 /* hide when sidebar is already visible inline */
-@media (min-width: 769px) { .nav-sidebar-toggle { display: none; } }
+@media (min-width: 769px) { .nav-sidebar-checkbox, .nav-sidebar-toggle { display: none; } }
+/* the checkbox is invisible, so its keyboard focus shows on the hamburger */
+body:has(.nav-sidebar-checkbox:focus-visible) .nav-sidebar-toggle { outline: 2px solid currentColor; outline-offset: 2px; }
 
 .sidebar-backdrop {
   display: none;

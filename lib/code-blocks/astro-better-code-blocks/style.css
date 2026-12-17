@@ -74,7 +74,7 @@ pre[data-has-line-meta] code .line-collapse-toggle {
   width: 100%;
   margin: 0;
   font: inherit;
-  color: #58a6ff;
+  color: var(--ccb-collapse-color, #58a6ff);
   background: none;
   cursor: pointer;
   user-select: none;
@@ -84,8 +84,8 @@ pre[data-has-line-meta] code .line-collapse-toggle {
   text-align: left;
   border: none;
   border-radius: 0;
-  border-top: 1px dashed rgba(88, 166, 255, 0.4);
-  border-bottom: 1px dashed rgba(88, 166, 255, 0.4);
+  border-top: 1px dashed color-mix(in srgb, var(--ccb-collapse-color, #58a6ff) 40%, transparent);
+  border-bottom: 1px dashed color-mix(in srgb, var(--ccb-collapse-color, #58a6ff) 40%, transparent);
 }
 pre[data-has-line-meta] code .line-collapse-toggle:hover { text-decoration: underline; }
 pre[data-has-line-meta] code .line-collapse-toggle:focus-visible {

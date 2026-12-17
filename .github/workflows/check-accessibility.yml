@@ -1,0 +1,51 @@
+name: Check accessibility
+
+# Checks every built page against WCAG 2.2 A and AA with axe-core, in light and dark mode at desktop and phone widths.
+# The site is small, so each PR checks every page in every mode. Run locally with `npm run build && npm run a11y`.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check accessibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            a11y/package-lock.json
+
+      - name: Install site modules
+        run: npm ci
+
+      # separate package, so the site build never installs Playwright
+      - name: Install accessibility check dependencies
+        run: npm ci
+        working-directory: ./a11y
+
+      - name: Build site
+        run: npm run build
+
+      - name: Check accessibility
+        env:
+          # the runner's preinstalled Chrome, so CI skips the Playwright browser download
+          A11Y_BROWSER_CHANNEL: chrome
+        run: npm run a11y -- --json a11y-report.json
+
+      # uploaded even when the check fails, since that's when the report matters
+      - name: Upload the report
+        if: ${{ !cancelled() && hashFiles('a11y-report.json') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: accessibility-report
+          path: a11y-report.json

@@ -2,7 +2,7 @@
 title: Navigation Sidebar
 description: Auto-building docs sidebar from a content collection, with tree expansion and active-page tracking.
 order: 1
-version: "1.4.0"
+version: "1.5.0"
 badges: ["component"]
 ---
 
@@ -27,7 +27,7 @@ npm install astro-better-docs-sidebar
 
 `folderBehavior` controls what happens when a folder has an `index.md(x)` file:
 
-- `page` (default): the folder node links to the index page directly
+- `page` (default): the folder node links to the index page directly, and the chevron next to the link opens and closes the folder
 - `unclickable`: the folder node is a label with no link; only children are clickable
 - `overview`: an "Overview" link is auto-generated as the first child
 
@@ -56,7 +56,7 @@ Light and dark mode read the same variable, so set the dark value in a `.dark` r
 | `--abt-sidebar-ancestor-weight` | `600` | font weight of folders and links above the current page |
 | `--abt-sidebar-chevron` | gray-400 | folder chevron |
 | `--abt-sidebar-chevron-current` | indigo-500 | chevron of the folders that contain the current page |
-| `--abt-sidebar-chevron-hover` | slate-700 / slate-200 | chevron on hover, in an open folder with a link |
+| `--abt-sidebar-chevron-hover` | slate-700 / slate-200 | chevron on hover, in a folder with a link |
 | `--abt-sidebar-focus` | indigo-600 / indigo-400 | keyboard focus ring on links and folder rows |
 
 The following example sets a blue hover fill and current page:

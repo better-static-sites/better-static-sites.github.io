@@ -3,6 +3,9 @@ export default {
   outputDir: 'public/img/screenshots',
 
   window: { width: 1200, height: 800 },
+  // a pinned Linux browser in Docker renders the same on macOS and CI
+  browser: 'webkit',
+  browserContainer: true,
 
   // capture light and dark images; the site sets html.dark whenever it shows dark
   colorScheme: 'both',

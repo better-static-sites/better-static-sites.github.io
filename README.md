@@ -52,8 +52,10 @@ to keep browser binaries out of the main `node_modules`.
 ```shell-session
 cd screenshots
 npm install
-npx playwright install webkit --with-deps
 ```
+
+The CLI runs WebKit in a pinned Playwright container, so you need Docker but no local
+browser install.
 
 ### Generate Screenshots
 
@@ -72,7 +74,7 @@ or Docker involved.
 
 `scripts/refresh-screenshots.sh` regenerates every screenshot and compares it to the
 committed version pixel by pixel, so PNG encoding noise or a stray antialiased pixel does
-not read as a real change. Anything at least 98% identical and the same size is reverted to
+not read as a real change. Anything at least 97% identical and the same size is reverted to
 the committed file, leaving only meaningful changes in the working tree.
 
 ```shell-session
@@ -86,7 +88,32 @@ writes a diff image per failing comparison to `.screenshot-diffs/`. To compare t
 directories directly, call `scripts/compare-screenshots.mjs --help`.
 
 A GitHub Action (`.github/workflows/update-screenshots.yml`) runs the script every Monday
-and opens a PR only when a screenshot changes beyond the tolerance.
+and opens a PR with the screenshots that changed beyond the tolerance. The CLI captures in a
+pinned Linux browser container, so a local run and the Action produce the same images.
+
+## Accessibility
+
+`a11y/check.mjs` checks every page in `dist/` against WCAG 2.2 A and AA with axe-core,
+in light and dark mode at desktop and phone widths. Like the screenshots, the check has its
+own npm install in `a11y/`, so the site build never installs Playwright:
+
+```shell-session
+cd a11y
+npm install
+npx playwright install chromium
+cd ..
+npm run build
+npm run a11y
+```
+
+To check some pages or modes, pass paths and `--modes`:
+
+```shell-session
+npm run a11y -- /content/details --modes light-desktop,dark-phone
+```
+
+A GitHub Action (`.github/workflows/check-accessibility.yml`) runs the check on every PR
+and uploads the JSON report.
 
 ## Releasing
 

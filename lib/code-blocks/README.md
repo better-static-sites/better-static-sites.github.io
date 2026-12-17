@@ -218,6 +218,7 @@ The copy button reads CSS custom properties. Every property is optional:
 | `--ccb-highlight-bar` | `rgba(255, 195, 0, 0.9)` | Left accent bar of highlighted lines |
 | `--ccb-highlight-bg-dark` | `rgba(255, 230, 0, 0.08)` | Background of highlighted lines under `.dark` |
 | `--ccb-highlight-bar-dark` | `rgba(255, 210, 0, 0.6)` | Left accent bar of highlighted lines under `.dark` |
+| `--ccb-collapse-color` | `#58a6ff` | Text and dashed borders of the "N hidden lines" toggle. The default suits a dark code background, so set a darker color for a light one |
 
 ```css
 :root {

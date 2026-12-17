@@ -18,7 +18,7 @@
  *   --baseline <dir>            Reference images. Required.
  *   --candidate <dir>           Images to test. Default public/img/screenshots.
  *   --threshold <ratio>         Differing-pixel ratio that counts as a real change.
- *                               Default 0.02, so an image at least 98% identical passes.
+ *                               Default 0.03, so an image at least 97% identical passes.
  *   --pixel-threshold <0..1>    Per-pixel colour sensitivity passed to pixelmatch.
  *                               Default 0.1. Lower is stricter.
  *   --revert-within-tolerance   Copy the baseline back over any candidate that is
@@ -75,7 +75,7 @@ if (has('--help') || has('-h')) {
 
 const BASELINE = flag('--baseline');
 const CANDIDATE = flag('--candidate') ?? join(REPO_ROOT, 'public', 'img', 'screenshots');
-const THRESHOLD = Number(flag('--threshold') ?? 0.02);
+const THRESHOLD = Number(flag('--threshold') ?? 0.03);
 const PIXEL_THRESHOLD = Number(flag('--pixel-threshold') ?? 0.1);
 const OUT = flag('--out');
 const REVERT = has('--revert-within-tolerance');

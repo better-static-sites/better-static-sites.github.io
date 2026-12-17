@@ -45,7 +45,7 @@ When a folder contains an `index.mdx` (or `index.md`), the sidebar needs to deci
 
 ### Modes
 
-**`page`** (default) - The folder heading is a clickable link to the index page.
+**`page`** (default) - The folder heading is a clickable link to the index page. The chevron next to the link is a separate control that opens and closes the folder.
 
 ```
 > Core Concepts          <- clickable, links to /docs/core-concepts/
@@ -198,7 +198,7 @@ To restyle the sidebar, set CSS custom properties on `:root` or any ancestor of 
 | `--abt-sidebar-ancestor-weight` | `600` | font weight of folders and links above the current page |
 | `--abt-sidebar-chevron` | gray-400 | folder chevron |
 | `--abt-sidebar-chevron-current` | indigo-500 | chevron of the folders that contain the current page |
-| `--abt-sidebar-chevron-hover` | slate-700 / slate-200 | chevron on hover, in an open folder with a link |
+| `--abt-sidebar-chevron-hover` | slate-700 / slate-200 | chevron on hover, in a folder with a link |
 | `--abt-sidebar-focus` | indigo-600 / indigo-400 | keyboard focus ring on links and folder rows |
 
 The following example sets a blue hover fill and current page:

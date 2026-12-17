@@ -122,7 +122,7 @@ Each type reads two optional CSS custom properties, named after the type key. Se
 | Property | Default | Controls |
 |----------|---------|----------|
 | `--admonition-<type>-color` | the type's `color` config | Left border, background tint, icon, badge border, and the default text color |
-| `--admonition-<type>-text` | unset: `--admonition-<type>-color` in light mode, that color mixed 70% with white (title) or 80% with white (badge) in dark mode | Title and badge text color, in both modes |
+| `--admonition-<type>-text` | unset: `--admonition-<type>-color` mixed 70% with black in light mode, and mixed 70% with white (title) or 80% with white (badge) in dark mode | Title and badge text color, in both modes |
 
 ```css
 :root {

@@ -6,20 +6,31 @@ const childNodes = node.sortedChildren || [];
 
 const htmlTitle = node.htmlTitle ?? titleHtml(node.title);
 const isAnc = node.isActive && !node.isCurrentPage;
+// plain text of the title, for the chevron's name
+const plainTitle = htmlTitle.replace(/<[^>]+>/g, '')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 ---
 
-{childNodes.length > 0 ? (
+{childNodes.length > 0 && node.href ? (
+  // link sits outside <summary>, since a summary can't hold another interactive control
+  <div class="abt-sidebar-folder">
+    <a
+      href={`${node.href}/`}
+      aria-current={node.isCurrentPage ? "page" : undefined}
+      data-a={isAnc || undefined}
+      set:html={htmlTitle}
+    ></a>
+    <details open={node.isOpen || undefined}>
+      <summary aria-label={plainTitle}><i></i></summary>
+      <div>
+        {childNodes.map((child: any) => <Astro.self node={child} />)}
+      </div>
+    </details>
+  </div>
+) : childNodes.length > 0 ? (
   <details open={node.isOpen || undefined}>
     <summary data-a={isAnc || undefined}>
-      {node.href ? (
-        <a
-          href={`${node.href}/`}
-          aria-current={node.isCurrentPage ? "page" : undefined}
-          set:html={htmlTitle}
-        ></a>
-      ) : (
-        <span set:html={htmlTitle}></span>
-      )}
+      <span set:html={htmlTitle}></span>
       <i></i>
     </summary>
     <div>

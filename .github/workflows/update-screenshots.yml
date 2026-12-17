@@ -1,15 +1,12 @@
-# Weekly screenshot refresh. Regenerates every screenshot and opens an issue only when one of
-# them meaningfully changed, judged by a pixel diff with a tolerance rather than by bytes. It
-# never pushes; a person regenerates the screenshots locally and commits them.
+# Weekly screenshot refresh. Regenerates every screenshot and opens a PR with the ones that
+# changed beyond a pixel-diff tolerance. Anything within tolerance is reverted, so encoding
+# noise never churns the repo.
 #
 # All logic lives in scripts/refresh-screenshots.sh, which runs the same way locally:
 #
 #   scripts/refresh-screenshots.sh                   # regenerate and compare
 #   scripts/refresh-screenshots.sh --compare-only    # compare what is already on disk
 #   scripts/refresh-screenshots.sh --threshold 0.005 # stricter tolerance
-#
-# It exits 0 when nothing meaningful changed and 2 when there is something to review, and
-# leaves diff images in .screenshot-diffs.
 
 name: Update screenshots
 
@@ -21,16 +18,17 @@ on:
       threshold:
         description: differing-pixel ratio that counts as a real change
         required: false
-        default: '0.02'
+        default: '0.03'
         type: string
 
 permissions:
-  contents: read
-  issues: write
+  contents: write
+  pull-requests: write
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     steps:
       - uses: actions/checkout@v6
@@ -46,70 +44,69 @@ jobs:
       - name: Install site modules
         run: npm ci
 
+      # the CLI captures in a pinned Playwright container, so the runner needs no browser
       - name: Install screenshots CLI
         run: npm ci
         working-directory: ./screenshots
 
-      - name: Install Playwright webkit
-        run: npx playwright install webkit --with-deps
-        working-directory: ./screenshots
-
+      # script exits 0 when unchanged, 2 when changed, 1 when failed
       - name: Regenerate and compare
         id: refresh
         run: |
           set +e
-          scripts/refresh-screenshots.sh --threshold "${{ inputs.threshold || '0.02' }}" 2>&1 | tee "$RUNNER_TEMP/refresh.log"
+          scripts/refresh-screenshots.sh --threshold "${{ inputs.threshold || '0.03' }}" 2>&1 | tee "$RUNNER_TEMP/refresh.log"
           status=${PIPESTATUS[0]}
           set -e
           if [ "$status" -eq 1 ] || [ "$status" -gt 2 ]; then exit 1; fi
-          echo "changed=$([ "$status" -eq 2 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "changed=$([ -n "$(git status --porcelain -- public/img/screenshots)" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - name: Upload diff images
         if: steps.refresh.outputs.changed == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: screenshot-diffs
           path: .screenshot-diffs/
           if-no-files-found: ignore
 
-      # one open issue at a time: open it, comment while screenshots still differ, close it once they match
-      - name: Open or update the screenshots issue
+      - name: Open PR with updated screenshots
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          THRESHOLD: ${{ inputs.threshold || '0.02' }}
         run: |
-          TITLE="Screenshots are out of date"
-          {
-            printf 'The screenshot refresh in [this run](%s) found screenshots that changed beyond the tolerance. Diff images are in its `screenshot-diffs` artifact.\n\n' "$RUN_URL"
-            printf 'To update them, run this from the repo root, review the changes, and open a PR:\n\n```bash\nscripts/refresh-screenshots.sh --threshold %s\n```\n\n' "$THRESHOLD"
-            printf '### Comparison\n\n```\n'
-            sed -n '/^Comparing /,$p' "$RUNNER_TEMP/refresh.log"
-            printf '```\n'
-          } > "$RUNNER_TEMP/issue-body.md"
-          cat "$RUNNER_TEMP/issue-body.md"
-          gh label create screenshots --repo "$REPO" --force --color 0E8A16 --description "Screenshot refresh"
-          issue=$(gh issue list --repo "$REPO" --label screenshots --state open --json number,title \
-            --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
-          if [ -n "$issue" ]; then
-            gh issue comment "$issue" --repo "$REPO" --body-file "$RUNNER_TEMP/issue-body.md"
-          else
-            gh issue create --repo "$REPO" --label screenshots --title "$TITLE" --body-file "$RUNNER_TEMP/issue-body.md"
+          BRANCH="screenshots/auto-update-$(date +%Y-%m-%d)"
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add public/img/screenshots/
+          git commit -m "chore: update screenshots $(date +%Y-%m-%d)"
+          git push --force origin "$BRANCH"
+
+          # a rerun on the same day refreshes that day's open PR rather than opening a second one
+          existing="$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // empty')"
+          if [ -n "$existing" ]; then
+            echo "Updated $existing." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
 
-      - name: Close the screenshots issue
-        if: steps.refresh.outputs.changed == 'false'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          issue=$(gh issue list --repo "$REPO" --label screenshots --state open --json number,title \
-            --jq 'map(select(.title == "Screenshots are out of date"))[0].number // empty')
-          [ -z "$issue" ] || gh issue close "$issue" --repo "$REPO" --comment "Screenshots match again: $RUN_URL"
+          {
+            printf 'Screenshot refresh. Only images whose pixel diff exceeded the tolerance are included; anything within tolerance was reverted to the committed version. Diff images are in the `screenshot-diffs` artifact of [this run](%s).\n\n' "$RUN_URL"
+            printf '### Changed files\n\n'
+            git diff --name-only HEAD~1 HEAD | sed 's/^/- /'
+            printf '\n### Comparison\n\n```\n'
+            sed -n '/^Comparing /,$p' "$RUNNER_TEMP/refresh.log"
+            printf '```\n'
+          } > "$RUNNER_TEMP/pr-body.md"
+
+          gh label create screenshots --force --color 0E8A16 --description "Screenshot refresh"
+          # a branch without its PR would linger, so delete the branch when the PR fails
+          if ! url="$(gh pr create --base main --head "$BRANCH" --label screenshots \
+            --title "chore: update screenshots $(date +%Y-%m-%d)" --body-file "$RUNNER_TEMP/pr-body.md")"; then
+            git push origin --delete "$BRANCH"
+            exit 1
+          fi
+          echo "Opened $url." | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: No changes
         if: steps.refresh.outputs.changed == 'false'
-        run: echo "All screenshots within tolerance, so there's nothing to update."
+        run: echo "All screenshots are within tolerance, so the run opened no PR." | tee -a "$GITHUB_STEP_SUMMARY"

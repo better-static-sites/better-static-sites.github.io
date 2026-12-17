@@ -5,3 +5,6 @@ dist/
 
 # screenshot comparison output
 .screenshot-diffs/
+
+# accessibility check report
+a11y-report.json

@@ -43,6 +43,10 @@ flowchart LR
 
 Text that only looks like a tag, such as the placeholder `<id>`, also renders with no text, and the build doesn't warn about it. Write the angle brackets as Mermaid entity codes instead: `ent:#lt;id#gt;`.
 
+### Accessible names
+
+The `title="..."` meta names the diagram for screen readers. When a diagram has no title and no `accTitle`, the plugin names the diagram after its type, such as "flowchart diagram". Give every diagram a title, so the name describes the content.
+
 ### Supported diagrams
 
 Every Mermaid `11` diagram type renders except mindmap and architecture diagrams. Mermaid lays out both types with cytoscape, which needs a canvas that svgdom doesn't provide. The plugin skips both types, prints a warning, and leaves the source as a code block.

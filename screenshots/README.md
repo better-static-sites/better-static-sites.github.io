@@ -19,9 +19,11 @@ Make sure the runtime is running before generating screenshots.
 ```sh
 cd screenshots
 npm install
-npx playwright install webkit --with-deps
 cd ..
 ```
+
+The CLI runs WebKit in a pinned Playwright container (`browserContainer: true` in
+`screenshot.config.mjs`), so no local browser install is needed, and local captures match CI.
 
 ## Generating screenshots
 

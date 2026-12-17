@@ -12,8 +12,8 @@
 #   scripts/refresh-screenshots.sh --threshold 0.005    # stricter tolerance
 #   scripts/refresh-screenshots.sh --compare-only       # skip capture, compare what is there
 #
-# Requires Docker and the screenshot CLI (npm ci in screenshots, plus
-# `npx playwright install webkit`).
+# Requires Docker and the screenshot CLI (npm ci in screenshots). The CLI runs the
+# browser in a container, so no local Playwright browser install is needed.
 #
 # Exit codes:
 #   0  no meaningful change; the working tree is left clean
@@ -27,7 +27,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 SHOTS_DIR="$REPO_ROOT/public/img/screenshots"
 DIFF_DIR="$REPO_ROOT/.screenshot-diffs"
 
-THRESHOLD=0.02
+THRESHOLD=0.03
 COMPARE_ONLY=0
 while [ $# -gt 0 ]; do
 	case "$1" in

@@ -58,29 +58,28 @@ const treeArray = scopeNodes(sidebarFor(collection, { basePath, folderBehavior, 
   nav.abt-sidebar i::after { content: ''; @apply w-[0.4rem] h-[0.4rem] border-r-2 border-b-2 border-current block -rotate-45 transition-transform box-border; }
   nav.abt-sidebar details[open] > summary i::after { @apply rotate-45; }
 
-  /* clicking a closed folder opens it; disables the link's own navigation */
-  nav.abt-sidebar details:not([open]) > summary a { pointer-events: none; }
+  /* linked folder: the link fills the row and the chevron summary sits at its right end */
+  nav.abt-sidebar .abt-sidebar-folder { position: relative; }
+  nav.abt-sidebar .abt-sidebar-folder > a { margin-right: 2rem; }
+  nav.abt-sidebar .abt-sidebar-folder > details > summary { position: absolute; top: 0; right: 0; }
 
   /* HOVERS */
-  nav.abt-sidebar a:not(summary a):hover { background-color: var(--abt-sidebar-hover-bg, --theme(--color-slate-100)); color: var(--abt-sidebar-hover-text, --theme(--color-indigo-600)); }
-  nav.abt-sidebar details:not([open]) > summary:hover,
-  nav.abt-sidebar summary:not(:has(a)):hover { background-color: var(--abt-sidebar-hover-bg, --theme(--color-slate-100)); }
-  nav.abt-sidebar details:not([open]) > summary:hover :is(a, span),
-  nav.abt-sidebar summary:not(:has(a)):hover span { color: var(--abt-sidebar-hover-text, --theme(--color-indigo-600)); }
-  nav.abt-sidebar details[open] > summary:has(a) a:hover { background-color: var(--abt-sidebar-hover-bg, --theme(--color-slate-100)); color: var(--abt-sidebar-hover-text, --theme(--color-indigo-600)); }
-  nav.abt-sidebar details[open] > summary:has(a) i:hover { background-color: var(--abt-sidebar-hover-bg, --theme(--color-slate-100)); color: var(--abt-sidebar-chevron-hover, --theme(--color-slate-700)); }
+  nav.abt-sidebar a:hover,
+  nav.abt-sidebar summary:hover { background-color: var(--abt-sidebar-hover-bg, --theme(--color-slate-100)); }
+  nav.abt-sidebar a:hover,
+  nav.abt-sidebar summary:hover span { color: var(--abt-sidebar-hover-text, --theme(--color-indigo-600)); }
+  nav.abt-sidebar .abt-sidebar-folder summary:hover i { color: var(--abt-sidebar-chevron-hover, --theme(--color-slate-700)); }
 
   /* ACTIVE & ANCESTOR STATES */
-  nav.abt-sidebar a[aria-current="page"],
-  nav.abt-sidebar summary:has(> a[aria-current="page"]) :is(a, span) {
+  nav.abt-sidebar a[aria-current="page"] {
     font-weight: var(--abt-sidebar-current-weight, --theme(--font-weight-semibold));
     color: var(--abt-sidebar-current-text, --theme(--color-indigo-600));
     background-color: var(--abt-sidebar-current-bg, --theme(--color-indigo-50));
     border-radius: var(--abt-sidebar-current-radius, 0.25rem);
   }
   nav.abt-sidebar a[data-a],
-  nav.abt-sidebar summary[data-a] :is(a, span) { font-weight: var(--abt-sidebar-ancestor-weight, --theme(--font-weight-semibold)); color: var(--abt-sidebar-ancestor-text, --theme(--color-slate-900)); }
-  nav.abt-sidebar summary:has(> [aria-current="page"]) i,
+  nav.abt-sidebar summary[data-a] span { font-weight: var(--abt-sidebar-ancestor-weight, --theme(--font-weight-semibold)); color: var(--abt-sidebar-ancestor-text, --theme(--color-slate-900)); }
+  nav.abt-sidebar .abt-sidebar-folder:has(> a[aria-current="page"]) > details > summary i,
   nav.abt-sidebar details:has([aria-current="page"]) > summary i { color: var(--abt-sidebar-chevron-current, --theme(--color-indigo-500)); }
 
   /* DARK MODE: same variables, dark fallbacks */
@@ -88,15 +87,12 @@ const treeArray = scopeNodes(sidebarFor(collection, { basePath, folderBehavior, 
   .dark nav.abt-sidebar :is(a, span) { color: var(--abt-sidebar-text, --theme(--color-slate-400)); }
   .dark nav.abt-sidebar :is(a, summary):focus-visible { outline-color: var(--abt-sidebar-focus, --theme(--color-indigo-400)); }
   .dark nav.abt-sidebar details > div { @apply border-slate-700; }
-  .dark nav.abt-sidebar a:not(summary a):hover { background-color: var(--abt-sidebar-hover-bg, --theme(--color-slate-800)); color: var(--abt-sidebar-hover-text, --theme(--color-indigo-400)); }
-  .dark nav.abt-sidebar details:not([open]) > summary:hover,
-  .dark nav.abt-sidebar summary:not(:has(a)):hover { background-color: var(--abt-sidebar-hover-bg, --theme(--color-slate-800)); }
-  .dark nav.abt-sidebar details:not([open]) > summary:hover :is(a, span),
-  .dark nav.abt-sidebar summary:not(:has(a)):hover span { color: var(--abt-sidebar-hover-text, --theme(--color-indigo-400)); }
-  .dark nav.abt-sidebar details[open] > summary:has(a) a:hover { background-color: var(--abt-sidebar-hover-bg, --theme(--color-slate-800)); color: var(--abt-sidebar-hover-text, --theme(--color-indigo-400)); }
-  .dark nav.abt-sidebar details[open] > summary:has(a) i:hover { background-color: var(--abt-sidebar-hover-bg, --theme(--color-slate-800)); color: var(--abt-sidebar-chevron-hover, --theme(--color-slate-200)); }
-  .dark nav.abt-sidebar a[aria-current="page"],
-  .dark nav.abt-sidebar summary:has(> a[aria-current="page"]) :is(a, span) { color: var(--abt-sidebar-current-text, --theme(--color-indigo-400)); background-color: var(--abt-sidebar-current-bg, --theme(--color-indigo-950 / 40%)); }
+  .dark nav.abt-sidebar a:hover,
+  .dark nav.abt-sidebar summary:hover { background-color: var(--abt-sidebar-hover-bg, --theme(--color-slate-800)); }
+  .dark nav.abt-sidebar a:hover,
+  .dark nav.abt-sidebar summary:hover span { color: var(--abt-sidebar-hover-text, --theme(--color-indigo-400)); }
+  .dark nav.abt-sidebar .abt-sidebar-folder summary:hover i { color: var(--abt-sidebar-chevron-hover, --theme(--color-slate-200)); }
+  .dark nav.abt-sidebar a[aria-current="page"] { color: var(--abt-sidebar-current-text, --theme(--color-indigo-400)); background-color: var(--abt-sidebar-current-bg, --theme(--color-indigo-950 / 40%)); }
   .dark nav.abt-sidebar a[data-a],
-  .dark nav.abt-sidebar summary[data-a] :is(a, span) { color: var(--abt-sidebar-ancestor-text, --theme(--color-white)); }
+  .dark nav.abt-sidebar summary[data-a] span { color: var(--abt-sidebar-ancestor-text, --theme(--color-white)); }
 </style>

@@ -115,7 +115,7 @@ Cards and PageNav links read optional CSS custom properties through Tailwind arb
 | `--abc-card-hover-bg` | `slate-300` on full cards, `slate-100` on compact and quickstart cards (dark: `slate-700`, `slate-800`) | Card background on hover. PageNav links have no fill and ignore this property. |
 | `--abc-card-hover-text` | `indigo-500` on cards, `indigo-600` on PageNav titles (dark: `indigo-400`) | Title color on hover. Set to `currentColor` to keep the resting title color. |
 | `--abc-card-arrow-hover` | `--abc-card-hover-text`, then `indigo-500` (dark: `indigo-400`) | PageNav arrow color on hover |
-| `--abc-card-muted` | `slate-400` (dark: `slate-500`) for the version line and the Previous and Next labels; `slate-300` (dark: `slate-600`) for PageNav arrows | Secondary text color |
+| `--abc-card-muted` | `slate-600` (dark: `slate-400`) for the version line and the Previous and Next labels; `slate-300` (dark: `slate-600`) for PageNav arrows | Secondary text color |
 | `--abc-card-focus-outline` | browser default (`revert-layer`) | `outline` on keyboard focus, such as `2px solid <color>` |
 | `--abc-card-focus-offset` | browser default (`revert-layer`) | `outline-offset` on keyboard focus |
 

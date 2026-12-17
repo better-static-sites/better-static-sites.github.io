@@ -26,15 +26,16 @@
   --bg-alt: #f5f3ff;
   --border: #ddd6fe;
   --text: #18181b;
-  --text-muted: #6b7280;
+  --text-muted: #4b5563;
   --accent: #7c3aed;
   --accent-hover: #6d28d9;
-  --hero: #16a34a;
-  --hero-hover: #15803d;
+  --hero: #15803d;
+  --hero-hover: #166534;
   --glow: #84cc16;
   --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: Consolas, "Courier New", Menlo, monospace;
   --code-bg: #f4f2ff;
+  --ccb-collapse-color: #1d4ed8;
 }
 
 .dark {
@@ -49,6 +50,7 @@
   --hero-hover: #fb923c;
   --glow: #fb923c;
   --code-bg: #111111;
+  --ccb-collapse-color: #58a6ff;
 }
 
 /* nav bar */
@@ -175,7 +177,9 @@ body {
 .nav-sidebar-toggle:hover { background: rgba(255, 255, 255, 0.1); }
 .nav-sidebar-toggle svg { width: 18px; height: 18px; }
 /* hide toggle when sidebar is visible inline */
-@media (min-width: 769px) { .nav-sidebar-toggle { display: none; } }
+@media (min-width: 769px) { .nav-sidebar-checkbox, .nav-sidebar-toggle { display: none; } }
+/* the checkbox is invisible, so its keyboard focus shows on the hamburger */
+body:has(.nav-sidebar-checkbox:focus-visible) .nav-sidebar-toggle { outline: 2px solid currentColor; outline-offset: 2px; }
 
 .sidebar-backdrop {
   display: none;
@@ -349,6 +353,7 @@ aside.aside { background: transparent; border-color: transparent; }
   color: var(--text);
 }
 .prose table tr:nth-child(even) td { background: var(--bg-alt); }
+.prose table[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .dark .prose table th {
   background: #1a1a1a;
   border-color: #2d2d2d;
@@ -514,15 +519,16 @@ pre[class*="language-"], code[class*="language-"] {
   color: #374151;
   font-family: var(--mono);
 }
-.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #9ca3af; font-style: italic; }
-.token.punctuation { color: #6b7280; }
-.token.property, .token.tag, .token.constant, .token.symbol, .token.deleted { color: #0891b2; }
-.token.boolean, .token.number { color: #b45309; }
-.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted { color: #16a34a; }
+/* 700-800 shades keep tokens at 4.5:1 on the code bg and on highlighted and diff lines */
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #4b5563; font-style: italic; }
+.token.punctuation { color: #4b5563; }
+.token.property, .token.tag, .token.constant, .token.symbol, .token.deleted { color: #155e75; }
+.token.boolean, .token.number { color: #92400e; }
+.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted { color: #166534; }
 .token.operator, .token.entity, .token.url { color: #374151; }
-.token.atrule, .token.attr-value, .token.keyword { color: #7c3aed; font-weight: 500; }
+.token.atrule, .token.attr-value, .token.keyword { color: #6d28d9; font-weight: 500; }
 .token.function, .token.class-name { color: #1d4ed8; }
-.token.regex, .token.important, .token.variable { color: #9333ea; }
+.token.regex, .token.important, .token.variable { color: #7e22ce; }
 .token.important, .token.bold { font-weight: bold; }
 .token.italic { font-style: italic; }
 
@@ -536,7 +542,7 @@ pre[class*="language-"], code[class*="language-"] {
    Prism syntax highlighting -- dark theme
    ----------------------------------------------------------------------- */
 .dark pre[class*="language-"], .dark code[class*="language-"] { color: #d1d5db; }
-.dark .token.comment, .dark .token.prolog, .dark .token.doctype, .dark .token.cdata { color: #6b7280; }
+.dark .token.comment, .dark .token.prolog, .dark .token.doctype, .dark .token.cdata { color: #8b949e; }
 .dark .token.punctuation { color: #9ca3af; }
 .dark .token.property, .dark .token.tag, .dark .token.constant, .dark .token.symbol, .dark .token.deleted { color: #22d3ee; }
 .dark .token.boolean, .dark .token.number { color: #fbbf24; }

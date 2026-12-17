@@ -93,7 +93,7 @@ const ogUrl = new URL(og.url, Astro.site ?? Astro.url);
       For AI agents: The complete documentation index is available at <a href="/llms.txt">/llms.txt</a>.
       {mdUrl && <> A markdown version of this page is available at <a href={mdUrl}>{mdUrl}</a>.</>}
     </div>
-    <input type="checkbox" id="nav-sidebar-open" class="nav-sidebar-checkbox" aria-hidden="true">
+    <input type="checkbox" id="nav-sidebar-open" class="nav-sidebar-checkbox" aria-label="Open navigation">
     <NavBar
       sectionTitle="Better Static Sites"
       sectionTitleHref="/"
@@ -102,7 +102,7 @@ const ogUrl = new URL(og.url, Astro.site ?? Astro.url);
       showSearch={false}
     >
       <img slot="logo" src={`/favicon-32x32.png`} width="32" height="32" alt="" />
-      <label slot="sidebar-toggle" for="nav-sidebar-open" class="nav-sidebar-toggle" aria-label="Open navigation">
+      <label slot="sidebar-toggle" for="nav-sidebar-open" class="nav-sidebar-toggle">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.75A.75.75 0 011.75 2h12.5a.75.75 0 010 1.5H1.75A.75.75 0 011 2.75zm0 5A.75.75 0 011.75 7h12.5a.75.75 0 010 1.5H1.75A.75.75 0 011 7.75zm0 5a.75.75 0 01.75-.75h12.5a.75.75 0 010 1.5H1.75a.75.75 0 01-.75-.75z"/></svg>
       </label>
     </NavBar>
@@ -181,6 +181,9 @@ const ogUrl = new URL(og.url, Astro.site ?? Astro.url);
     </footer>
 
     <script>
+      import { focusScrollingTables } from 'src/tools/focusable-tables';
+      focusScrollingTables();
+
       const sidebar = document.querySelector<HTMLElement>('.doc-sidebar');
       if (sidebar) {
         const saved = sessionStorage.getItem('sidebarScrollPos');
