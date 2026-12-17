@@ -1,6 +1,6 @@
 {
   "name": "astro-better-details",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Expandable details/disclosure component for Astro",
   "keywords": [
     "astro",

@@ -133,4 +133,4 @@ If your site needs prose-style typography inside the body, apply it via a wrappe
 
 The component renders a native `<details>` / `<summary>` element pair. Screen readers expose this as a disclosure widget with the summary as the interactive label. No ARIA attributes need to be added manually.
 
-When the component has a preview, the summary gets `aria-labelledby` pointing at the title and `aria-describedby` pointing at the preview. Screen readers announce the title as the control's name and read the full preview as its description, including any text past the 3-line clamp.
+When the component has a preview, the summary takes its accessible name from all of its text: the title, then the full preview, including any text past the 3-line clamp. The component adds no `aria-labelledby`, because a name without the visible preview fails [WCAG 2.5.3 Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html), and voice control users can say any visible text to open the panel.
